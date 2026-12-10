@@ -1,7 +1,7 @@
 # pq-kes
 
 Rust prototype of post-quantum key-evolving signatures (KES) for
-[PQ-PRAOS](../../reports/PQ-PRAOS.md). It combines period signing schemes
+Praos. It combines period signing schemes
 with the Malkin–Micciancio–Miner (MMM) sum composition, a binary tree of
 period signing keys, over 64 KES periods. The Ed25519 baseline
 reproduces mainnet's 448-byte `Sum6KES` signatures.
@@ -32,8 +32,8 @@ implementation guide.
 
 ML-DSA-44 and reduced-budget SLH-DSA bb-6 are the main report candidates.
 Cached slot-XMSS reduces signature size and evolution time with experimental
-parameters. Counter-indexed LMS/XMSS measurements remain for comparison;
-the report excludes these schemes because counter loss or rollback can
+parameters. Counter-indexed LMS/XMSS measurements remain for comparison.
+Counter loss or rollback can
 cause one-time key reuse.
 
 All rows below use `HashedCompactSum6`. Timings use one

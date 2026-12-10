@@ -1,10 +1,8 @@
 # Falcon-512 signature verification in Plutus — PoC + cost measurement
 
-**Goal.** Test whether FN-DSA/Falcon-512 — the most compact PQ signature
-(PQ-TRANSACTIONS.md §2.2: 897-B pk, 666-B sig) and the scheme the report
-assumed would need _new verification builtins_ (§5) — can be verified
-on-chain **today**, with existing Plutus V3 builtins only, and measure
-what it costs against mainnet execution budgets.
+**Goal.** Test whether existing Plutus V3 builtins can verify FN-DSA/Falcon-512
+on-chain **today** (897-byte public key, 666-byte signature), and measure
+the cost against mainnet execution budgets.
 
 **Answer: yes, barely.** A structure-faithful Falcon-512 verifier that
 consumes the reference implementation's exact wire formats fits a
@@ -139,10 +137,7 @@ is bounded by the rejection rule and the fixed 625-B signature body.
    counter XOF used here preserves the security structure but forks the
    signer.
 
-Interpretation — scheme choice, deployment models, key-management
-policy — lives in [../../reports/PQ-TRANSACTIONS.md](../../reports/PQ-TRANSACTIONS.md)
-(§2.2, §3, §5) and is not duplicated here. Falcon _signing_ remains
-dangerous to implement (FP Gaussian sampling; _Do Not Disturb a
+Falcon _signing_ remains dangerous to implement (FP Gaussian sampling; _Do Not Disturb a
 Sleeping Falcon_, Lin et al., EUROCRYPT 2025,
 [ePrint 2024/1709](https://eprint.iacr.org/2024/1709)); nothing here
 touches signing.

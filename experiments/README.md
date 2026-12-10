@@ -11,7 +11,7 @@ builds with AVX-512 enabled.
 
 - [leanvm-xmss-aggregation/](leanvm-xmss-aggregation/) — Ethereum's leanVM
   (binary-field zkVM) aggregating hash-based votes, measured on an x86 laptop
-  and an AWS r7i.8xlarge for PQ-LEIOS §4b. Headline: 1,000 leanXMSS votes
+  and an AWS r7i.8xlarge. Headline: 1,000 leanXMSS votes
   prove in 1.1 s on the server (3.0 s on the laptop) and verify in 5 ms with
   a 314 KiB proof and 10 GiB of prover memory; the rate knob takes the proof
   to 164 KiB for 2.2× the time and 3× the memory and flattens there, while
@@ -81,18 +81,18 @@ builds with AVX-512 enabled.
 - [deltaq-header/](deltaq-header/) — ΔQ analysis of Praos block diffusion
   under PQ header sizes (Python, stdlib only): reproduces the published
   Leios TR1 diffusion model exactly, inflates the header-carrying leg with
-  a TCP-flight model, and computes the cost for each of §5's 2.5–30 kB
-  sizes plus both §2b candidates.
+  a TCP-flight model, and computes the cost for header sizes from 2.5 to 30 kB
+  and for both KES candidates.
   Headline: header cost is a cliff at the TCP initial congestion window
   (~14.4 kB cold), not a slope — both candidates cost +5–8 ms at p95
   (<0.2% of the 5 s budget), 20–30 kB headers cost +1.3 s at p95 (~84% of
-  budget), and the ~10 kB VRF-proof threshold of §5 falls out as
+  budget), and the ~10 kB VRF-proof threshold falls out as
   cliff-minus-our-share. Write-up: [PQ-HEADER-DIFFUSION.md](deltaq-header/PQ-HEADER-DIFFUSION.md).
 - [chain-growth/](chain-growth/) — chain growth under PQ primitives
   (Python, stdlib only); summary in
   [PQ-CHAIN-GROWTH-SUMMARY.md](chain-growth/PQ-CHAIN-GROWTH-SUMMARY.md).
   [PQ-HEADER-GROWTH.md](chain-growth/header-growth/PQ-HEADER-GROWTH.md): header bytes
-  per year for each PQ-PRAOS §5 header candidate, compared against a
+  per year for each candidate Praos header, compared against a
   full 90,112 B body. At 1.58 M blocks a year each kB of header costs
   1.6 GB/yr whatever the traffic; with a PQ KES and today's VRF and op
   cert the header is 3.5% (hash-based KES) to 4.8% (lattice) of a full
@@ -133,7 +133,7 @@ builds with AVX-512 enabled.
   congestion-window model on and off. Headline: with the window model on
   the ΔQ cliff appears exactly at 14.6 kB (+370 ms at p95 on 750 nodes
   between 14 and 16 kB, header and body alike, second step past 43.8 kB)
-  and both §2b KES candidates cost under 15 ms; with it off, cost is a
+  and both KES candidates cost under 15 ms; with it off, cost is a
   smooth 1 to 2 ms/kB. With mainnet-rate transaction traffic keeping
   links warm the 14.6 kB cliff disappears (header wavefront +10 ms at p95
   between 14 and 16 kB, 2.8 ms/kB at p50 up to 16 kB), the regime that
@@ -179,7 +179,7 @@ builds with AVX-512 enabled.
   KES, one Criterion harness next to today's Ed25519 `Sum6KES`, and a
   side-by-side reading against the Rust rows.
 - [pq-kes/](pq-kes/): Rust prototypes of post-quantum key-evolving
-  signatures (KES) for the [PQ-PRAOS](../reports/PQ-PRAOS.md),
+  signatures (KES) for Praos,
   covering 64 periods. Implements ML-DSA-44, reduced-budget SLH-DSA, LMS,
   XMSS and cached slot-XMSS, with the hashed-pk wrapper (HashedCompactSum6) and the KES evolution cache. The Ed25519 baseline reproduces mainnet's
   448 B `Sum6KES`. The main candidates are ML-DSA-44 / HashedCompactSum6

@@ -117,7 +117,7 @@ the only variance is XOF rejection counts and the hint count (≤ ω).
    "lattice crypto on-chain" is not the lattice algebra; it is feeding
    bytes through the interpreter coefficient by coefficient.
 4. **What would change the verdict**: a native ML-DSA verify builtin
-   (CIP-0133-style, as the report's §5 assumes) collapses all of this
+   (CIP-0133-style) collapses all of this
    to one call; a SHAKE builtin fixes conformance but not cost (the
    XOF's blake2b calls are ~5% of the total); a budget raise would need
    to be ~2.5× on both axes — far beyond the ~25% memory raise mainnet
@@ -128,7 +128,3 @@ the only variance is XOF rejection counts and the hint count (≤ ω).
    exact BitPack layouts were all validated against independently
    computed schoolbook products before a line of Aiken ran (all 11
    on-chain tests passed on first compile).
-
-Interpretation — scheme choice, hybrid designs, CIP strategy — lives in
-[../../reports/PQ-TRANSACTIONS.md](../../reports/PQ-TRANSACTIONS.md) (§2.2,
-§3, §5) and is not duplicated here.

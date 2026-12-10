@@ -360,8 +360,7 @@ results noted where they change the interpretation.
   slower on verification, with the same proof size and memory. Proof
   size and memory are properties of the trace, not the machine.
 - The reported final-proof verification times do not establish a
-  complete Leios certificate timing fit. The numerical budget in
-  [PQ-LEIOS §3](../../reports/PQ-LEIOS.md#3-the-real-constraint-set)
+  complete Leios certificate timing fit. The end-to-end timing budget
   remains to be established, including public-input processing, quorum
   checks and the time left after vote arrival. Preferred XMSS proofs
   are about 145 KiB, still above the 90,112-byte body cap.
@@ -395,7 +394,7 @@ results noted where they change the interpretation.
   algebraic hash. Its one clear advantage is memory, 13 GiB against
   30 at rate 1/16 for 1,000 votes.
 
-## Caveats carried into the report
+## Benchmark caveats
 
 - BLAKE2s is a placeholder hash by the authors' own statement; a
   switch to SHA-2 or SHA-3 would change proving time. The SHA3-256
@@ -683,7 +682,7 @@ with the 144.8 KiB minimum, this adds 12.8 KiB and saves 2.787 s,
 about 30% of proving time. It is only 0.369 s slower than the fastest
 tested combination (both rates 1/2, 6.176 s), whose proof is 309.7 KiB.
 
-The report and README use this compromise as the SPHINCS reference.
+The README uses this compromise as the SPHINCS reference.
 The full sweep and smallest-proof result remain above. No dedicated
 Leios proving budget was established by these measurements; the
 announcement-to-inclusion pipeline window also includes other work.
@@ -835,7 +834,7 @@ and uses 3.581 GiB. Finer leaf rates did not improve the minimum
 reported proof size and increased total proving time.
 
 The selected rates therefore remain unchanged from the initial
-2-by-250 trial. The report and README use the fresh sweep's timing
+2-by-250 trial. The README uses the fresh sweep's timing
 and memory figures. The earlier 1.305 s and 6.358 ms are retained in
 the initial trial's history and raw logs; their differences should
 not be interpreted as an implementation change.
@@ -1071,7 +1070,7 @@ Height 8 is the best tested split for the sparse 4,096-slot pattern.
 It increases retained upper-tree storage but reduces preparation latency;
 it does not reduce grinding or the number of active leaves computed at
 key generation. No real-time waits, network traffic, committee selection
-or concurrent node workload were simulated. The report's original
+or concurrent node workload were simulated. The original
 height-12 measurements are retained rather than replaced by these
 experimental results.
 

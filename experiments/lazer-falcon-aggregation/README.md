@@ -2,9 +2,8 @@
 
 Measurements of Falcon-512 and its aggregation through
 [LaZer](https://github.com/lazer-crypto/lazer) and
-[LaBRADOR](https://github.com/lazer-crypto/labrador), for the
-[PQ-LEIOS report](../../reports/PQ-LEIOS.md). The aim is to measure
-proof size and verification cost at 500 and 1,000 signers.
+[LaBRADOR](https://github.com/lazer-crypto/labrador). The aim is to measure proof size
+and verification cost for Leios committees of 500 and 1,000 signers.
 
 The [build instructions](BUILD.md) cover a fresh checkout and list the
 required patches and benchmark scripts.
