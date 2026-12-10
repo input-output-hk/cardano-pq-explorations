@@ -1,0 +1,88 @@
+From: local fix, IOG PQ-LEIOS measurement, 2026-09-30
+Subject: [PATCH] labradoodle: avoid CRT range overflow in ldd_addcheck_ling
+
+Against lazer-crypto/labrador 18b6814bc81ebcdf1c6b7e033fe648d35005937d.
+
+In ldd_addcheck_ling, polxvec_mul_add(c->lin->phi[0], acc2, jlmat_agg[k])
+multiplies a 38-bit polynomial (acc2, refreshed mod Q) by a ~40-bit one
+(jlmat_agg, aggregated JL matrix, not reduced mod Q) over N=256
+coefficients inside the 6-prime CRT ring (P = 2^81.02). The 256-term sums
+are ~2^81 typically and up to 2^85, so coefficients cross P/2 and the lift
+wraps by P, corrupting the linear-garbage constraint by P mod Q
+(80627797136) on isolated coefficients. Prover and verifier compute the same
+wrong constraint; only the tail's exact system check detects it, which is
+why honest 1,000-signature aggregate proofs failed ~40% of the time and 500
+never did. The MAXWIDTH assert in polxvec_mul_add fires here on every run
+when built without -DNDEBUG.
+
+Fix: reduce jlmat_agg[k] mod Q, split each coefficient into lo + 2^20*hi
+(|lo| <= 2^19, |hi| <= 2^17) and accumulate in two steps with a refresh in
+between, keeping intermediates below ~2^65. Enabled with -DFIX_LING_SPLIT so
+the change is opt-in; see ~/lazer/README.md Runs 6-8 for the measurements.
+
+Validation: 9 previously failing seeds and 30 fresh seeds (1,000 and 500
+signatures) verify; exact-arithmetic shadows report 0 mismatches; Python
+demo at 500/1,000 distinct keys verifies 10/10 each. Cost: prover unchanged,
+verifier ~+10% at 1,000 signatures (unoptimized split).
+---
+diff --git a/labradoodle.c b/labradoodle.c
+index ffc0406..4359bbd 100644
+--- a/labradoodle.c
++++ b/labradoodle.c
+@@ -369,7 +369,56 @@ static void ldd_addcheck_ling(
+       }
+     }
+     polxvec_refresh(acc2);
++#if defined(FIX_LING_SPLIT)
++    /* Fix: jlmat_agg entries are ~40 bits and acc2 is 38 bits, so their
++       256-term polynomial product exceeds the CRT range P ~ 2^81 (see
++       README Run 7). Reduce jlmat_agg[k] mod Q, split each coefficient into
++       lo (|lo| <= 2^19) + 2^20 * hi (|hi| <= 2^17), and accumulate in two
++       steps with a refresh in between: intermediates stay below 2^65. */
++    {
++      size_t len = c->lin->phi[0]->len, m, l, t, kk, li;
++      int64_t v, lo_v, *lo = malloc(len*N*sizeof(int64_t)), *hi = malloc(len*N*sizeof(int64_t));
++      polz tz[32]; zz z;
++      polxvec lox, hix, acc2s, sv;
++      for(m=0;m<len;m+=32){
++        l = MIN(32, len-m);
++        polzvec_frompolxvec(tz, jlmat_agg[k], m, 1, l);
++        polzvec_center(tz, l);
++        for(t=0;t<l;t++){
++          for(kk=0;kk<N;kk++){
++            polz_getcoeff(z, tz[t], kk);
++            v = 0;
++            for(li=0;li<L;li++) v += (int64_t)z->limbs[li] << (14*li);
++            lo_v = ((v + ((int64_t)1<<19)) & (((int64_t)1<<20)-1)) - ((int64_t)1<<19);
++            lo[(m+t)*N+kk] = lo_v;
++            hi[(m+t)*N+kk] = (v - lo_v) >> 20;
++          }
++        }
++      }
++      polxvec_init(lox, len, 1);
++      polxvec_init(hix, len, 1);
++      for(m=0;m<len;m+=32){
++        l = MIN(32, len-m);
++        polxvec_init_subvec2(sv, lox, m, 1, l);
++        polxvec_fromint64vec2(sv, &lo[m*N], l, 1, ldexp(1,38)/12.0);
++        polxvec_init_subvec2(sv, hix, m, 1, l);
++        polxvec_fromint64vec2(sv, &hi[m*N], l, 1, ldexp(1,34)/12.0);
++      }
++      polxvec_mul_add(c->lin->phi[0], acc2, lox);
++      polxvec_refresh(c->lin->phi[0]);
++      polxvec_init(acc2s, 1, 1);
++      polxvec_scale(acc2s, acc2, (int64_t)1 << 20);
++      polxvec_refresh(acc2s);
++      polxvec_mul_add(c->lin->phi[0], acc2s, hix);
++      polxvec_free(lox);
++      polxvec_free(hix);
++      polxvec_free(acc2s);
++      free(lo);
++      free(hi);
++    }
++#else
+     polxvec_mul_add(c->lin->phi[0], acc2, jlmat_agg[k]);
++#endif
+     polxvec_refresh(c->lin->phi[0]); // acc2 in LOGQ bits, jlmat_agg in 40 bits
+   }
+ 

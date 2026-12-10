@@ -1,0 +1,43 @@
+[package]
+name = "pq-kes"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Proof of concept for post-quantum KES candidates for Cardano (reports/PQ-PRAOS.md §2b)"
+publish = false
+
+[dependencies]
+blake2 = "0.10"
+ed25519-dalek = "2"
+zeroize = { version = "1", features = ["derive"] }
+# Enabled by `--features mldsa`. FIPS 204 in pure Rust.
+fips204 = { version = "0.4", optional = true }
+rand_chacha = { version = "0.3", optional = true }
+rand_core = { version = "0.6", optional = true }
+# LMS (RFC 8554) is defined over SHA-256, so the dependency is unconditional.
+# The `sha2` feature separately swaps the XMSS primitive from Blake2b-256 to
+# SHA-256, the hash SP 800-208 actually approves.
+sha2 = "0.10"
+# Reduced-budget SLH-DSA leaves (FD24 2^10 sets): the sibling framework
+# crate, SHA-256-simple instantiation, with its cached top-tree signer.
+pq-sphincs = { path = "../pq-sphincs" }
+
+[dev-dependencies]
+criterion = "0.5"
+# The Cardano implementation, used as the Ed25519 baseline and for its
+# interoperability vectors. Not a runtime dependency: nothing in this crate
+# should be tied to an Ed25519-specific construction.
+kes-summed-ed25519 = "0.2"
+
+[features]
+default = []
+mldsa = ["dep:fips204", "dep:rand_chacha", "dep:rand_core"]
+sha2 = []
+
+[[bench]]
+name = "candidates"
+harness = false
+
+[[bench]]
+name = "slot_cached"
+harness = false

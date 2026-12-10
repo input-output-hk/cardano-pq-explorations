@@ -1,0 +1,24 @@
+//// LEGACY MEASUREMENT WRAPPER: signing self.id in a redeemer is circular
+//// through the script-data hash. Do not use as a vault. The corrected
+//// spending-instruction design is in slhdsa_fips_vault.ak and offchain/README.md.
+////
+//// Measurement wrapper for FD24 E-6 (h32 d4 w16, 2^30 signing budget).
+//// Signatures are 5,232 bytes; public keys are 32 bytes (PK.seed || PK.root).
+
+use cardano/transaction.{OutputReference, Transaction}
+use fd24/verify as fd24
+
+validator vault(pk_seed: ByteArray, pk_root: ByteArray) {
+  spend(
+    _datum: Option<Data>,
+    redeemer: ByteArray,
+    _own_ref: OutputReference,
+    self: Transaction,
+  ) {
+    fd24.verify_e6(self.id, redeemer, pk_seed, pk_root)
+  }
+
+  else(_) {
+    fail
+  }
+}

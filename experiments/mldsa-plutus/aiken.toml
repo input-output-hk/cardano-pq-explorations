@@ -1,0 +1,10 @@
+name = "iog/mldsa-plutus"
+version = "0.1.0"
+compiler = "v1.1.21"
+plutus = "v3"
+description = "PoC: ML-DSA-44 (structure-faithful, blake2b-XOF) signature verification in Plutus via Kronecker-substitution ring arithmetic, with CPU/mem cost measurement"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v2.2.0"
+source = "github"

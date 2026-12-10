@@ -1,0 +1,13 @@
+build/
+node_modules/
+plutus.json
+__pycache__/
+/measurements.md
+/results/
+lib/vectors_*.ak
+!lib/vectors_lms_reference.ak
+lib/slhdsa/vectors_*.ak
+!lib/slhdsa/vectors_reference.ak
+lib/xmss/vectors_*.ak
+!lib/xmss/vectors_reference.ak
+lib/wots/vectors_*.ak

@@ -1,0 +1,60 @@
+--- a/crates/rec_aggregation/src/benchmark.rs
++++ b/crates/rec_aggregation/src/benchmark.rs
+@@ -549,6 +549,12 @@
+         verification_secs.push(elapsed);
+     }
+ 
++    if repeat > 1 {
++        if let Ok(dir) = std::env::var("KB_PROFILE_DIR") {
++            profile_verifier(&aggregated, std::path::Path::new(&dir));
++        }
++    }
++
+     BenchmarkReport { nodes, verification_secs }
+ }
+ 
+@@ -626,3 +632,44 @@
+         println!("\nWrote {}", path.display());
+     }
+ }
++
++
++// Opt-in diagnostic harness; runs after the ordinary benchmark timings.
++fn profile_verifier(sig: &SingleMessageAggregateSignature, dir: &std::path::Path) {
++    use crate::single_message_aggregation::check_single_message_pubkeys;
++    std::fs::create_dir_all(dir).unwrap();
++    let mut stages = Vec::new();
++    for _ in 0..30 {
++        let _forbid = parallel::forbid_parallelism();
++        let start = Instant::now();
++        check_single_message_pubkeys(std::hint::black_box(&sig.info.pubkeys)).unwrap();
++        let check = start.elapsed().as_secs_f64();
++        let start = Instant::now();
++        let input = sig.info.build_input_data();
++        let input_secs = start.elapsed().as_secs_f64();
++        let start = Instant::now();
++        let proof = sig.proof.proof.clone();
++        let clone_secs = start.elapsed().as_secs_f64();
++        let start = Instant::now();
++        let verified = crate::verify_inner(input, proof).unwrap();
++        let inner_secs = start.elapsed().as_secs_f64();
++        std::hint::black_box(verified);
++        stages.push([check, input_secs, clone_secs, inner_secs]);
++    }
++    std::fs::write(dir.join("stages.json"), format!("{stages:?}")).unwrap();
++    std::fs::write(dir.join("ready"), std::process::id().to_string()).unwrap();
++    let waiting = Instant::now();
++    while !dir.join("go").exists() {
++        assert!(waiting.elapsed().as_secs() < 60, "profiler did not attach");
++        std::thread::sleep(std::time::Duration::from_millis(20));
++    }
++    let mut samples = Vec::new();
++    for _ in 0..300 {
++        let start = Instant::now();
++        let verified = verify_single_message_aggregate(std::hint::black_box(sig)).unwrap();
++        let elapsed = start.elapsed().as_secs_f64();
++        std::hint::black_box(verified);
++        samples.push(elapsed);
++    }
++    std::fs::write(dir.join("profile-verification.json"), format!("{samples:?}")).unwrap();
++}

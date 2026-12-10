@@ -1,0 +1,333 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -518,6 +518,16 @@
+ ]
+ 
+ [[package]]
++name = "blake2s_simd"
++version = "1.0.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2380c0236432f7b22a70229df30f218f5293870c056beb76f5ca068e3273a366"
++dependencies = [
++ "arrayvec",
++ "constant_time_eq",
++]
++
++[[package]]
+ name = "block-buffer"
+ version = "0.10.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -703,6 +713,12 @@
+  "quote",
+  "unicode-xid",
+ ]
++
++[[package]]
++name = "constant_time_eq"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
+ 
+ [[package]]
+ name = "convert_case"
+@@ -2415,6 +2431,7 @@
+ name = "symetric"
+ version = "0.1.0"
+ dependencies = [
++ "blake2s_simd",
+  "field",
+  "koala-bear",
+  "parallel",
+--- a/crates/backend/symetric/Cargo.toml
++++ b/crates/backend/symetric/Cargo.toml
+@@ -4,6 +4,7 @@
+ edition.workspace = true
+ 
+ [dependencies]
++blake2s_simd = "1"
+ koala-bear = { path = "../koala-bear", package = "koala-bear" }
+ field = { path = "../field", package = "field" }
+ parallel.workspace = true
+--- a/crates/backend/symetric/src/lib.rs
++++ b/crates/backend/symetric/src/lib.rs
+@@ -1,6 +1,9 @@
+ // Credits: Plonky3 (https://github.com/Plonky3/Plonky3) (MIT and Apache-2.0 licenses).
+ 
+ #![cfg_attr(not(test), warn(unused_crate_dependencies))]
++
++pub mod outer_hash;
++pub use outer_hash::*;
+ 
+ mod permutation;
+ pub use permutation::*;
+--- /dev/null
++++ b/crates/backend/symetric/src/outer_hash.rs
+@@ -0,0 +1,88 @@
++//! Experimental terminal-proof hash adapter. NOT a production parameter set.
++//! Leaves, guest Poseidon instructions, signatures, bytecode/public-input hashes
++//! remain unchanged. Only native PCS and Fiat-Shamir operations use this adapter.
++//! The BLAKE2s state map is a random-function construction, NOT a permutation;
++//! `Permutation` below is reused as an execution interface, not a security claim.
++//! Its security requires separate analysis; upstream's proof does not transfer.
++//! Only one top-level benchmark operation may run at once in this process.
++use std::sync::atomic::{AtomicBool, Ordering};
++use field::{Algebra, InjectiveMonomial, PackedValue, PrimeCharacteristicRing, PrimeField32};
++use koala_bear::{KoalaBear, symmetric::Permutation};
++use crate::{Compression, get_poseidon16};
++
++static BLAKE: AtomicBool = AtomicBool::new(false);
++#[derive(Clone, Debug)]
++pub struct OuterHash { blake: bool }
++pub fn outer_hash() -> OuterHash { OuterHash { blake: BLAKE.load(Ordering::SeqCst) } }
++pub fn with_outer_hash<T>(blake: bool, f: impl FnOnce() -> T) -> T {
++    struct Restore(bool);
++    impl Drop for Restore { fn drop(&mut self) { BLAKE.store(self.0, Ordering::SeqCst); } }
++    let _restore = Restore(BLAKE.swap(blake, Ordering::SeqCst));
++    f()
++}
++
++// Canonical little-endian field encoding, domain-separated counter expansion.
++// Take 31-bit candidates and REJECT those >= p, rather than reduce with bias.
++// Different domain tags separate state transitions and Merkle compression.
++fn blake_map(input: [KoalaBear;16], domain: u8, n: usize) -> [KoalaBear;16] {
++    const P: u32 = 2_130_706_433;
++    let mut bytes = [0u8; 69];
++    bytes[0] = domain;
++    for (i,x) in input.iter().enumerate() {
++        bytes[1+4*i..5+4*i].copy_from_slice(&x.as_canonical_u32().to_le_bytes());
++    }
++    let mut out = [KoalaBear::ZERO;16];
++    let mut used = 0;
++    let mut counter = 0u32;
++    while used < n {
++        bytes[65..].copy_from_slice(&counter.to_le_bytes());
++        let hash = blake2s_simd::Params::new().personal(b"LVMroot1").hash(&bytes);
++        for chunk in hash.as_bytes().chunks_exact(4) {
++            let x = u32::from_le_bytes(chunk.try_into().unwrap()) & 0x7fff_ffff;
++            if x < P {
++                out[used] = KoalaBear::from_u32(x);
++                used += 1;
++                if used == n { break; }
++            }
++        }
++        counter = counter.checked_add(1).unwrap();
++    }
++    out
++}
++fn packed_map<P: PackedValue<Value=KoalaBear>>(input: &mut [P;16], domain:u8, n:usize) {
++    for lane in 0..P::WIDTH {
++        let output=blake_map(std::array::from_fn(|i| input[i].as_slice()[lane]),domain,n);
++        for i in 0..16 { input[i].as_slice_mut()[lane] = output[i]; }
++    }
++}
++impl<P> Permutation<[P;16]> for OuterHash
++where P: PackedValue<Value=KoalaBear> + Algebra<KoalaBear> + InjectiveMonomial<3> {
++    fn permute_mut(&self, input: &mut [P;16]) {
++        if self.blake { packed_map(input,1,16); } else { get_poseidon16().permute_mut(input); }
++    }
++}
++impl<P> Compression<[P;16]> for OuterHash
++where P: PackedValue<Value=KoalaBear> + Algebra<KoalaBear> + InjectiveMonomial<3> {
++    fn compress_mut(&self, input: &mut [P;16]) {
++        if self.blake { packed_map(input,2,8); } else { get_poseidon16().compress_mut(input); }
++    }
++}
++#[cfg(test)] mod tests {
++    use super::*;
++    use field::Field;
++    #[test] fn packed_scalar_and_domains() {
++        type Pack = <KoalaBear as Field>::Packing;
++        let h=OuterHash { blake:true };
++        let mut a:[Pack;16]=std::array::from_fn(|i| Pack::from_fn(|j| KoalaBear::from_usize(i*17+j)));
++        let original=a;
++        h.permute_mut(&mut a);
++        for lane in 0..Pack::WIDTH {
++            let mut s=std::array::from_fn(|i| original[i].as_slice()[lane]);
++            h.permute_mut(&mut s);
++            for i in 0..16 { assert_eq!(a[i].as_slice()[lane],s[i]); }
++            let mut c=std::array::from_fn(|i| original[i].as_slice()[lane]);
++            h.compress_mut(&mut c);
++            assert_ne!(&c[..8],&s[..8]);
++        }
++    }
++}
+--- a/crates/lean_prover/src/prove_execution.rs
++++ b/crates/lean_prover/src/prove_execution.rs
+@@ -41,7 +41,7 @@
+     if memory.len() < min_memory_size {
+         memory.resize(min_memory_size, F::ZERO);
+     }
+-    let mut prover_state = ProverState::new(get_poseidon16().clone(), fiat_shamir_domain_sep(bytecode));
++    let mut prover_state = ProverState::new(outer_hash(), fiat_shamir_domain_sep(bytecode));
+     prover_state.observe_scalars(public_input);
+     prover_state.add_base_scalars(
+         &[
+--- a/crates/lean_prover/src/verify_execution.rs
++++ b/crates/lean_prover/src/verify_execution.rs
+@@ -24,7 +24,7 @@
+         });
+     }
+     let mut verifier_state =
+-        VerifierState::<EF, _>::new(proof, get_poseidon16().clone(), fiat_shamir_domain_sep(bytecode))?;
++        VerifierState::<EF, _>::new(proof, outer_hash(), fiat_shamir_domain_sep(bytecode))?;
+     verifier_state.observe_scalars(public_input);
+     let dims = verifier_state
+         .next_base_scalars_vec(2 + N_TABLES)?
+--- a/crates/whir/src/merkle.rs
++++ b/crates/whir/src/merkle.rs
+@@ -6,7 +6,7 @@
+ use field::ExtensionField;
+ use field::PackedValue;
+ use field::PrimeCharacteristicRing;
+-use koala_bear::{KoalaBear, default_koalabear_poseidon1_16};
++use koala_bear::KoalaBear;
+ use poly::*;
+ 
+ use symetric::merkle::unpack_array;
+@@ -41,7 +41,7 @@
+ ) -> RoundMerkleTree<KoalaBear> {
+     // Leaf hashing is an overwrite sponge (raw permutation); the 2->1 tree climb is compression.
+     // `perm` (Poseidon16) implements both `Permutation` and `Compression`, so it serves both roles.
+-    let perm = default_koalabear_poseidon1_16();
++    let perm = symetric::outer_hash();
+     let n_zero_suffix_rate_chunks = (full_base_width - effective_base_width) / 8;
+     let iv_first = KoalaBear::from_usize(full_base_width);
+     let scalar_state = symetric::precompute_zero_suffix_state::<KoalaBear, _, 16, 8, DIGEST_ELEMS>(
+@@ -80,7 +80,7 @@
+     data: Vec<EF>,
+     proof: &Vec<[KoalaBear; DIGEST_ELEMS]>,
+ ) -> bool {
+-    let perm = default_koalabear_poseidon1_16();
++    let perm = symetric::outer_hash();
+     let log_max_height = utils::log2_strict_usize(dimension.height);
+     let base_data = EF::flatten_to_base(data);
+     symetric::merkle::merkle_verify::<_, _, _, DIGEST_ELEMS, 16, 8>(
+--- a/crates/backend/fiat-shamir/src/verifier.rs
++++ b/crates/backend/fiat-shamir/src/verifier.rs
+@@ -8,7 +8,7 @@
+ use field::PrimeField64;
+ use koala_bear::KoalaBearExtension;
+ use koala_bear::symmetric::Permutation;
+-use koala_bear::{KoalaBear, default_koalabear_poseidon1_16};
++use koala_bear::KoalaBear;
+ use std::collections::VecDeque;
+ use std::iter::repeat_n;
+ use symetric::CAPACITY;
+@@ -78,7 +78,7 @@
+         merkle_height: usize,
+         leaf_len: usize,
+     ) -> Option<Vec<MerkleOpening<KoalaBear>>> {
+-        let perm = default_koalabear_poseidon1_16();
++        let perm = symetric::outer_hash();
+         let hash_fn = |data: &[KoalaBear]| symetric::hash_slice_rtl::<_, _, 16, 8, DIGEST_LEN_FE>(&perm, data);
+         let combine_fn = |left: &[KoalaBear; DIGEST_LEN_FE], right: &[KoalaBear; DIGEST_LEN_FE]| {
+             symetric::compress(&perm, [*left, *right])
+--- a/crates/backend/fiat-shamir/src/transcript.rs
++++ b/crates/backend/fiat-shamir/src/transcript.rs
+@@ -36,6 +36,11 @@
+ }
+ 
+ impl<F: Field> Proof<F> {
++    /// Negative-control hook for the isolated mixed-hash benchmark.
++    pub fn benchmark_corrupt_transcript(&mut self) {
++        let i = self.transcript.len() / 2;
++        self.transcript[i] += F::ONE;
++    }
+     pub fn proof_size_fe(&self) -> usize {
+         let merkle_size: usize = self
+             .merkle_paths
+--- a/crates/rec_aggregation/src/single_message_aggregation.rs
++++ b/crates/rec_aggregation/src/single_message_aggregation.rs
+@@ -309,7 +309,7 @@
+     let message = &message;
+     let verified_children: Vec<InnerVerified> = children
+         .iter()
+-        .map(verify_single_message_aggregate)
++        .map(|child| with_outer_hash(false, || verify_single_message_aggregate(child)))
+         .collect::<Result<_, _>>()?;
+     let children: Vec<&[XmssPublicKey]> = children.iter().map(|c| c.info.pubkeys.as_slice()).collect();
+     let children = children.as_slice();
+--- a/crates/xmss/src/signers_cache.rs
++++ b/crates/xmss/src/signers_cache.rs
+@@ -87,9 +87,9 @@
+     let rest = parallel::par_map_collect(n_rest, |i| {
+         let signer = compute_signer(1 + i);
+         let done = completed.fetch_add(1, Ordering::Relaxed) + 1;
+-        print!(
++        eprint!(
+             "\rPrecomputing benchmark signatures (cached after first run): {:.0}%",
+             100.0 * done as f64 / NUM_BENCHMARK_SIGNERS as f64
+         );
+         signer
+     });
+@@ -97,4 +97,4 @@
+-    println!(
++    eprintln!(
+         "\rGenerating signatures for benchmark (one-time operation): 100% - done ({:.2}s)",
+         time.elapsed().as_secs_f32()
+     );
+--- /dev/null
++++ b/examples/mixed_outer.rs
+@@ -0,0 +1,62 @@
++use std::time::Instant;
++use backend::*;
++use rec_aggregation::*;
++use xmss::signers_cache::{get_benchmark_signatures, message_for_benchmark, BENCHMARK_SLOT};
++use lean_vm::F;
++
++fn main() {
++    let a:Vec<String>=std::env::args().collect();
++    let n:usize=a[1].parse().unwrap();
++    let rate:usize=a[2].parse().unwrap();
++    let mode=&a[3];
++    let blake=match mode.as_str() { "poseidon"=>false,"blake2s"=>true,_=>panic!("unknown mode") };
++    let repeats:usize=a.get(4).map(|s|s.parse().unwrap()).unwrap_or(3);
++    precompute_dft_twiddles::<F>(1<<24);
++    init_aggregation_bytecode();
++    let cache=get_benchmark_signatures();
++    let mut children=Vec::new();
++    let mut leaf_times=Vec::new();
++    for i in 0..2 {
++        let start=Instant::now();
++        let child=aggregate_single_message_signatures(&[],cache[i*n..(i+1)*n].to_vec(),message_for_benchmark(),BENCHMARK_SLOT,rate).unwrap();
++        let secs=start.elapsed().as_secs_f64();
++        assert!(verify_single_message_aggregate(&child).is_ok());
++        leaf_times.push(secs);
++        println!("{{\"event\":\"leaf\",\"index\":{i},\"votes\":{n},\"seconds\":{secs},\"verified\":true}}");
++        children.push(child);
++    }
++    let mut last=None;
++    // One warmup root followed by measured repetitions, identical children for both backends.
++    for trial in 0..=repeats {
++        let start=Instant::now();
++        let root=with_outer_hash(blake, || aggregate_single_message_signatures(&children,vec![],message_for_benchmark(),BENCHMARK_SLOT,rate)).unwrap();
++        let secs=start.elapsed().as_secs_f64();
++        assert!(with_outer_hash(blake, || verify_single_message_aggregate(&root)).is_ok());
++        let size=root.proof.proof.proof_size_fe()*F::bits();
++        let serialized=root.to_bytes_without_pubkeys().len();
++        println!("{{\"event\":\"root\",\"mode\":\"{mode}\",\"trial\":{trial},\"seconds\":{secs},\"estimated_proof_bytes\":{},\"serialized_without_keys_bytes\":{serialized},\"verified\":true}}",size.div_ceil(8));
++        last=Some(root);
++    }
++    let root=last.unwrap();
++    for trial in 0..30 {
++        let start=Instant::now();
++        assert!(with_outer_hash(blake, || verify_single_message_aggregate(&root)).is_ok());
++        println!("{{\"event\":\"verify\",\"trial\":{trial},\"ms\":{}}}",start.elapsed().as_secs_f64()*1000.0);
++    }
++    assert!(with_outer_hash(!blake, || verify_single_message_aggregate(&root)).is_err(),"wrong backend accepted");
++    let mut bad=root.clone(); bad.info.core.message[0]^=1;
++    assert!(with_outer_hash(blake, || verify_single_message_aggregate(&bad)).is_err(),"wrong message accepted");
++    let mut bad=root.clone(); bad.info.core.slot+=1;
++    assert!(with_outer_hash(blake, || verify_single_message_aggregate(&bad)).is_err(),"wrong slot accepted");
++    let mut bad=root.clone(); bad.info.pubkeys.pop();
++    assert!(with_outer_hash(blake, || verify_single_message_aggregate(&bad)).is_err(),"wrong signer set accepted");
++    let mut bad=root.clone(); bad.proof.proof.benchmark_corrupt_transcript();
++    assert!(with_outer_hash(blake, || verify_single_message_aggregate(&bad)).is_err(),"corrupt transcript accepted");
++    let bytes=root.to_bytes(); let decoded=SingleMessageAggregateSignature::from_bytes(&bytes).unwrap();
++    assert!(with_outer_hash(blake, || verify_single_message_aggregate(&decoded)).is_ok());
++    let mut bad_children=children.clone(); bad_children[0].info.core.message[0]^=1;
++    assert!(with_outer_hash(blake, || aggregate_single_message_signatures(&bad_children,vec![],message_for_benchmark(),BENCHMARK_SLOT,rate)).is_err());
++    let mut bad_children=children.clone(); bad_children[0].proof.proof.benchmark_corrupt_transcript();
++    assert!(with_outer_hash(blake, || aggregate_single_message_signatures(&bad_children,vec![],message_for_benchmark(),BENCHMARK_SLOT,rate)).is_err());
++    println!("{{\"event\":\"checks\",\"wrong_backend_rejected\":true,\"wrong_message_rejected\":true,\"wrong_slot_rejected\":true,\"wrong_signers_rejected\":true,\"corrupt_proof_rejected\":true,\"bad_children_rejected\":true,\"serialization_roundtrip\":true}}");
++}

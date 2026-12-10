@@ -1,0 +1,10 @@
+{
+  "name": "hash-sigs-plutus-vault-test",
+  "private": true,
+  "type": "module",
+  "scripts": { "test:vault": "node offchain/vault-test.mjs" },
+  "dependencies": {
+    "@lucid-evolution/lucid": "0.5.5",
+    "scalus": "1.4.1"
+  }
+}

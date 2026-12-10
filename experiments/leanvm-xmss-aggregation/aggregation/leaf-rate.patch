@@ -1,0 +1,27 @@
+diff --git a/crates/rec_aggregation/src/benchmark.rs b/crates/rec_aggregation/src/benchmark.rs
+index 31556400..1820719c 100644
+--- a/crates/rec_aggregation/src/benchmark.rs
++++ b/crates/rec_aggregation/src/benchmark.rs
+@@ -187,6 +187,13 @@ pub fn run_recursion(
+     let guest_instructions = crate::aggregation::unified_guest().code_len();
+     let compile_time = started.elapsed();
+ 
++    // LEAF_LOG_INV_RATE sets the leaves' rate exponent separately from the
++    // step's, so a fine final rate need not be paid on the leaves. Defaults
++    // to the CLI's rate.
++    let leaf_log_inv_rate = std::env::var("LEAF_LOG_INV_RATE")
++        .ok()
++        .and_then(|v| v.parse::<usize>().ok())
++        .unwrap_or(log_inv_rate);
+     let children: Vec<EthereumProof> = (0..n)
+         .map(|k| {
+             aggregate(
+@@ -195,7 +202,7 @@ pub fn run_recursion(
+                 all_sphincs[k * sphincs_per_leaf..(k + 1) * sphincs_per_leaf].to_vec(),
+                 &blobs(blobs_per_leaf, k as u64),
+                 None,
+-                log_inv_rate,
++                leaf_log_inv_rate,
+             )
+             .expect("leaf aggregates")
+         })

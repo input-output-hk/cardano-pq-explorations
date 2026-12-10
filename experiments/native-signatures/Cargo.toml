@@ -1,0 +1,12 @@
+[package]
+name = "native-signatures"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ed25519-dalek = "=2.2.0"
+fips204 = "=0.4.6"
+rand_chacha = "=0.3.1"
+rand_core = { version = "=0.6.4", features = ["getrandom"] }
+pq-kes = { path = "../pq-kes", features = ["sha2"] }

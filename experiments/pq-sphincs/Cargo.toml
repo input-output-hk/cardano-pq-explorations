@@ -1,0 +1,20 @@
+[package]
+name = "pq-sphincs"
+version = "0.1.0"
+edition = "2021"
+description = "Runtime-parameterised SPHINCS+ framework for benchmarking SPHINCS+C and PORS+FP variants"
+
+[dependencies]
+sha2 = "0.10"
+sha3 = "0.10"
+
+[dev-dependencies]
+aes = "0.8"
+hex = "0.4"
+
+# Hashing dominates everything; unoptimised test runs are useless.
+[profile.dev]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 3

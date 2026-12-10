@@ -1,0 +1,32 @@
+--- a/crates/rec_aggregation/src/benchmark.rs
++++ b/crates/rec_aggregation/src/benchmark.rs
+@@ -125,6 +125,8 @@
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct BenchmarkReport {
+     pub nodes: Vec<NodeReport>,
++    /// Warm verification calls on the final root proof; setup and decoding excluded.
++    pub verification_secs: Vec<f64>,
+ }
+ 
+ impl BenchmarkReport {
+@@ -535,7 +537,19 @@
+ 
+     verify_single_message_aggregate(&aggregated).expect("root single-message proof failed to verify");
+ 
+-    BenchmarkReport { nodes }
++    // The existing verification above also warms the verifier. Keep proving
++    // timings unchanged and record each successful call separately.
++    let mut verification_secs = Vec::with_capacity(30);
++    for _ in 0..30 {
++        let start = Instant::now();
++        let verified = verify_single_message_aggregate(std::hint::black_box(&aggregated))
++            .expect("root single-message proof failed to verify");
++        let elapsed = start.elapsed().as_secs_f64();
++        std::hint::black_box(verified);
++        verification_secs.push(elapsed);
++    }
++
++    BenchmarkReport { nodes, verification_secs }
+ }
+ 
+ // TODO is there a better fix?

@@ -1,0 +1,14 @@
+--- a/crates/xmss/src/xmss.rs
++++ b/crates/xmss/src/xmss.rs
+@@ -182,6 +182,11 @@
+     let (first_epoch, last_epoch) = (epoch_start as u64, epoch_end as u64);
+ 
+     let split_level = primitives::log2_ceil_usize((last_epoch - first_epoch + 1) as usize).div_ceil(2);
++    // Experiment-only override: select the cache split when generating a key.
++    let split_level = std::env::var("BENCH_XMSS_SUBTREE_HEIGHT")
++        .map(|s| s.parse::<usize>().expect("integer subtree height"))
++        .unwrap_or(split_level);
++    assert!((1..=LOG_LIFETIME).contains(&split_level));
+ 
+     // The bottom subtrees are the only fan-out in key generation: `O(sqrt(R))` of
+     // them, each independent, each holding only its own `O(sqrt(R))` layers, so
