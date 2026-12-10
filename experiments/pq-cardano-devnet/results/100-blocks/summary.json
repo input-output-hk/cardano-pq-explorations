@@ -1,0 +1,270 @@
+{
+  "A": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 793,
+      "median": 795.0,
+      "mean": 794.77,
+      "max": 795
+    },
+    "failures": {},
+    "workload": null,
+    "header": {
+      "p50_ms": 211.946,
+      "p95_ms": 376.3548,
+      "missing": 3
+    },
+    "body": {
+      "p50_ms": 319.392,
+      "p95_ms": 484.2605,
+      "missing": 9
+    },
+    "adopted": {
+      "p50_ms": 323.627,
+      "p95_ms": 487.5855,
+      "missing": 12
+    }
+  },
+  "A1": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 3557,
+      "median": 50470.0,
+      "mean": 52958.62,
+      "max": 89121
+    },
+    "failures": {},
+    "workload": {
+      "config": {
+        "rate_per_second": 3.4,
+        "outputs_per_tx": 32,
+        "lovelace_per_output": 2000000,
+        "fee": 1000000,
+        "lanes": 64,
+        "per_lane": 192
+      },
+      "started_at": 1791303807.8334343,
+      "stopped_at": 1791304936.6190286,
+      "prepared": 12288,
+      "scheduled": 3839,
+      "accepted": 3839,
+      "accepted_before_stop": 3839,
+      "included_at_end": 3832,
+      "failed": 0,
+      "not_attempted": 0,
+      "error_examples": [],
+      "transaction_bytes": [
+        1382,
+        1383
+      ],
+      "witness": {
+        "key": {
+          "type": "VKey (VerKeyEd25519DSIGN",
+          "bytes": 32
+        },
+        "signature": {
+          "type": "SignedDSIGN (SigEd25519DSIGN",
+          "bytes": 64
+        }
+      }
+    },
+    "header": {
+      "p50_ms": 241.304,
+      "p95_ms": 539.7477,
+      "missing": 2
+    },
+    "body": {
+      "p50_ms": 421.741,
+      "p95_ms": 797.1777,
+      "missing": 5
+    },
+    "adopted": {
+      "p50_ms": 437.31,
+      "p95_ms": 817.4437,
+      "missing": 8
+    },
+    "estimated_body_occupancy_percent": 57.9
+  },
+  "B": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 4269,
+      "median": 4271.0,
+      "mean": 4270.87,
+      "max": 4271
+    },
+    "failures": {},
+    "workload": null,
+    "header": {
+      "p50_ms": 216.3625,
+      "p95_ms": 382.8255,
+      "missing": 4
+    },
+    "body": {
+      "p50_ms": 323.572,
+      "p95_ms": 489.9883,
+      "missing": 13
+    },
+    "adopted": {
+      "p50_ms": 327.901,
+      "p95_ms": 493.268,
+      "missing": 19
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 4.27,
+      "block_bootstrap_95_percent_interval_ms": [
+        3.02,
+        5.37
+      ]
+    }
+  },
+  "C": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 4269,
+      "median": 4271.0,
+      "mean": 4270.71,
+      "max": 4271
+    },
+    "failures": {},
+    "workload": null,
+    "header": {
+      "p50_ms": 216.562,
+      "p95_ms": 383.349,
+      "missing": 1
+    },
+    "body": {
+      "p50_ms": 323.07,
+      "p95_ms": 489.6492,
+      "missing": 4
+    },
+    "adopted": {
+      "p50_ms": 327.0435,
+      "p95_ms": 493.2447,
+      "missing": 6
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 3.42,
+      "block_bootstrap_95_percent_interval_ms": [
+        2.09,
+        4.7
+      ]
+    }
+  },
+  "D": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 10270,
+      "median": 10272.0,
+      "mean": 10271.71,
+      "max": 10272
+    },
+    "failures": {},
+    "workload": null,
+    "header": {
+      "p50_ms": 232.0795,
+      "p95_ms": 410.2999,
+      "missing": 6
+    },
+    "body": {
+      "p50_ms": 342.002,
+      "p95_ms": 517.3889,
+      "missing": 21
+    },
+    "adopted": {
+      "p50_ms": 345.824,
+      "p95_ms": 520.859,
+      "missing": 29
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 22.2,
+      "block_bootstrap_95_percent_interval_ms": [
+        21.06,
+        23.25
+      ]
+    }
+  },
+  "E": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 89564,
+      "median": 89581.0,
+      "mean": 89579.04,
+      "max": 89581
+    },
+    "failures": {},
+    "workload": {
+      "config": {
+        "rate_per_second": 3.4,
+        "outputs_per_tx": 32,
+        "lovelace_per_output": 2000000,
+        "fee": 1000000,
+        "lanes": 64,
+        "per_lane": 192
+      },
+      "started_at": 1791308770.4594853,
+      "stopped_at": 1791309860.355845,
+      "prepared": 12288,
+      "scheduled": 3706,
+      "accepted": 1704,
+      "accepted_before_stop": 1700,
+      "included_at_end": 1699,
+      "failed": 0,
+      "not_attempted": 2002,
+      "error_examples": [],
+      "transaction_bytes": [
+        5020,
+        5021
+      ],
+      "witness": {
+        "key": {
+          "type": "VKey (VerKeyMLDSA44DSIGN",
+          "bytes": 1312
+        },
+        "signature": {
+          "type": "SignedDSIGN (SigMLDSA44DSIGN",
+          "bytes": 2420
+        }
+      }
+    },
+    "header": {
+      "p50_ms": 442.662,
+      "p95_ms": 853.1635,
+      "missing": 18
+    },
+    "body": {
+      "p50_ms": 783.839,
+      "p95_ms": 1168.7035,
+      "missing": 29
+    },
+    "adopted": {
+      "p50_ms": 791.7695,
+      "p95_ms": 1174.8727,
+      "missing": 44
+    },
+    "comparison": {
+      "baseline": "A1",
+      "adopted_p50_difference_ms": 354.46,
+      "block_bootstrap_95_percent_interval_ms": [
+        331.29,
+        390.11
+      ]
+    },
+    "estimated_body_occupancy_percent": 94.7
+  }
+}

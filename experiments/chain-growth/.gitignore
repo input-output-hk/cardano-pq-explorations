@@ -1,0 +1,5 @@
+# raw Koios listings and script outputs; both reproduce from the scripts
+# (reproduction commands are in each report); only reports and scripts are committed
+data/
+out/
+__pycache__/

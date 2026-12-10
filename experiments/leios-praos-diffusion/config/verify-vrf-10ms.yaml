@@ -1,0 +1,5 @@
+# Overlay: hypothetical post-quantum VRF verification costing 10 ms per
+# header on top of the ML-DSA-44 KES candidate (PQ-HEADER-DIFFUSION section
+# 3.5 treats +10 ms per hop as the pessimistic case). No PQ VRF has been
+# measured; this bounds what diffusion would tolerate.
+rb-head-validation-cpu-time-ms: 10.505

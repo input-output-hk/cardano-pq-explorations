@@ -1,0 +1,16 @@
+nodes: 12   blocks after warm-up: 30   (block, node) pairs: 330
+block size at producer (bytes): min 4269  median 4271  max 4271
+
+delta from forge (ms)        n       p50       p90       p95       p99       max  missing
+header                     327     213.0     374.1     377.1     382.9     477.3        3
+body                       321     318.9     477.7     482.1     492.2     583.3        9
+adopted                    317     322.6     479.8     485.5     493.9     585.6       13
+
+adopted by hop count         n       p50       p95       max
+1 hop(s)                     90     159.8     163.2     171.2
+2 hop(s)                    170     323.4     332.4     431.8
+3 hop(s)                     57     480.2     510.3     585.6
+
+no size-limit or operational bearer failure words in logs
+MuxErrored during recorded shutdown: 15 (reported separately; not proof of cause)
+wrote /workspace/experiments/pq-cardano-devnet/results/current/B.json

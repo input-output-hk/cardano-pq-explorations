@@ -1,0 +1,6 @@
+package cardano-protocol
+  ghc-options: -DPQ_KES_MLDSA44
+package kes-agent-crypto
+  ghc-options: -DPQ_KES_MLDSA44
+package cardano-diffusion
+  ghc-options: -DPQ_MAX_HEADER_BYTES=20000

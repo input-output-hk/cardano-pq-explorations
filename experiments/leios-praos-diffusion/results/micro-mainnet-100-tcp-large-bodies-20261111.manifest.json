@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-11T17:07:18.570592+00:00",
+  "purpose": "Exploratory fixed-body diffusion up to 450 kB; no simulated transaction traffic.",
+  "simulator_commit": "41fd383dacd3a1be1306c7de70732c5379bd98c7",
+  "build_command": "cargo build --release --locked -p sim-cli",
+  "build_directory": "external/leios-tools/sim-rs",
+  "run_directory": "experiments/leios-praos-diffusion",
+  "run_command": "HEADERS=\"\" BODIES=\"0 90000 150000 225000 300000 450000\" TAG=large-bodies-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v3-bw10.yaml 3000",
+  "slots": 3000,
+  "seed": 1,
+  "nodes": 100,
+  "header_bytes": 870,
+  "body_bytes": [
+    0,
+    90000,
+    150000,
+    225000,
+    300000,
+    450000
+  ],
+  "engine": "sequential",
+  "tcp_congestion_control": true,
+  "simulate_transactions": false,
+  "analysis_command_template": "python3 analyze.py runs/topology-v3-bw10-large-bodies-20261111-b{body_bytes}.jsonl.gz topologies/topology-v3-bw10.yaml --label b{body_bytes} --until 3000 --csv",
+  "sha256": {
+    "config/praos-base.yaml": "a1612bced87203933db9cb9fe7baa9d18c52f7588358f7423ee9150e45d19548",
+    "config/large-bodies.yaml": "fd3322c40426524901d03ecfa71cf22389cbdabe3e31aec07dd5cb9867127ec7",
+    "topologies/topology-v3-bw10.yaml": "7f5a70a4152108b307814c8bf736be1179cf5ff317de4d6e9d3991536d6c4c46",
+    "sweep.sh": "692fb0f5ecf3686144b7e088c6b958ed1dcba95c74d609df2c323a65900715eb",
+    "analyze.py": "d5d8bb3601e25835d536156d02050a3f365e710be2349f040821fbe7680384a0"
+  },
+  "status": "complete",
+  "simulator_binary_sha256": "9fd919247524ffb8fe723350f765bf52e7b92ad6eec4bb71f571a6a7c1f6ed87",
+  "completed_at": "2026-11-11T17:08:24.182127+00:00",
+  "trace_sha256": {
+    "runs/topology-v3-bw10-large-bodies-20261111-b0.jsonl.gz": "cbc1d0ef35f16b96dcd48148606494ff6f56be32fa924ebfe225563f49281ce5",
+    "runs/topology-v3-bw10-large-bodies-20261111-b90000.jsonl.gz": "12468e9044f33fb10970c0c2d931894122cde1c49026477ac4408fd05910f81c",
+    "runs/topology-v3-bw10-large-bodies-20261111-b150000.jsonl.gz": "442c7a5a451b4a208aa71cb25811e79b63932983fb60fd590d3ea69e3ff08ece",
+    "runs/topology-v3-bw10-large-bodies-20261111-b225000.jsonl.gz": "4793e86276dc29363ecff2eb280280419b8d19f11da279683d8470ce335f2850",
+    "runs/topology-v3-bw10-large-bodies-20261111-b300000.jsonl.gz": "e33dcbd6ed717cb219b7ab36b0fdd5a96d25ea352ee4909f4142cb81167771bb",
+    "runs/topology-v3-bw10-large-bodies-20261111-b450000.jsonl.gz": "930e4e26fc64e5eeeab88efcf956488db789e5d3262ab0ce67a0e714e40ee863"
+  },
+  "baseline_check": "0 B and 90,000 B reproduce every saved CSV metric exactly (132 blocks each).",
+  "coverage_note": "Median recipient coverage is 0.99: the block producer has no receive event.",
+  "results_csv": "results/micro-mainnet-100-tcp-large-bodies-20261111.csv",
+  "analysis_output": "results/micro-mainnet-100-tcp-large-bodies-20261111.analysis.txt"
+}

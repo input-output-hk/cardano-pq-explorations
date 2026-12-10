@@ -1,0 +1,21 @@
+cabal-version: 3.0
+name: pq-header-checks
+version: 0.1.0.0
+build-type: Simple
+
+executable pq-header-checks
+  main-is: Main.hs
+  default-language: Haskell2010
+  ghc-options: -Wall -Werror
+  build-depends:
+    base >=4.18 && <5,
+    bytestring,
+    cardano-crypto-class,
+    cardano-ledger-binary,
+    cardano-ledger-core,
+    cardano-protocol,
+    cardano-slotting,
+    containers,
+    mtl,
+    ouroboros-consensus:{ouroboros-consensus, protocol, cardano},
+    serialise

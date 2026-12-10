@@ -1,0 +1,49 @@
+nodes: 12   blocks after warm-up: 100   (block, node) pairs: 1100
+block size at producer (bytes): min 3557  median 50470  max 89121
+blocks more than 1.5x the median size:
+  slot 479  0f14f6f76b90d155  89100 bytes
+  slot 519  979a4e9e9e242123  78081 bytes
+  slot 558  7e13be5c4902d4be  89107 bytes
+  slot 612  c130008fe186b822  89102 bytes
+  slot 628  c541f1e18bbc8f16  89116 bytes
+  slot 642  fb8204d182bf9f97  89121 bytes
+  slot 645  d19ca265d3fde3c4  86344 bytes
+  slot 717  1fbf2b17c0a2e064  89121 bytes
+  slot 724  2a648691acb54681  89097 bytes
+  slot 726  90f02a7306aff270  89121 bytes
+  slot 740  f06f1b41a6d2dc2a  78081 bytes
+  slot 849  397e38b25eca7599  89121 bytes
+  slot 866  a10d862fe776f605  89121 bytes
+  slot 946  64f1c37d2055aaa4  79460 bytes
+  slot 962  2a3f32990921a9dd  76701 bytes
+  slot 983  d0524871e5b69f9f  89114 bytes
+  slot 1040  34d9c5b6ce075312  89121 bytes
+  slot 1046  fb50d313a46a0533  89111 bytes
+  slot 1060  16fb369b4957c947  89107 bytes
+  slot 1148  80ba53d39e969a50  79461 bytes
+  slot 1174  db973c5781aab39b  89097 bytes
+  slot 1197  6b5037e029c5c718  89121 bytes
+  slot 1243  24af6e0465890cc1  80841 bytes
+  slot 1276  e24cefab628a1a29  89097 bytes
+  slot 1305  335acf5ccdb9e4ba  89121 bytes
+  slot 1325  60455bf20052ac49  87717 bytes
+  slot 1429  12d1426851e2d8d2  89121 bytes
+  slot 1435  26e8345be97bac47  89110 bytes
+  slot 1483  c83bbcf54ac0f989  89121 bytes
+  slot 1527  b6ff930eef7d7359  89097 bytes
+  slot 1529  fa47cd06c3e237d5  89121 bytes
+  slot 1534  40c59af16b2c520b  83601 bytes
+
+delta from forge (ms)        n       p50       p90       p95       p99       max  missing
+header                    1098     241.3     471.0     539.7     844.5     865.2        2
+body                      1095     421.7     755.6     797.2    1157.6    1179.0        5
+adopted                   1092     437.3     779.1     817.4    1174.0    1212.7        8
+
+adopted by hop count         n       p50       p95       max
+1 hop(s)                    300     204.5     402.3     411.6
+2 hop(s)                    594     458.4     814.8     861.6
+3 hop(s)                    198     618.3    1175.8    1212.7
+
+no size-limit or operational bearer failure words in logs
+MuxErrored during recorded shutdown: 11 (reported separately; not proof of cause)
+wrote /workspace/experiments/pq-cardano-devnet/results/100-blocks/A1.json

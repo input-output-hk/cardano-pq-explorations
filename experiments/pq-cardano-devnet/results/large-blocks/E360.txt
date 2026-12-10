@@ -1,0 +1,16 @@
+nodes: 12   blocks after warm-up: 100   (block, node) pairs: 1100
+block size at producer (bytes): min 360531  median 360555  max 360555
+
+delta from forge (ms)        n       p50       p90       p95       p99       max  missing
+header                    1081     694.1    1421.4    1442.3    1511.9    2173.6       19
+body                      1073    1358.6    1948.9    1972.3    2039.5    2395.6       27
+adopted                   1064    1381.6    1967.3    1992.8    2059.1    2412.4       36
+
+adopted by hop count         n       p50       p95       max
+1 hop(s)                    294     652.8     677.8     931.4
+2 hop(s)                    579    1391.2    1470.1    1954.6
+3 hop(s)                    191    1971.2    2059.7    2412.4
+
+no size-limit or operational bearer failure words in logs
+MuxErrored during recorded shutdown: 14 (reported separately; not proof of cause)
+wrote /workspace/experiments/pq-cardano-devnet/results/large-blocks/E360.json

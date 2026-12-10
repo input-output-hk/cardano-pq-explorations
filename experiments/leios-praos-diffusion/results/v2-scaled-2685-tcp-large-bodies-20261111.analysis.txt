@@ -1,0 +1,27 @@
+b90000: 100 blocks, header 870 B, block 90870 B, 2685 nodes (773 with stake)
+  coverage: header 1.000  body 1.000
+  header arrival  p50     111 ms   p95     629 ms
+  block arrival   p50     501 ms   p95    1849 ms   p95(stake)    1750 ms   max    3186 ms
+label,blocks,header_bytes,size_bytes,h_p50,h_p95,b_p50,b_p95,b_p95_stake,b_max
+b90000,100,870,90870,0.1111,0.6293,0.5009,1.8495,1.7503,3.1859
+
+b150000: 100 blocks, header 870 B, block 150870 B, 2685 nodes (773 with stake)
+  coverage: header 1.000  body 1.000
+  header arrival  p50     111 ms   p95     629 ms
+  block arrival   p50     698 ms   p95    2268 ms   p95(stake)    2215 ms   max    3873 ms
+label,blocks,header_bytes,size_bytes,h_p50,h_p95,b_p50,b_p95,b_p95_stake,b_max
+b150000,100,870,150870,0.1112,0.6293,0.6977,2.2678,2.2151,3.8727
+
+b300000: 100 blocks, header 870 B, block 300870 B, 2685 nodes (773 with stake)
+  coverage: header 1.000  body 1.000
+  header arrival  p50     111 ms   p95     629 ms
+  block arrival   p50    1174 ms   p95    2993 ms   p95(stake)    3042 ms   max    4783 ms
+label,blocks,header_bytes,size_bytes,h_p50,h_p95,b_p50,b_p95,b_p95_stake,b_max
+b300000,100,870,300870,0.1114,0.6295,1.1745,2.9930,3.0421,4.7828
+
+b450000: 100 blocks, header 870 B, block 450870 B, 2685 nodes (773 with stake)
+  coverage: header 1.000  body 1.000
+  header arrival  p50     111 ms   p95     630 ms
+  block arrival   p50    1633 ms   p95    3482 ms   p95(stake)    3613 ms   max    5332 ms
+label,blocks,header_bytes,size_bytes,h_p50,h_p95,b_p50,b_p95,b_p95_stake,b_max
+b450000,100,870,450870,0.1114,0.6301,1.6329,3.4819,3.6131,5.3323

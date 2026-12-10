@@ -1,0 +1,259 @@
+{
+  "created_at": "2026-11-11T17:15:12.995080+00:00",
+  "status": "complete",
+  "purpose": "Compare marginal body diffusion costs across topologies and isolate TCP window effects.",
+  "simulator_commit": "41fd383dacd3a1be1306c7de70732c5379bd98c7",
+  "seed": 1,
+  "header_bytes": 870,
+  "simulate_transactions": false,
+  "engine": "sequential",
+  "series": [
+    {
+      "name": "v2-scaled-2685-tcp",
+      "topology": "topology-v2-scaled-2685-bw10",
+      "slots": 1800,
+      "mode": "tcp",
+      "body_bytes": [
+        90000,
+        150000,
+        300000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"90000 150000 300000 450000\" TAG=large-bodies-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v2-scaled-2685-bw10.yaml 1800 tcp",
+      "baseline_csv": "results/v2-scaled-2685-tcp.csv",
+      "analysis_command_template": "python3 analyze.py runs/topology-v2-scaled-2685-bw10-large-bodies-20261111-b{body_bytes}.jsonl.gz topologies/topology-v2-scaled-2685-bw10.yaml --until 1800 --label b{body_bytes} --csv",
+      "baseline_differences": {},
+      "zero_body_source": "results/v2-scaled-2685-tcp.csv (h870)",
+      "status": "complete",
+      "trace_sha256": {
+        "runs/topology-v2-scaled-2685-bw10-large-bodies-20261111-b90000.jsonl.gz": "7afd5c28c50c1b777b7dc9a1016460bdd128f22473f9a855c1fbe130297a5c29",
+        "runs/topology-v2-scaled-2685-bw10-large-bodies-20261111-b150000.jsonl.gz": "b679abb0695978efa80ce5c4f1ed03db103399927f67b4509c99a09a73ec2d8a",
+        "runs/topology-v2-scaled-2685-bw10-large-bodies-20261111-b300000.jsonl.gz": "47387d92e7346fcd60539605787f102a59081101295dfe5149f64e01f0e86530",
+        "runs/topology-v2-scaled-2685-bw10-large-bodies-20261111-b450000.jsonl.gz": "604b91f391013846bdeeeaf8ed86f8beedc9989d8f4e90643545730462dc1a3c"
+      },
+      "results_csv": "results/v2-scaled-2685-tcp-large-bodies-20261111.csv"
+    },
+    {
+      "name": "v3-scaled-2685-tcp",
+      "topology": "topology-v3-scaled-2685-bw10",
+      "slots": 1800,
+      "mode": "tcp",
+      "body_bytes": [
+        90000,
+        150000,
+        300000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"90000 150000 300000 450000\" TAG=large-bodies-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v3-scaled-2685-bw10.yaml 1800 tcp",
+      "baseline_csv": "results/v3-scaled-2685-tcp.csv",
+      "analysis_command_template": "python3 analyze.py runs/topology-v3-scaled-2685-bw10-large-bodies-20261111-b{body_bytes}.jsonl.gz topologies/topology-v3-scaled-2685-bw10.yaml --until 1800 --label b{body_bytes} --csv",
+      "baseline_differences": {},
+      "zero_body_source": "results/v3-scaled-2685-tcp.csv (h870)",
+      "status": "complete",
+      "trace_sha256": {
+        "runs/topology-v3-scaled-2685-bw10-large-bodies-20261111-b90000.jsonl.gz": "1cfe646bdc092ef4c91adf6a194c978435ff493dbac666796339b7a3d9c2cc7d",
+        "runs/topology-v3-scaled-2685-bw10-large-bodies-20261111-b150000.jsonl.gz": "e308c6fa10b18dfe1d696bf32ae891059f20a09863ebfb59bef1c4064a0c065f",
+        "runs/topology-v3-scaled-2685-bw10-large-bodies-20261111-b300000.jsonl.gz": "b69842fb29c917d616b7d737cf59247c46fded1fd4c93d60a5d096b9029179cc",
+        "runs/topology-v3-scaled-2685-bw10-large-bodies-20261111-b450000.jsonl.gz": "323b821df5d7db9dcf22a563169f9f9b12a06cc8c2f1ab74a583506c42c9324f"
+      },
+      "results_csv": "results/v3-scaled-2685-tcp-large-bodies-20261111.csv"
+    },
+    {
+      "name": "mainnet-2685-fixed-tcp",
+      "topology": "topology-v4-mainnet-fixed-bw10",
+      "slots": 1800,
+      "mode": "tcp",
+      "body_bytes": [
+        90000,
+        150000,
+        300000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"90000 150000 300000 450000\" TAG=large-bodies-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v4-mainnet-fixed-bw10.yaml 1800 tcp",
+      "baseline_csv": "results/mainnet-2685-fixed-tcp.csv",
+      "analysis_command_template": "python3 analyze.py runs/topology-v4-mainnet-fixed-bw10-large-bodies-20261111-b{body_bytes}.jsonl.gz topologies/topology-v4-mainnet-fixed-bw10.yaml --until 1800 --label b{body_bytes} --csv",
+      "baseline_differences": {},
+      "zero_body_source": "results/mainnet-2685-fixed-tcp.csv (h870)",
+      "status": "complete",
+      "trace_sha256": {
+        "runs/topology-v4-mainnet-fixed-bw10-large-bodies-20261111-b90000.jsonl.gz": "9fb711a06b1fe572d9e2425ae38ea6920a480b70e774bf3ef9eefd044de2d8e4",
+        "runs/topology-v4-mainnet-fixed-bw10-large-bodies-20261111-b150000.jsonl.gz": "84f20555a95eb9d2a3a2bf3baed9924794a07e5e3aa5047e87d59083180ead52",
+        "runs/topology-v4-mainnet-fixed-bw10-large-bodies-20261111-b300000.jsonl.gz": "302b2485aaa97f6105a23c3d9360c0347bf2cd8c214587a11327970e6f0a0f75",
+        "runs/topology-v4-mainnet-fixed-bw10-large-bodies-20261111-b450000.jsonl.gz": "4608e9273b55b18904a95519f82868725da278d91f52d8870ecbb4f9dda2c866"
+      },
+      "results_csv": "results/mainnet-2685-fixed-tcp-large-bodies-20261111.csv"
+    },
+    {
+      "name": "micro-mainnet-100-notcp",
+      "topology": "topology-v3-bw10",
+      "slots": 3000,
+      "mode": "notcp",
+      "body_bytes": [
+        0,
+        90000,
+        150000,
+        225000,
+        300000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"0 90000 150000 225000 300000 450000\" TAG=large-bodies-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v3-bw10.yaml 3000 notcp",
+      "baseline_csv": "results/micro-mainnet-100-notcp.csv",
+      "analysis_command_template": "python3 analyze.py runs/topology-v3-bw10-notcp-large-bodies-20261111-b{body_bytes}.jsonl.gz topologies/topology-v3-bw10.yaml --until 3000 --label b{body_bytes} --csv",
+      "baseline_differences": {},
+      "status": "complete",
+      "trace_sha256": {
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b0.jsonl.gz": "a6d456d72538bfe4217bb0a1fceee1db377ea227c84db01d3532d9b8e9227a87",
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b90000.jsonl.gz": "f3caaae5a2a1ac7473384ad73ec4f39d7ff631417f36396a0908635359c7475f",
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b150000.jsonl.gz": "c0f8df542ecd2a256a51a2db3faf687315bf970e8950241fb1478ee2e3c28ecc",
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b225000.jsonl.gz": "da23ab0b7c7f2662d464a87e242284f8baf41096cf19f7d807e03ead70af2ff2",
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b300000.jsonl.gz": "bbf676bcd54574ac2d44fc96d1f0f14ac000c9124ef607a9448d7aabafb5547a",
+        "runs/topology-v3-bw10-notcp-large-bodies-20261111-b450000.jsonl.gz": "5e8001d7cdea8c8839b07c3a02bcbf85d76431248409e98357cf5f0a66a20283"
+      },
+      "results_csv": "results/micro-mainnet-100-notcp-large-bodies-20261111.csv"
+    }
+  ],
+  "sha256": {
+    "config/praos-base.yaml": "a1612bced87203933db9cb9fe7baa9d18c52f7588358f7423ee9150e45d19548",
+    "config/praos-base-notcp.yaml": "10a33b5d41109ca842b5f355e2ba0dcdcb98efba566c5ab6751e93d3d2f49664",
+    "config/large-bodies.yaml": "fd3322c40426524901d03ecfa71cf22389cbdabe3e31aec07dd5cb9867127ec7",
+    "sweep.sh": "692fb0f5ecf3686144b7e088c6b958ed1dcba95c74d609df2c323a65900715eb",
+    "analyze.py": "d5d8bb3601e25835d536156d02050a3f365e710be2349f040821fbe7680384a0",
+    "topologies/topology-v2-scaled-2685-bw10.yaml": "a83472f5f9bfd455560281f652d6c742444fbc67e35a07b78d0ab211f3eecb67",
+    "topologies/topology-v3-scaled-2685-bw10.yaml": "b7eb6181a2a8facadef23ea85726dcf093466301578433b054eb6fc3030eeca3",
+    "topologies/topology-v4-mainnet-fixed-bw10.yaml": "7cf971ee457fb413d015e75e2c0b828f8a1a36672d40ade38d15f40ec217b5d1",
+    "topologies/topology-v3-bw10.yaml": "7f5a70a4152108b307814c8bf736be1179cf5ff317de4d6e9d3991536d6c4c46",
+    "results/v2-scaled-2685-tcp.csv": "c1dbb072a22c4798958ae3a28d06465c14d26d4af29373386a5a67ba5585bee0",
+    "results/v3-scaled-2685-tcp.csv": "cbba7f55dae0858591accf35f9e820cbd122ce0db46b00973698490cb11345b8",
+    "results/mainnet-2685-fixed-tcp.csv": "041a537f74250a82b789c549f1bbdda98b0ede88cccc011fbd1e2c5e6603bd91",
+    "results/micro-mainnet-100-notcp.csv": "73bf477e47adb57fb18862162be67aac6d21c0aa7e447b74bbe0b804d5d919fd"
+  },
+  "updated_at": "2026-11-11T17:49:57.589329+00:00",
+  "slope_definition": "Difference of median per-block arrival quantiles divided by body-size difference; kB = 1000 bytes. These are interval averages, not fitted derivatives.",
+  "additional_seed_runs": [
+    {
+      "seed": 2,
+      "slots": 3000,
+      "body_bytes": [
+        0,
+        90000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"0 90000 450000\" TAG=large-bodies-seed2-20261111 EXTRA=\"config/large-bodies.yaml runs/large-bodies-seed2-20261111.yaml\" bash sweep.sh topologies/topology-v3-bw10.yaml 3000",
+      "seed_overlay": "seed: 2\n",
+      "trace_sha256": {
+        "runs/topology-v3-bw10-large-bodies-seed2-20261111-b0.jsonl.gz": "a6fe3f9637c4d7b3bdb7639f489f3bb4b06f00572e42c3b05e9366ac8f748543",
+        "runs/topology-v3-bw10-large-bodies-seed2-20261111-b90000.jsonl.gz": "503d6b0c81f1fe8438bfa076d52e390240b1b14e990f6337c29563fae943fdec",
+        "runs/topology-v3-bw10-large-bodies-seed2-20261111-b450000.jsonl.gz": "22117c22e68a61bed03e1bc73bfaf457c48de21662cca27aa334eadbf910893c"
+      }
+    },
+    {
+      "seed": 3,
+      "slots": 3000,
+      "body_bytes": [
+        0,
+        90000,
+        450000
+      ],
+      "run_command": "HEADERS=\"\" BODIES=\"0 90000 450000\" TAG=large-bodies-seed3-20261111 EXTRA=\"config/large-bodies.yaml runs/large-bodies-seed3-20261111.yaml\" bash sweep.sh topologies/topology-v3-bw10.yaml 3000",
+      "seed_overlay": "seed: 3\n",
+      "trace_sha256": {
+        "runs/topology-v3-bw10-large-bodies-seed3-20261111-b0.jsonl.gz": "d16498f491725be57e5b8d8751d7631507906a6493f80b379f1497f379d372ed",
+        "runs/topology-v3-bw10-large-bodies-seed3-20261111-b90000.jsonl.gz": "f42042d6bb87ffb8226c2859d3bafb29551b24552c63e70340baa43d0bbda25b",
+        "runs/topology-v3-bw10-large-bodies-seed3-20261111-b450000.jsonl.gz": "fc580ade04811b69d1f6c56ecdcb3c45eacb95b7ae2a5b34841fd8b8764f035e"
+      }
+    }
+  ],
+  "assessment_notes": [
+    "All body sizes are decimal bytes; headers remain 870 bytes.",
+    "The published summary method uses the median of per-block p95 receipt times over recipients, excluding blocks generated within 30 seconds of the last generated block.",
+    "The per-block audit separately checks fully received blocks because some generated blocks reach only part of the network.",
+    "Additional seeds 2 and 3 test the 0, 90 kB and 450 kB endpoints on the 100-node TCP-enabled topology.",
+    "The no-TCP control retains link latency, bandwidth and modeled CPU work; it disables the congestion-window model.",
+    "These measurements concern fixed mock-body receipt, not actual PQ signature verification or mainnet adoption."
+  ],
+  "runtime_control": {
+    "command": "TOKIO_WORKER_THREADS=1 HEADERS=\"\" BODIES=\"90000\" TAG=large-bodies-worker1-20261111 EXTRA=config/large-bodies.yaml bash sweep.sh topologies/topology-v2-scaled-2685-bw10.yaml 1800",
+    "purpose": "Check runtime worker-count effect while the main sweeps run.",
+    "body_p95_s": 1.8495,
+    "blocks": 100,
+    "note": "Main sweeps retain the default runtime worker count."
+  },
+  "per_block_audit_definition": {
+    "generation_cutoff": "max(generation times before stop) minus 30 seconds",
+    "arrival_quantile": "Linear interpolation at q=0.95 among first-receipt delays for each block.",
+    "fully_received_filter": "Exactly node_count - 1 distinct recipients, excluding the block producer.",
+    "outputs": [
+      "results/large-body-followup-20261111.audit.json",
+      "results/large-body-followup-20261111.per-block.csv"
+    ]
+  },
+  "simulator_binary_sha256": "9fd919247524ffb8fe723350f765bf52e7b92ad6eec4bb71f571a6a7c1f6ed87",
+  "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "build_command": "cargo build --release --locked -p sim-cli",
+  "build_directory": "external/leios-tools/sim-rs",
+  "run_directory": "experiments/leios-praos-diffusion",
+  "summary": [
+    {
+      "series": "v2-scaled-2685-tcp",
+      "p95_450kB_s": 3.4819,
+      "early_ms_per_kB": 9.357777777777777,
+      "later_ms_per_kB": 4.5344444444444445,
+      "marginal_cost_reduction_percent": 51.54357634766089,
+      "last_interval_ms_per_kB": 3.259333333333334,
+      "blocks_p95_over_5s_at_450kB": 8,
+      "blocks_at_450kB": 100,
+      "fully_received_p95_450kB_s": 3.4735000000000014
+    },
+    {
+      "series": "v3-scaled-2685-tcp",
+      "p95_450kB_s": 5.0143,
+      "early_ms_per_kB": 15.123333333333337,
+      "later_ms_per_kB": 5.375277777777779,
+      "marginal_cost_reduction_percent": 64.45705679230035,
+      "last_interval_ms_per_kB": 2.818000000000005,
+      "blocks_p95_over_5s_at_450kB": 45,
+      "blocks_at_450kB": 78,
+      "fully_received_p95_450kB_s": 5.030844999999919
+    },
+    {
+      "series": "mainnet-2685-fixed-tcp",
+      "p95_450kB_s": 2.2894,
+      "early_ms_per_kB": 6.592222222222222,
+      "later_ms_per_kB": 4.032777777777778,
+      "marginal_cost_reduction_percent": 38.825214899713465,
+      "last_interval_ms_per_kB": 2.8146666666666675,
+      "blocks_p95_over_5s_at_450kB": 0,
+      "blocks_at_450kB": 90,
+      "fully_received_p95_450kB_s": 2.290119999999899
+    },
+    {
+      "series": "micro-mainnet-100-notcp",
+      "p95_450kB_s": 2.129,
+      "early_ms_per_kB": 1.0433333333333343,
+      "later_ms_per_kB": 0.9361111111111109,
+      "marginal_cost_reduction_percent": 10.276890308839292,
+      "last_interval_ms_per_kB": 0.8520000000000009,
+      "blocks_p95_over_5s_at_450kB": 0,
+      "blocks_at_450kB": 132,
+      "fully_received_p95_450kB_s": 2.1480999999999084
+    },
+    {
+      "series": "micro-mainnet-100-tcp",
+      "p95_450kB_s": 4.7125,
+      "early_ms_per_kB": 14.966666666666669,
+      "later_ms_per_kB": 4.631666666666668,
+      "marginal_cost_reduction_percent": 69.0534521158129,
+      "last_interval_ms_per_kB": 1.488666666666667,
+      "blocks_p95_over_5s_at_450kB": 29,
+      "blocks_at_450kB": 132,
+      "fully_received_p95_450kB_s": 4.7198250000001725
+    }
+  ],
+  "validation": [
+    "All four repeated 90 kB baselines match every prior CSV metric exactly.",
+    "Independent per-block receipt analysis reproduces every new aggregate p95 and analyzed block count.",
+    "Every generated block checked in the new sweeps has the requested body size plus an 870-byte header.",
+    "Full-recipient subsets and additional small-network seeds preserve the slowdown."
+  ],
+  "completed_at": "2026-11-11T17:51:03.942691+00:00"
+}

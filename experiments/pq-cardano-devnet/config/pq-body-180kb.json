@@ -1,0 +1,39 @@
+{
+  "network": {
+    "TC": "1",
+    "RATE": "50mbit",
+    "DELAY": "50ms",
+    "SLOT_LENGTH": "1",
+    "ACTIVE_SLOTS": "0.05",
+    "EPOCH_LENGTH": "1200",
+    "SECURITY_PARAM": "10",
+    "MAX_BH_SIZE": "20000",
+    "MAX_BB_SIZE": "180000",
+    "START_DELAY": "30",
+    "NODE_RTS": "-N1",
+    "MAGIC": "164",
+    "PORT": "3001",
+    "NS_PREFIX": "pq-devnet",
+    "BRIDGE": "br-pq"
+  },
+  "measurement": {
+    "warmup_slots": 60,
+    "blocks": 100,
+    "timeout_seconds": 6000
+  },
+  "transactions": {
+    "rate_per_second": 10,
+    "outputs_per_tx": 32,
+    "lovelace_per_output": 2000000,
+    "fee": 1000000,
+    "lanes": 64,
+    "per_lane": 192
+  },
+  "runs": {
+    "E180": {
+      "build": "C",
+      "variant": "E-pq-transactions.project.local",
+      "transactions": true
+    }
+  }
+}

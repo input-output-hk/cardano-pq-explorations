@@ -1,0 +1,5 @@
+runs/
+__pycache__/
+# Downloads and intermediates (see fetch-topologies.sh). Finished topology
+# files in topologies/ are committed.
+topologies/raw/

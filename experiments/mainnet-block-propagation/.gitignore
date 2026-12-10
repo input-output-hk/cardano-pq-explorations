@@ -1,0 +1,5 @@
+# Everything fetched or derived from PoolTool and Koios. Nothing under data/
+# or out*/ is committed; see README "Reproducing" for the exact commands.
+data/
+out*/
+__pycache__/

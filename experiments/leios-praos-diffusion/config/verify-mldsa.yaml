@@ -1,0 +1,5 @@
+# Overlay: header validation cost with the PQ-PRAOS section 2b ML-DSA-44
+# KES candidate. The baseline 0.4438 ms is db-analyser on empty mainnet
+# blocks (IOG's CIP-0164 config); experiments/pq-kes measured the KES
+# verify delta as +61 us against Ed25519 Sum6KES.
+rb-head-validation-cpu-time-ms: 0.505

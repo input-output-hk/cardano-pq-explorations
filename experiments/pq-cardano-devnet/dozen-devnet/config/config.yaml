@@ -1,0 +1,126 @@
+# Node configuration for the PQ header devnet: a stock (non-Leios) cardano-node
+# starting directly in Conway, with the trace messages the header-diffusion
+# analysis reads emitted as JSON on stdout. run.sh sets TraceOptionNodeName per
+# node.
+Protocol: Cardano
+ByronGenesisFile: byron-genesis.json
+ShelleyGenesisFile: shelley-genesis.json
+AlonzoGenesisFile: alonzo-genesis.json
+ConwayGenesisFile: conway-genesis.json
+EnableP2P: true
+LastKnownBlockVersion-Alt: 0
+LastKnownBlockVersion-Major: 3
+LastKnownBlockVersion-Minor: 1
+ConsensusMode: PraosMode
+RequiresNetworkMagic: RequiresMagic
+LedgerDB:
+  Backend: V2InMemory
+  NumOfDiskSnapshots: 2
+  SnapshotInterval: 600
+
+# The topology's localRoots are the whole enforcement of the graph: no peer
+# sharing, no ledger peers, no public roots.
+PeerSharing: false
+SyncTargetNumberOfActivePeers: 15
+SyncTargetNumberOfEstablishedPeers: 40
+TargetNumberOfActivePeers: 15
+TargetNumberOfEstablishedPeers: 40
+
+# Start in Conway from slot 0.
+TestShelleyHardForkAtEpoch: 0
+TestAllegraHardForkAtEpoch: 0
+TestMaryHardForkAtEpoch: 0
+TestAlonzoHardForkAtEpoch: 0
+TestBabbageHardForkAtEpoch: 0
+TestConwayHardForkAtEpoch: 0
+
+TurnOnLogMetrics: true
+TurnOnLogging: true
+UseTraceDispatcher: true
+TraceOptionNodeName: node0
+TraceOptionMetricsPrefix: cardano.node.metrics.
+TraceOptionPeerFrequency: 2000
+# 0 disables the resource tracer thread. It reads /proc/self/io, which
+# kernels built without task I/O accounting (some WSL2 kernels) do not
+# provide, and the node dies with ExceptionInLinkedThread when it is
+# missing. Resource metrics are not needed for the header measurements.
+TraceOptionResourceFrequency: 0
+TraceOptions:
+  '':
+    backends:
+    - Stdout MachineFormat
+    detail: DNormal
+    severity: Notice
+  # Forging: when a block producer made a block, and adopted it.
+  Forge.Loop:
+    severity: Info
+  Forge.StateInfo:
+    severity: Info
+  # Header arrival and validation at each node.
+  ChainSync.Client:
+    severity: Info
+  ChainSync.Remote:
+    severity: Notice
+  ChainSync.ServerHeader:
+    severity: Notice
+  # Body fetch completion.
+  BlockFetch.Client:
+    severity: Info
+  BlockFetch.Client.CompletedBlockFetch:
+    severity: Info
+  BlockFetch.Decision:
+    severity: Silence
+  BlockFetch.Remote:
+    severity: Notice
+  BlockFetch.Server:
+    severity: Notice
+  # Chain selection: the moment a block joins a node's current chain.
+  ChainDB:
+    severity: Info
+  ChainDB.AddBlockEvent.AddedToCurrentChain:
+    severity: Info
+  ChainDB.AddBlockEvent.SwitchedToAFork:
+    severity: Info
+  ChainDB.AddBlockEvent.AddBlockValidation:
+    severity: Info
+  ChainDB.AddBlockEvent.AddedBlockToQueue:
+    severity: Silence
+  ChainDB.AddBlockEvent.AddedBlockToVolatileDB:
+    severity: Silence
+  ChainDB.CopyToImmutableDBEvent:
+    severity: Silence
+  ChainDB.LedgerEvent:
+    severity: Silence
+  ChainDB.ReplayBlock.LedgerReplay:
+    severity: Silence
+  # Bearer teardowns, size-limit violations and reconnects show up here.
+  Net:
+    severity: Notice
+  Net.ConnectionManager.Remote:
+    severity: Info
+  Net.InboundGovernor.Remote:
+    severity: Info
+  Net.Mux.Remote:
+    severity: Info
+  Net.Handshake.Remote:
+    severity: Info
+  Net.PeerSelection:
+    severity: Silence
+  Net.PeerSelection.Actions:
+    severity: Info
+  Net.Peers.LocalRoot:
+    severity: Info
+  Net.Server.Remote:
+    severity: Info
+  Mempool:
+    severity: Silence
+  Resources:
+    severity: Silence
+  Startup:
+    severity: Notice
+  Shutdown:
+    severity: Notice
+  TxSubmission.Local:
+    severity: Silence
+  TxSubmission.Remote:
+    severity: Silence

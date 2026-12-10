@@ -1,0 +1,3 @@
+# Exploratory fixed-body sweep up to 450 kB (decimal), without transactions.
+# Keep all other parameters from praos-base.yaml.
+rb-body-max-size-bytes: 450000

@@ -1,0 +1,13 @@
+# Overlay: switch transaction traffic on at roughly mainnet load, so links
+# carry traffic between blocks and TCP windows stay warm.
+# Mainnet averages about 4.5 TxkB/s (technical report 2); one 1,500 B
+# transaction every 333 ms gives 4.5 kB/s. Blocks then carry real
+# transactions instead of a mock payload, so the body-size knob
+# (rb-body-legacy-praos-payload-avg-size-bytes) has no effect: bodies are
+# whatever accumulated in the mempool since the previous block, about 90 kB
+# at this load and a 20 s block interval.
+simulate-transactions: true
+tx-size-bytes-distribution: {distribution: constant, value: 1500}
+tx-generation-distribution: {distribution: constant, value: 333}
+tx-start-time: 0
+tx-stop-time: 100000

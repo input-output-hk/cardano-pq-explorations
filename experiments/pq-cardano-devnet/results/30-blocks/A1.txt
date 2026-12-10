@@ -1,0 +1,31 @@
+nodes: 12   blocks after warm-up: 30   (block, node) pairs: 330
+block size at producer (bytes): min 4934  median 44254  max 89097
+blocks more than 1.5x the median size:
+  slot 243  377021db5b743e27  71155 bytes
+  slot 282  9043c57728f4d1c5  89080 bytes
+  slot 294  e48b6a4ca12c90ed  76672 bytes
+  slot 328  1e3391a9d6aa0149  89097 bytes
+  slot 348  2a8d130d46a607c6  89083 bytes
+  slot 374  f6f625c8fa067e23  89087 bytes
+  slot 411  5b5ed8bc1bc60b6c  89097 bytes
+  slot 415  58bf3bc268557f2c  89083 bytes
+  slot 426  8f48aa95d33276f7  89087 bytes
+  slot 432  5f52a6d2c6cd2d8d  89097 bytes
+  slot 475  86f741e43b43ed48  89092 bytes
+  slot 475  d1714b077150c6cf  89092 bytes
+  slot 482  4dfe3f1f6adc66c0  79437 bytes
+  slot 498  bc404026dc3aeb07  71155 bytes
+
+delta from forge (ms)        n       p50       p90       p95       p99       max  missing
+header                     328     231.4     445.3     593.7     845.4     850.5        2
+body                       325     387.2     787.8     897.1    1158.7    1163.7        5
+adopted                    322     400.6     824.9     866.9    1172.6    1178.5        8
+
+adopted by hop count         n       p50       p95       max
+1 hop(s)                     90     207.2     400.5     403.5
+2 hop(s)                    174     441.3     827.7     833.7
+3 hop(s)                     58     609.8    1172.8    1178.5
+
+no size-limit or operational bearer failure words in logs
+MuxErrored during recorded shutdown: 11 (reported separately; not proof of cause)
+wrote /workspace/experiments/pq-cardano-devnet/results/current/A1.json

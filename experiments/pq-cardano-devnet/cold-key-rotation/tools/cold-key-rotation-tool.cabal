@@ -1,0 +1,25 @@
+cabal-version: 3.0
+name: cold-key-rotation-tool
+version: 0.1.0.0
+build-type: Simple
+
+executable cold-key-rotation-tool
+  main-is: Tool.hs
+  default-language: Haskell2010
+  ghc-options: -Wall -Werror
+  build-depends:
+    base >=4.18 && <5,
+    aeson,
+    base16-bytestring,
+    bytestring,
+    cardano-api,
+    cardano-ledger-alonzo,
+    microlens,
+    containers,
+    cardano-crypto-class,
+    cardano-ledger-binary,
+    cardano-ledger-core,
+    cardano-ledger-conway,
+    cardano-protocol,
+    text,
+    unix

@@ -1,0 +1,330 @@
+{
+  "A": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 793,
+      "median": 795.0,
+      "mean": 794.73,
+      "max": 795
+    },
+    "failures": {},
+    "workload": null,
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 19.707070707070706
+    },
+    "header": {
+      "p50_ms": 209.67,
+      "p95_ms": 373.7651,
+      "missing": 5
+    },
+    "body": {
+      "p50_ms": 316.232,
+      "p95_ms": 480.0528,
+      "missing": 14
+    },
+    "adopted": {
+      "p50_ms": 320.197,
+      "p95_ms": 482.9387,
+      "missing": 21
+    }
+  },
+  "A1": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 60139,
+      "median": 89113.0,
+      "mean": 88823.1,
+      "max": 89121
+    },
+    "failures": {},
+    "workload": {
+      "config": {
+        "rate_per_second": 3.4,
+        "outputs_per_tx": 32,
+        "lovelace_per_output": 2000000,
+        "fee": 1000000,
+        "lanes": 64,
+        "per_lane": 192,
+        "groups": 2
+      },
+      "started_at": 1794476757.220853,
+      "stopped_at": 1794478771.7287264,
+      "prepared": 24576,
+      "scheduled": 6850,
+      "accepted": 6327,
+      "accepted_before_stop": 6323,
+      "included_at_end": 6259,
+      "failed": 0,
+      "not_attempted": 523,
+      "error_examples": [],
+      "transaction_bytes": [
+        1382,
+        1383
+      ],
+      "witness": {
+        "key": {
+          "type": "VKey (VerKeyEd25519DSIGN",
+          "bytes": 32
+        },
+        "signature": {
+          "type": "SignedDSIGN (SigEd25519DSIGN",
+          "bytes": 64
+        }
+      }
+    },
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 19.737373737373737
+    },
+    "header": {
+      "p50_ms": 439.671,
+      "p95_ms": 851.8026,
+      "missing": 12
+    },
+    "body": {
+      "p50_ms": 786.88,
+      "p95_ms": 1165.3085,
+      "missing": 25
+    },
+    "adopted": {
+      "p50_ms": 806.429,
+      "p95_ms": 1180.308,
+      "missing": 28
+    },
+    "estimated_body_occupancy_percent": 97.7
+  },
+  "B": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 4269,
+      "median": 4271.0,
+      "mean": 4270.72,
+      "max": 4271
+    },
+    "failures": {},
+    "workload": null,
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 17.707070707070706
+    },
+    "header": {
+      "p50_ms": 216.4265,
+      "p95_ms": 380.8021,
+      "missing": 0
+    },
+    "body": {
+      "p50_ms": 322.6735,
+      "p95_ms": 486.6504,
+      "missing": 0
+    },
+    "adopted": {
+      "p50_ms": 326.685,
+      "p95_ms": 488.6634,
+      "missing": 0
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 6.49,
+      "block_bootstrap_95_percent_interval_ms": [
+        5.14,
+        8.32
+      ]
+    }
+  },
+  "C": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 4269,
+      "median": 4271.0,
+      "mean": 4270.8,
+      "max": 4271
+    },
+    "failures": {},
+    "workload": null,
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 21.737373737373737
+    },
+    "header": {
+      "p50_ms": 216.33,
+      "p95_ms": 381.3272,
+      "missing": 1
+    },
+    "body": {
+      "p50_ms": 322.27,
+      "p95_ms": 486.7332,
+      "missing": 4
+    },
+    "adopted": {
+      "p50_ms": 326.279,
+      "p95_ms": 489.7398,
+      "missing": 5
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 6.08,
+      "block_bootstrap_95_percent_interval_ms": [
+        4.64,
+        7.96
+      ]
+    }
+  },
+  "D": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 10270,
+      "median": 10272.0,
+      "mean": 10271.78,
+      "max": 10272
+    },
+    "failures": {},
+    "workload": null,
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 13.454545454545455
+    },
+    "header": {
+      "p50_ms": 230.675,
+      "p95_ms": 407.3768,
+      "missing": 4
+    },
+    "body": {
+      "p50_ms": 339.6725,
+      "p95_ms": 513.4029,
+      "missing": 10
+    },
+    "adopted": {
+      "p50_ms": 343.6365,
+      "p95_ms": 516.4277,
+      "missing": 16
+    },
+    "comparison": {
+      "baseline": "A",
+      "adopted_p50_difference_ms": 23.44,
+      "block_bootstrap_95_percent_interval_ms": [
+        22.06,
+        25.3
+      ]
+    }
+  },
+  "E": {
+    "blocks": 100,
+    "pairs": 1100,
+    "max_block_body_bytes": 90112,
+    "block_bytes": {
+      "min": 89564,
+      "median": 89581.0,
+      "mean": 89578.96,
+      "max": 89581
+    },
+    "failures": {},
+    "workload": {
+      "config": {
+        "rate_per_second": 3.4,
+        "outputs_per_tx": 32,
+        "lovelace_per_output": 2000000,
+        "fee": 1000000,
+        "lanes": 64,
+        "per_lane": 192,
+        "groups": 2
+      },
+      "started_at": 1794426344.431621,
+      "stopped_at": 1794428088.5103257,
+      "prepared": 24576,
+      "scheduled": 5931,
+      "accepted": 1671,
+      "accepted_before_stop": 1667,
+      "included_at_end": 1671,
+      "failed": 4,
+      "not_attempted": 4256,
+      "error_examples": [
+        {
+          "txid": "b71fae7b80c72128b9b449fb2c19ee3480af8b47dbebad9a0c75c10fdff19a31",
+          "scheduled_at": 1794426454.4224844,
+          "attempted_at": 1794426726.190102,
+          "error": "Command '['/cabal/store/ghc-9.6.7/cardano-cli-11.2.3.0-e-cardano-cli-d7a8f9fd6787a814e89396713c3869f64da115a53bf237b7bacf811556f930f6/bin/cardano-cli', 'latest', 'transaction', 'submit', '--testnet-magic', '164', '--socket-path', '/scratch/pq-mainnet-interval/runs/E/bp1/node.socket', '--tx-file', '/scratch/pq-mainnet-interval/runs/E/workload/tx-00374.signed']' timed out after 120 seconds",
+          "failed_at": 1794426846.2779708
+        },
+        {
+          "txid": "8a6b795b367ec48bfd10eb995bde1b359181480ae09c7651b412e49d4f196471",
+          "scheduled_at": 1794426455.008849,
+          "attempted_at": 1794426726.1910641,
+          "error": "Command '['/cabal/store/ghc-9.6.7/cardano-cli-11.2.3.0-e-cardano-cli-d7a8f9fd6787a814e89396713c3869f64da115a53bf237b7bacf811556f930f6/bin/cardano-cli', 'latest', 'transaction', 'submit', '--testnet-magic', '164', '--socket-path', '/scratch/pq-mainnet-interval/runs/E/bp1/node.socket', '--tx-file', '/scratch/pq-mainnet-interval/runs/E/workload/tx-00376.signed']' timed out after 120 seconds",
+          "failed_at": 1794426846.2723227
+        },
+        {
+          "txid": "e260ef1c0297391b4f1879c235aa79f70a346bd05d437f9ba2344408cdcd459a",
+          "scheduled_at": 1794426455.3027236,
+          "attempted_at": 1794426726.1933992,
+          "error": "Command '['/cabal/store/ghc-9.6.7/cardano-cli-11.2.3.0-e-cardano-cli-d7a8f9fd6787a814e89396713c3869f64da115a53bf237b7bacf811556f930f6/bin/cardano-cli', 'latest', 'transaction', 'submit', '--testnet-magic', '164', '--socket-path', '/scratch/pq-mainnet-interval/runs/E/bp1/node.socket', '--tx-file', '/scratch/pq-mainnet-interval/runs/E/workload/tx-00377.signed']' timed out after 120 seconds",
+          "failed_at": 1794426846.2815897
+        }
+      ],
+      "transaction_bytes": [
+        5020,
+        5021
+      ],
+      "witness": {
+        "key": {
+          "type": "VKey (VerKeyMLDSA44DSIGN",
+          "bytes": 1312
+        },
+        "signature": {
+          "type": "SignedDSIGN (SigMLDSA44DSIGN",
+          "bytes": 2420
+        }
+      }
+    },
+    "production": {
+      "slot_length_seconds": 1.0,
+      "active_slots_coefficient": 0.05,
+      "nominal_interval_seconds": 20.0,
+      "measured_mean_interval_seconds": 17.171717171717173
+    },
+    "header": {
+      "p50_ms": 440.9765,
+      "p95_ms": 845.2296,
+      "missing": 20
+    },
+    "body": {
+      "p50_ms": 778.8745,
+      "p95_ms": 1157.5041,
+      "missing": 32
+    },
+    "adopted": {
+      "p50_ms": 785.4425,
+      "p95_ms": 1164.2424,
+      "missing": 40
+    },
+    "comparison": {
+      "baseline": "A1",
+      "adopted_p50_difference_ms": -20.99,
+      "block_bootstrap_95_percent_interval_ms": [
+        -26.88,
+        -16.91
+      ]
+    },
+    "estimated_body_occupancy_percent": 94.7
+  }
+}

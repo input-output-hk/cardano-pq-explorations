@@ -1,0 +1,10 @@
+-- Common experiment settings: serial block I/O and no systemd journal.
+-- The harness collects JSON logs directly from node stdout.
+-- Concatenate this with one variant file into cabal.project.local in the
+-- node fork. The defines go through ghc-options because cabal has no
+-- cpp-options project field and builds source-repository packages into the
+-- store, where only flags and ghc-options from package stanzas apply.
+package blockio
+  flags: +serialblockio
+package cardano-tracer
+  flags: -systemd
