@@ -1,0 +1,27 @@
+[submodule "external/cardano-base"]
+	path = external/cardano-base
+	url = https://github.com/dkaidalov/cardano-base.git
+	branch = pq-kes
+[submodule "external/cardano-ledger"]
+	path = external/cardano-ledger
+	url = https://github.com/dkaidalov/cardano-ledger.git
+	branch = pq-kes
+[submodule "external/ouroboros-network"]
+	path = external/ouroboros-network
+	url = https://github.com/dkaidalov/ouroboros-network.git
+	branch = pq-kes
+[submodule "external/cardano-node"]
+	path = external/cardano-node
+	url = https://github.com/dkaidalov/cardano-node.git
+	branch = pq-kes
+[submodule "external/kes-agent"]
+	path = external/kes-agent
+	url = https://github.com/dkaidalov/kes-agent.git
+	branch = pq-kes
+[submodule "external/ouroboros-consensus"]
+	path = external/ouroboros-consensus
+	url = https://github.com/dkaidalov/ouroboros-consensus.git
+	branch = pq-kes
+[submodule "external/leios-tools"]
+	path = external/leios-tools
+	url = https://github.com/dkaidalov/leios-tools.git
