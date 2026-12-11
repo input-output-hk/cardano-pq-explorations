@@ -16,6 +16,7 @@ and will evolve as the research develops.
 - **[reports/pdf/](reports/pdf/)**: public PDF reports.
 - **[reports/source/](reports/source/)**: report sources, figures, and build instructions.
 - **[experiments/](experiments/)**: prototypes and benchmarks.
+- **[tools/](tools/)**: interactive tools, including the [PQ chain growth calculator](tools/pq-growth-calculator/).
 - **[external/](external/)**: pinned dependency forks used by the experiments, included as Git submodules.
 
 ## Scope

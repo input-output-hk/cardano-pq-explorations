@@ -1,0 +1,124 @@
+{
+  "_comment": "Hand-maintained constants. Every number names its source; see README.md. Sizes in bytes.",
+  "protocol": {
+    "activeSlotCoefficient": 0.05,
+    "slotsPerDay": 86400,
+    "maxTxSize": 16384,
+    "maxBlockBodySize": 90112,
+    "_source": "mainnet protocol parameters, unchanged since epoch 335"
+  },
+  "header": {
+    "today": 870,
+    "kesToday": 448,
+    "vrfToday": 176,
+    "opcertToday": 140,
+    "other": 106,
+    "opcertChangeShare": 0.0038,
+    "_source": "header 870 B by CDDL arithmetic (PQ-PRAOS §5); KES 448, VRF 176, op cert with cold key ~140 (PQ-CHAIN-GROWTH-SUMMARY); 'other' is the remainder so that today's presets sum to 870. Op cert change share 0.38% of headers (PQ-OPCERT-ROTATIONS)."
+  },
+  "presets": {
+    "kes": [
+      {
+        "name": "Today, Ed25519 KES",
+        "bytes": 448
+      },
+      {
+        "name": "slot-XMSS, hash-based",
+        "bytes": 1192
+      },
+      {
+        "name": "LMS W=8, hash-based",
+        "bytes": 1700
+      },
+      {
+        "name": "Falcon-512, lattice",
+        "bytes": 1755
+      },
+      {
+        "name": "LMS W=4, hash-based",
+        "bytes": 2756
+      },
+      {
+        "name": "SLH-DSA bb-6, hash-based",
+        "bytes": 3584
+      },
+      {
+        "name": "ML-DSA-44, lattice",
+        "bytes": 3924
+      },
+      {
+        "name": "SLH-DSA-128s, hash-based",
+        "bytes": 8080
+      }
+    ],
+    "vrf": [
+      {
+        "name": "Today, ECVRF",
+        "bytes": 176
+      },
+      {
+        "name": "1 kB",
+        "bytes": 1000
+      },
+      {
+        "name": "3 kB",
+        "bytes": 3000
+      },
+      {
+        "name": "5 kB",
+        "bytes": 5000
+      },
+      {
+        "name": "10 kB",
+        "bytes": 10000
+      },
+      {
+        "name": "20 kB",
+        "bytes": 20000
+      }
+    ],
+    "opcert": [
+      {
+        "name": "Today, Ed25519",
+        "bytes": 140
+      },
+      {
+        "name": "Falcon-512",
+        "bytes": 1563
+      },
+      {
+        "name": "ML-DSA-44",
+        "bytes": 3732
+      },
+      {
+        "name": "SLH-DSA-128s",
+        "bytes": 7888
+      }
+    ],
+    "witness": [
+      {
+        "name": "Today, Ed25519",
+        "bytes": 96
+      },
+      {
+        "name": "Falcon-512",
+        "bytes": 1563
+      },
+      {
+        "name": "ML-DSA-44",
+        "bytes": 3732
+      },
+      {
+        "name": "SLH-DSA-128s",
+        "bytes": 7888
+      }
+    ],
+    "_source": "KES presets are whole KES signatures: the underlying signature plus its public key plus 192 B of period hashes (HashedCompactSum6). Measured in experiments/pq-kes: slot-XMSS one-tree h17 1192 (experimental, PQ-PRAOS §2b), LMS W=8 1700, LMS W=4 2756, SLH-DSA bb-6 3584, ML-DSA-44 3924. Computed by the same rule, not measured: Falcon-512 666+897+192, SLH-DSA-128s 7856+32+192. Op cert and witness presets are public key plus signature: Falcon-512 897+666, ML-DSA-44 1312+2420, SLH-DSA-128s 32+7856. VRF sizes are the PQ-PRAOS §5 sweep plus 1 and 3 kB; no PQ VRF has been chosen."
+  },
+  "propagation": {
+    "msPerKbP95": 7.3,
+    "emptyBlockP95MsToday": 460,
+    "fullBlockP95MsToday": 940,
+    "_source": "experiments/mainnet-block-propagation: extra delay per kB of block body until 95% of reporting relays have the block, 6,000 mainnet blocks from epochs 634 to 653; today an empty block reaches 95% of relays in about 0.46 s and a full 90 kB block in about 0.94 s. Measured on bodies; applied here to header bytes as well."
+  }
+}

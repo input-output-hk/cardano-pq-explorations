@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PQ Chain Growth</title>
+<meta name="description" content="How Cardano's chain, blocks and throughput change once its signatures are post-quantum." />
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb;
+    --surface-2: #f3f2ef;
+    --border: #e0dfda;
+    --text: #0b0b0b;
+    --text-2: #52514e;
+    --text-3: #7a7873;
+    --accent: #2a78d6;
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+    --grid: #e8e7e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #1a1a19; --surface-2: #232322; --border: #34342f;
+      --text: #ffffff; --text-2: #c3c2b7; --text-3: #8f8e86; --accent: #3987e5;
+      --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --grid: #2c2c2a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19; --surface-2: #232322; --border: #34342f;
+    --text: #ffffff; --text-2: #c3c2b7; --text-3: #8f8e86; --accent: #3987e5;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --grid: #2c2c2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  header.top { padding: 28px 0 8px; border-bottom: 1px solid var(--border); text-align: center; }
+  header.top h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+  header.top p { margin: 0 auto 12px; color: var(--text-2); max-width: 95ch; }
+  .note { font-size: 13px; color: var(--text-3); }
+
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 28px; padding: 24px 0 40px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside.inputs { position: static; } }
+  aside.inputs { position: sticky; top: 12px; align-self: start; }
+  fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px 14px; margin: 0 0 14px; background: var(--surface-2); }
+  legend { padding: 0 6px; font-weight: 600; font-size: 13px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+  .field { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 10px 0 0; }
+  .field label { font-size: 13px; color: var(--text-2); }
+  .field .row { display: grid; grid-template-columns: 1fr 84px; gap: 6px; }
+  .field .row.single { grid-template-columns: 1fr; }
+  select, input[type=number] {
+    width: 100%; font: inherit; font-size: 14px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
+  }
+  input[type=number] { text-align: right; font-variant-numeric: tabular-nums; }
+  .radio { display: flex; flex-direction: column; gap: 4px; font-size: 13px; margin-top: 8px; }
+  .radio label { display: flex; gap: 8px; align-items: baseline; color: var(--text); }
+  details summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+  details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px 12px; background: var(--surface-2); margin-bottom: 14px; }
+  .buttons { display: flex; gap: 8px; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--text-3); margin: 6px 0 0; }
+
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 1000px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+  .tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .tile .label { font-size: 13px; line-height: 1.3; color: var(--text-2); min-height: 2.6em; }
+  .tile .value { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .tile .delta { font-size: 13px; color: var(--text-3); }
+
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 4px; font-size: 17px; font-weight: 650; }
+  .card .formula { margin: 0 0 12px; font-size: 13px; color: var(--text-3); }
+  .card .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 1000px) { .card .grid2 { grid-template-columns: 1fr; } }
+  .chart { position: relative; height: 220px; }
+  .chart.tall { height: 260px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-2); font-weight: 600; font-size: 13px; }
+  th:first-child, td:first-child { text-align: left; }
+  td:not(:first-child) { white-space: nowrap; }
+  tr.total td { font-weight: 650; }
+  .muted { color: var(--text-3); }
+  .warn { color: var(--text-2); font-size: 13px; margin: 8px 0 0; }
+  .hidden { display: none !important; }
+
+  section.how { border-top: 1px solid var(--border); padding: 28px 16px 24px; display: flex; flex-direction: column; align-items: center; }
+  section.how > * { width: 100%; max-width: 820px; box-sizing: border-box; }
+  section.how h2 { font-size: 20px; margin: 0 0 8px; text-align: center; }
+  section.how h3 { font-size: 15px; margin: 18px 0 4px; text-align: center; }
+  section.how p, section.how li { color: var(--text-2); }
+  section.how ul { padding-left: 1.4em; margin: 8px 0; }
+  footer { border-top: 1px solid var(--border); padding: 14px 0 30px; font-size: 13px; color: var(--text-3); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Chain growth under post-quantum signatures</h1>
+  <p>Cardano signs every block header and every transaction. Post-quantum signatures are 20 to 40 times larger than today's, so the chain grows faster, blocks carry fewer transactions and block propagation slows down. Pick sizes for each signature below and see the order of magnitude of the effect, computed from mainnet data.</p>
+  <p>Headers grow at the fixed block rate. Transactions grow with traffic, so the traffic section picks a period of real mainnet transactions to inflate, and a multiplier for how many arrive a day.</p>
+  <p class="note">These are estimates for orders of magnitude, not forecasts. Figures are rounded to two significant digits. <a href="#how">How it is computed and what it leaves out.</a></p>
+</div></header>
+
+<main class="wrap layout">
+  <aside class="inputs">
+    <form id="form" onsubmit="return false">
+      <div class="buttons"><button type="button" id="reset">Reset to today's defaults</button><button type="button" id="resetPq">Reset to PQ defaults</button></div>
+      <p class="hint" style="margin-bottom:12px"></p>
+      <fieldset>
+        <legend>Signature sizes</legend>
+        <div class="field">
+          <label for="kesPreset">KES signature in each block header</label>
+          <div class="row"><select id="kesPreset"></select><input id="kes" type="number" min="1" step="1" /></div>
+        </div>
+        <div class="field">
+          <label for="vrfPreset">VRF signature in each header</label>
+          <div class="row"><select id="vrfPreset"></select><input id="vrf" type="number" min="1" step="1" /></div>
+        </div>
+        <div class="field">
+          <label for="opcertPreset">Operational certificate signature</label>
+          <div class="row"><select id="opcertPreset"></select><input id="opcert" type="number" min="1" step="1" /></div>
+          <div class="radio">
+            <label><input type="radio" name="occ" value="1" id="occChange" /> <span>Only in the block that changes the KES key, 0.38% of headers</span></label>
+            <label><input type="radio" name="occ" value="0" id="occEvery" /> <span>In every header</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="witnessPreset">Transaction witness: public key and signature</label>
+          <div class="row"><select id="witnessPreset"></select><input id="witness" type="number" min="1" step="1" /></div>
+        </div>
+        <p class="hint">Sizes in bytes. Pick a preset or type a number.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Traffic</legend>
+        <div class="field">
+          <label for="scenario">Traffic scenario</label>
+          <div class="row single"><select id="scenario"></select></div>
+        </div>
+        <div class="field" id="multiplierField">
+          <label for="multiplier">Traffic multiplier</label>
+          <div class="row single"><input id="multiplier" type="number" min="0.01" step="0.1" /></div>
+        </div>
+        <div id="customFields" class="hidden">
+          <div class="field"><label for="meanTx">Mean transaction size today, bytes</label><div class="row single"><input id="meanTx" type="number" min="100" step="10" /></div></div>
+          <div class="field"><label for="sigs">Signatures per transaction</label><div class="row single"><input id="sigs" type="number" min="0" step="0.1" /></div></div>
+          <div class="field"><label for="txsPerDay">Transactions per day</label><div class="row single"><input id="txsPerDay" type="number" min="0" step="100" /></div></div>
+        </div>
+        <p class="hint" id="trafficHint"></p>
+      </fieldset>
+
+      <details>
+        <summary>Protocol limits</summary>
+        <div class="field"><label for="maxTx">Transaction size limit, bytes</label><div class="row single"><input id="maxTx" type="number" min="1000" step="1024" /></div></div>
+        <div class="field"><label for="maxBody">Block body size limit, bytes</label><div class="row single"><input id="maxBody" type="number" min="1000" step="1024" /></div></div>
+        <p class="hint">Mainnet: 16,384 B per transaction, 90,112 B per block body. Blocks arrive every 20 s on average, 1.58 M a year; that rate is fixed.</p>
+      </details>
+
+    </form>
+  </aside>
+
+  <section class="results">
+    <div class="strip">
+      <div class="tile hero"><div class="label">Chain growth per year</div><div class="value" id="tTotal"></div><div class="delta" id="tTotalDelta"></div></div>
+      <div class="tile"><div class="label">Block header</div><div class="value" id="tHeader"></div><div class="delta" id="tHeaderDelta"></div></div>
+      <div class="tile"><div class="label">Mean transaction</div><div class="value" id="tTx"></div><div class="delta" id="tTxDelta"></div></div>
+      <div class="tile"><div class="label">Transaction throughput preserved</div><div class="value" id="tCap"></div><div class="delta" id="tCapDelta"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Block propagation</h2>
+      <p class="formula">Measured on reporting mainnet relays: each added kB delays a block by 7.3 ms until 95% of the relays have it. Today an empty block takes about 0.46 s and a full 90 kB block 0.94 s.</p>
+      <div id="tblProp"></div>
+    </div>
+
+    <div class="card">
+      <h2>Chain growth per year</h2>
+      <p class="formula">Header bytes per year are header size times 1.58 M blocks, whatever the traffic. Transaction bytes are the chosen traffic with every witness replaced by the post-quantum one.</p>
+      <div class="grid2"><div class="chart"><canvas id="cGrowth"></canvas></div><div id="tblGrowth"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Block header</h2>
+      <p class="formula">Header size is the sum of KES signature, VRF, operational certificate and about 106 B of everything else. Each kB of header costs 1.6 GB a year.</p>
+      <div class="grid2"><div class="chart"><canvas id="cHeader"></canvas></div><div id="tblHeader"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Transactions against the limits</h2>
+      <p class="formula">Each sampled mainnet transaction grows by its signature count times the extra bytes of one witness; nothing else changes. Then the inflated transactions are checked against the limits.</p>
+      <div id="tblTx"></div>
+      <p class="warn" id="txWarn"></p>
+    </div>
+
+    <div class="card">
+      <h2>Throughput at full blocks</h2>
+      <p class="formula">A full block carries as many transactions as fit its bytes, so throughput kept is today's mean transaction size divided by the post-quantum one. The curve sweeps the witness size; the dot marks the chosen value.</p>
+      <div class="grid2"><div class="chart tall"><canvas id="cSweep"></canvas></div><div id="tblClasses"></div></div>
+    </div>
+
+  </section>
+</main>
+
+<section class="how wrap" id="how">
+  <h2>How this is computed</h2>
+  <p>The tool answers one question: if the signatures Cardano uses today were swapped for larger post-quantum ones and nothing else changed, how much more would the chain grow, how many transactions would still fit, and how much slower would blocks travel. It is arithmetic on measured mainnet data, and it is meant to show orders of magnitude.</p>
+
+  <h3>Block propagation</h3>
+  <p>PoolTool records, for every mainnet block, the time at which each of about 180 reporting relays adopted it. We took 6,000 blocks from epochs 634 to 653 (June to September 2026), sampled evenly across eight size bins from empty to 90 kB, and read for each block the moment 95% of its reporters had it. Plotted against body size the relation is a straight line: each kB adds about 7.3 ms. An empty block, which is little more than a header, reaches 95% of relays in about 0.46 s; a full 90 kB block takes about 0.94 s. The tool applies the 7.3 ms per kB slope to the bytes a post-quantum block adds, header included, although the measurement was made on bodies. Praos assumes blocks propagate within 5 s.</p>
+  <h3>Block headers</h3>
+  <p>Blocks arrive at a fixed protocol rate, about 4,320 a day and 1.58 million a year, whether or not there is traffic. A header holds the producing pool's KES signature (the hot key that signs blocks), a VRF proof (showing the pool won the slot), an operational certificate (the cold key's signature binding hot key to pool) and about 106 B of other fields. Today that is 870 B. The tool adds up the sizes you choose and multiplies by the block count. Today every header carries the operational certificate with its cold-key signature, although pools change the certificate only about once in 84 days. Carrying it only in the block that introduces a new certificate would put the signature in about 0.38% of headers, a large saving once that signature is post-quantum.</p>
+
+  <h3>Transactions</h3>
+  <p>The transaction figures come from 1.18 million mainnet transactions sampled from every epoch since Shelley (July 2020), read from their raw bytes. For each one we know its size, its number of signatures and whether it runs scripts. A post-quantum witness replaces the 96 B of key and signature with the size you choose, so a transaction with two signatures grows by twice the difference. Nothing else in the transaction changes. Summing the inflated sizes gives the growth of the transaction stream; comparing each to the transaction limit, and each sampled block to the block limit, gives the shares that no longer fit. The traffic scenario picks the period the sample is taken from; the multiplier scales the volume without changing the mix. "Full blocks" scales recent traffic until every block is full. "Custom traffic" replaces the sample with a mean size and a mean signature count, which gives the growth and the throughput but cannot say how many transactions exceed a limit.</p>
+
+  <h3>Throughput</h3>
+  <p>At full blocks the number of transactions a block carries is its byte limit divided by the mean transaction size, so throughput kept is today's mean size divided by the post-quantum mean size. This counts bytes only; it ignores how transactions pack into blocks, script execution budgets and the time to verify signatures, so it is generous to the post-quantum side.</p>
+
+
+  <h3>Not modelled</h3>
+  <ul>
+    <li>Larger addresses, key hashes or scripts that a post-quantum credential scheme might bring; only the witness is inflated.</li>
+    <li>How transactions pack into blocks, script execution budgets, signature verification time and memory.</li>
+    <li>Changes in traffic or in transaction mix that a post-quantum migration itself might cause.</li>
+  </ul>
+</section>
+
+<footer><div class="wrap" id="footer"></div></footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

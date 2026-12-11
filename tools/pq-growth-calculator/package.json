@@ -1,0 +1,24 @@
+{
+  "name": "pq-growth-calculator",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Order-of-magnitude calculator for Cardano chain growth under post-quantum primitives",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.0",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^4.1.11"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
+  }
+}
