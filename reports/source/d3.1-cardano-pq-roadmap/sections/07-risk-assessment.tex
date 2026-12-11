@@ -1,0 +1,256 @@
+\section{Risk assessment}
+\label{sec:risk-assessment}
+
+Largest risks include an early CRQC, captured governance or stake,
+unresolved consensus primitives, vulnerable scripts and incomplete
+migration. Ratings are preliminary and cover the proposed horizon through
+December~2029. WP1 coordinates review, and relevant packages
+provide the evidence and needs to maintain an active and evolving risk register. We provide here a first version.
+
+\subsection{Technical risks}
+\label{subsec:technical-risks}
+
+\begin{roadmaptable}{@{}D{0.24\fivecolwidth}D{0.15\fivecolwidth}D{0.27\fivecolwidth}D{0.17\fivecolwidth}D{0.17\fivecolwidth}@{}}
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+CRQC available before migration ends &
+Medium / Critical &
+Emergency mode of operation; governance and stake keys first &
+Losses on non-migrated keys &
+Hardware milestones; quantum canary \\
+\addlinespace[4pt]
+Stake and governance capture through exposed keys &
+Medium / Critical &
+Migrate these keys first; assess emergency measures under SE-3/SE-4 &
+Window before migration completes &
+Exposure analysis \\
+\addlinespace[4pt]
+Emergency vote captured by a quantum attacker &
+Medium / Critical &
+Emergency decision path that does not rely on classical keys &
+Delay to activation &
+Anomalous governance actions \\
+\addlinespace[4pt]
+Forged chain history &
+Medium / Critical &
+PQ-anchored checkpoint before Q-day &
+Nodes bootstrapping from untrusted peers &
+Conflicting histories seen by bootstrapping nodes or Mithril \\
+\addlinespace[4pt]
+No viable leader-election approach at PN-1 (minimum: Apr~2027; broader: May--July~2027) &
+High / High &
+Continue research; prepare alternative lottery designs &
+Consensus analysis must be redone &
+Gaps at April's minimum PN-1; CP0 (May--July~2027) findings require reassessment or broader work \\
+\addlinespace[4pt]
+No viable PQ KES approach by the broader November~2027 feasibility review &
+Medium / High &
+Candidate assessments and header-size work; hash-based fallback subject to PN-2 review &
+Larger headers, slower diffusion &
+Prototypes exceed the header budget \\
+\addlinespace[4pt]
+Transition insecurity while classical and PQ keys coexist &
+Medium / High &
+Security proof for mixed operation; hybrid signatures subject to PN-3 assessment &
+Proof gaps &
+Proof review findings \\
+\addlinespace[4pt]
+Hydra heads, bridges and Midnight remain vulnerable &
+Medium / High &
+Joint migration plans; included in emergency alerts &
+Cross-chain losses &
+Their roadmaps \\
+\addlinespace[4pt]
+Implementation vulnerabilities &
+Medium / High &
+Verified libraries, audits, bug bounty from the design stage &
+Unknown/\allowbreak{}undetected vulnerabilities &
+Audit findings \\
+\addlinespace[4pt]
+Throughput, latency or size targets missed &
+Medium / High &
+Faithful simulation, PQ testnet, parameter re-derivation, aggregation &
+Lower throughput &
+Testnet benchmarks \\
+\addlinespace[4pt]
+False alarm or misuse of the emergency trigger &
+Low / High &
+Verified thresholds; declaration process with several parties &
+Unnecessary freeze &
+Unverified break claims \\
+\addlinespace[4pt]
+No suitable PQ signature candidate by the end of broader PN-2 assessments (November~2027) &
+Low / High &
+Benchmark candidates and integration prototypes; assess alternatives or replan the affected release before PN-7 &
+Larger transactions or delayed protection &
+Security or integration gaps; prototypes exceed release budgets \\
+\addlinespace[4pt]
+A selected primitive is broken &
+Medium / High &
+Crypto-agility and regular reviews; hybrid approach subject to PN-3 assessment &
+Cost of a second migration &
+Cryptanalysis results \\
+\addlinespace[4pt]
+No PQ threshold signatures for Multi Party Computation (MPC) wallets and custodians &
+High / Medium &
+Native-script multisig with PQ keys as interim &
+Custody setups change &
+Vendor feedback \\
+\addlinespace[4pt]
+Higher requirements push small SPOs out &
+Medium / Medium &
+Fixed hardware and bandwidth budget per SPO &
+Some consolidation &
+SPO count on testnet \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\subsection{Execution risks}
+\label{subsec:execution-risks}
+
+\begin{roadmaptable}{@{}D{0.24\fivecolwidth}D{0.15\fivecolwidth}D{0.29\fivecolwidth}D{0.15\fivecolwidth}D{0.17\fivecolwidth}@{}}
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Scripts remain vulnerable &
+High / High &
+Analysis tool, outreach, grants for redeployment, published TVL-at-risk figure &
+Immutable contracts with hard-coded keys &
+TVL at risk not falling \\
+\addlinespace[4pt]
+Users don't move funds &
+High / High &
+Automatic wallet migration, fee subsidy and clear deadlines; rescue subject to feasibility and policy approval &
+Lost keys &
+Migration KPIs \\
+\addlinespace[4pt]
+Migration scams and phishing &
+High / High &
+Single official source; in-wallet migration only; seed-phrase awareness campaign &
+Some losses &
+Incident reports \\
+\addlinespace[4pt]
+Users lose funds in faulty migrations &
+Medium / High &
+Standard migration flow, wallet testing, testnet rehearsals &
+Edge cases &
+Support tickets \\
+\addlinespace[4pt]
+SPO support low in the migration stage &
+Medium / High &
+Tooling and runbooks, testnet incentives, early engagement &
+Late adopters &
+Testnet participation \\
+\addlinespace[4pt]
+Implementations are delayed &
+Medium / High &
+Shared test vectors; regular cross-implementation conformance runs &
+Schedule slip &
+Missed milestones \\
+\addlinespace[4pt]
+Hardware wallets or exchanges are late &
+Medium / High &
+Early vendor engagement; reference implementations &
+Users stuck on old devices &
+Vendor roadmaps \\
+\addlinespace[4pt]
+Migration congestion &
+Medium / Medium &
+Capacity estimate; staggered migration windows &
+Higher fees during peaks &
+Mempool load \\
+\addlinespace[4pt]
+Poor coordination between contributors &
+Medium / High &
+Named owner per track; regular public status reports &
+Friction &
+Missed reviews \\
+\addlinespace[4pt]
+Shortage of PQ experts &
+Medium / Medium &
+University partnerships; funded training &
+Slower research &
+Unfilled roles \\
+\addlinespace[4pt]
+Better cryptographic suites become available &
+Medium / Low &
+Cryptographic agility &
+Re-work &
+NIST on-ramp results \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+
+\subsection{Political and legal risks}
+\label{subsec:political-and-legal-risks}
+
+\begin{roadmaptable}{@{}D{0.24\fivecolwidth}D{0.15\fivecolwidth}D{0.27\fivecolwidth}D{0.17\fivecolwidth}D{0.17\fivecolwidth}@{}}
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risk} & \textbf{Likelihood / impact} & \textbf{Mitigation} & \textbf{Residual risk} & \textbf{Early warning} \\
+\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Contentious fork over the non-migrated funds policy &
+Medium / High &
+Early, open debate; on-chain votes; constitution provisions &
+Minority chain &
+Sentiment in governance forums \\
+\addlinespace[4pt]
+Legal exposure from freezing funds &
+Medium / High &
+Legal opinion and long notice periods; rescue subject to feasibility and policy approval &
+Litigation &
+Regulator statements \\
+\addlinespace[4pt]
+Funding not sustained over several years &
+Medium / High &
+Funding commitments tied to gates (evidence reviews before funding the next stage) &
+Scope cuts &
+Budget votes \\
+\addlinespace[4pt]
+Changing guidelines &
+Medium / Medium &
+Crypto-agility; track NIST, EU and NCSC &
+Re-work &
+New publications \\
+\addlinespace[4pt]
+Regulatory changes &
+Medium / Medium &
+Legal review; engagement with regulators &
+Compliance cost &
+Consultations \\
+\addlinespace[4pt]
+Reputational damage if Cardano lags or is hit first &
+Medium / Medium &
+Public roadmap; regular progress reports &
+-- &
+Peer chains' progress \\
+\addlinespace[4pt]
+\end{roadmaptable}
+

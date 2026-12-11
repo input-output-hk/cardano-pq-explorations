@@ -1,0 +1,40 @@
+% Package declarations. This file is loaded before common/symbols.tex.
+
+% Encoding and fonts for pdflatex.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% Page layout and typography.
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+
+% Figures, tables and lists.
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{array,longtable,booktabs,ragged2e}
+\usepackage{enumitem}
+\usepackage{needspace}
+
+% Additional packages: uncomment and adapt as needed.
+% \usepackage{package-name}
+% \usepackage[option=value]{package-name}
+% \usepackage{amsmath} % For align, equation tools and \DeclareMathOperator.
+% \usepackage{amssymb} % For additional mathematical symbols.
+% \usepackage{amsthm} % For theorem styles and proof environments.
+
+% Keep hyperlink support near the end; bookmark must follow hyperref.
+% Allow long bibliography URLs to wrap at hyphens.
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{bookmark}
+
+% Easy cross references
+\usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{Section}{Sections}
+\Crefname{subsubsection}{Section}{Sections}

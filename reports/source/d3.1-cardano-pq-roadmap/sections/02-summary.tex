@@ -1,0 +1,92 @@
+\section{Introduction}
+\label{sec:summary}
+
+Digital infrastructure face a critical problem in the upcoming years, which is preparing for the era where quantum computers scale to a level where they can break practically deployed cryptographic algorithms based on the factoring problem (i.e., RSA problem), or discrete logarithm (DL) problem. From a high-level point of view, what makes this problem of transitioning cryptographic infrastructure hard in general, that it won't be accomplished by picking one \emph{winning candidate} of a post-quantum (PQ) secure scheme and lock that one in like it has been done traditionally with DL-based schemes, which is an aspect of today's infrastructures that must be seen as a legacy from the times where those number-theoretic problems have appeared to be hard problems for centuries, and hence the risk of them failing was considered low in any risk assessment. The reason we cannot just pick a winner is at least twofold:
+
+\begin{itemize}
+	\item As of today, where we plan a transition, post-quantum schemes have a real practical impact on the public-key size, signature size, signing and verification times. However, at the time we execute a transition, systems might have improved by an order of magnitude. This means when we plan, we must plan for \emph{agility}.
+	\item Cryptology encompasses the two field of cryptanalysis and cryptography, and they go hand-in-hand. Schemes are broken and (possibly) repaired, parameters adjusted and corrected. If we observe the speed at which AI-assisted research is progressing, it is hard to make any predication, which PQ scheme we will enact. Again here, not only do we have to plan to be agile, but also our execution of the transition has to be agile.
+\end{itemize}
+
+From both aspects, and this holds for any critical infrastructure, it follows that a PQ migration is hard, especially because the speed of research is accelerating.
+
+Focusing now on Cardano's PQ transition, the goal is to protect the platform as a whole, which includes the spending authorization on the ledger level, the governance layer, block production and consensus on the node and network level, as well as applications again on the ledger level (Plutus Core). What makes Cardano very well suited to master this transition is its layered and modular approach of the defining components (such as the network stack, consensus stack, ledger stack), that already today must interact with each other via clearly-defined interfaces, which is an advantage we argue to keep, as it enables parallel and independent efforts that must be unified at agreed-upon coordination points that this roadmap proposes.
+
+At the start of this journey, in light of recent advancement and pressure by an entire industry, lies the work of assessing the situation, agreement on a path ahead informed by an assessment, and the formalization and agreement of where we want to go as a community. As with any large project, this report will make it further clear that the act of coordination itself must be formalized as we deal with upgrading several components in a diverse ecosystem, which aside of the development of new protocol modules includes the review and integration work at the highest level of assurance, and includes taking decision under uncertainty as well as taking decisions where not obviously optimal solution might exist, and which require a conscious tradeoff, for example between between operational metrics and security assurance, or operational metrics (for Cardano) and compatibility with broader standardization efforts (e.g., in the case of a signature schemes for payment credentials and wallet derivation).
+
+The multi-year schedule in this roadmap is a planning
+baseline to achieve a high-quality, agile and post-quantum secure Cardano. However, in light of recent advances, our plan accomodates a fast-track to a post-quantum version of Cardano by the end of 2027, where specifically the removal of the dependency on elliptic curve groups is the target. Furthermore, the plan calls for an emergency plan that must be agreed and
+rehearsed in advance, so Cardano can respond if attacks become possible
+before migration is complete. This also calls for ongoing assessment of the advancements, both in classic and quantum developments, to steer the urgency of an upgrade.
+
+\subsection{Status Quo: on the 2026 Efforts}
+
+The efforts for a first assessment and high-priority items have been kicked off in 2026 as part of the Cardano Vision (CV) 2026 agenda, 
+and the main achievement is to get off to a flying start for a community-wide programme running through December~2029. As
+pointed out above, a lot of it boils down to an initial assessment of where things stand, what are the constraints, the open (government) 
+decisions, dependencies and main risks. Our main contributions and deliverables under CV 2026 this year are summarized 
+in~\Cref{sec:next-steps}. In a nutshell, it was very urgent to start the research on proof-of-stake lotteries and verifiable random
+functions, as well as performing a formal quantitative assessment what the effect of quantum attacks is on Cardano's provable security 
+level due to Grover search on epoch randomness.
+
+On the engineering side, the major blocker was to start with an assessment of operational constraints in relation to an inventory of plausible 
+and matching PQ schemes. Maintaining such an inventory is non-trivial as it is an evolving inventory where things could be deleted (if a scheme 
+is broken), updated (if new parameters are required), and added (new schemes become available, or operational constraints are improved). 
+Furthermore, an inventory must specify which benchmarks are of interest and there must be an understanding why which metrics matter in a 
+certain context, which includes for example key-evolving and ordinary signatures in block production (node and consensus layer), but also 
+on the ledger-layer (for wallets and scripts).
+
+The second engineering effort focuses on a complementary and strongly related topic: while the first effort provides insights into which
+schemes are possible to fit into Cardano as is, the second effort focuses on the question how much leeway we have from the performance 
+point of view. Towards this goal we kicked off the effort for a systematic simulation to estimate the actual performance impact of deploying
+selected PQ schemes. We used IOG's Leios simulator in Praos-only mode to estimate how larger headers and bodies affect block diffusion.
+These estimates help compare designs and constitute a relevant step in an evidence-based engineering process, but need confirmation on
+representative testnets running integrated nodes with realistic workloads. Additionally, the research team has, in a parallel effort within CV 26,
+started the investigation to analyze the concrete interaction between network capacity and consensus security for Nakamoto-style protocols, which,
+once concluded, would provide a security-bandwidth tradeoff required for decision making (as larger headers indicate a smaller throughput).
+
+\subsection{Where are we going?}
+Strong coordination throughout the transition is required to preserve Cardano's backbone, ledger, and governance achievements. Protocol requirement will have to be formulated and agreed to by the community (in particular if a non-trivial tradeoff is being made w.r.t. security vs.~performance). Each new protocol version and tool needs to be integrated and tested in a diverse and decentralized environment across node implementations and supported by the relevant ecosystem tools, each release coming with a security
+and performance analysis and accountable reviews w.r.t.~the expected requirements.
+
+Clearly, this multi-year effort will create several dependencies that this roadmap outlines, and all parts are important to get done eventually and run in parallel. Obviously, governance and node credentials need very early and focused attention because their compromise can affect the whole network. Payment credentials, wallets, and scripts can proceed alongside on the ledger layer, and since migration involves users as well as service providers, the engineering and migration preparation are of great importance. Finally, the community further needs to agree on the how to deal with funds as well as other credentials that are not being migrated. 
+
+This document aims at achieving several goals at once, which includes (i) setting a trusted baseline for discussions and debates across all ecosystem members, (ii) be concrete enough to capture dependencies and risks as well as raise awareness of the importance of good coordination and technical leadership, and (iii) provide example solutions to give concrete starting points for technical high-priority questions, but without assuming any final decisions.
+
+So, in a nutshell, what is ahead of us can be seen as five overlapping phases this document outlines.
+
+\begin{enumerate}[leftmargin=*,itemsep=0.2\baselineskip,label=\textbf{P\arabic*}]
+\item Prepare. Establish programme arrangements, map
+exposure and agree on protection goals ---including monitoring new AI/quantum 
+advances, and reacting to them--- and a readiness framework. Begin
+assessing and selecting cryptographic algorithms alongside Design \& build.
+The plan should aim at a gradual rollout, prioritizing the protection goals.
+\item Design \& build. Started in 2026. Assess candidates, integrate
+prototypes and test defined releases. Revise affected scopes or dates if
+research or evaluation falls short.
+\hyperlink{milestone-CP1}{CP1} in Q3~2027 reviews
+whether all components needed to transition to a minimally PQ-secure
+Cardano are available.
+\item Activate. Review each release before deployment. Target partial
+rollout in January--April~2027 for functionality requiring no hard fork or on-chain
+governance action for deployment, with broader protocol activation planned
+for March~2028--January~2029.
+\hyperlink{milestone-CP2-MinPQ}{CP2-MinPQ} marks the
+minimum mode becoming operational in Q4~2027, following its CP2 readiness
+review, applicable authorization and PN-10 enactment.
+\item Migrate. Move credentials, funds and
+applications as support becomes usable, with voluntary adoption of early
+releases targeted for January--April~2027.
+Minimum-mode migration opens in Q4~2027 once the mode
+is activated and the required operator and client support is usable.
+Review governance
+credentials in July--October~2028, with the full critical-credential review planned
+for February--July~2029. Review retirement readiness in June--July~2029. User migration
+can continue to the conditional deadline in December~2029.
+\item Retire. Retire classical authorization only
+within the approved scope, after a readiness decision and notice, with
+agreed exceptions and legacy-funds handling ready.
+\end{enumerate}
+
+\paragraph{On the Role of an Emergency Plan}
+In any serious (software) development process, multi-tier contingency or emergency plans must be discussed when dealing with uncertainty, such as the quantum threat. While several AI-related threats and doomsday scenarios are in the news, our report takes a focused approach and makes the point for an emergency plan that covers the scenario that a cryptographically relevant quantum computer (CRQC) could arrive before migration finishes, in particular during any of the above phases. An emergency plan includes fallback mechanisms for governance and block-production, that need to be specified, agreed, designed, and implemented (with the hope of never being invoked). However, we believe that this is in fact an essential part of being prepared for the next decade, even if the discussions around emergency plans are difficult in nature, as they seem to be serious financial investments into scenarios that have low likelihood but existential risks.

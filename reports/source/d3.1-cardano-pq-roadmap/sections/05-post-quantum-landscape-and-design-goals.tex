@@ -1,0 +1,348 @@
+\section{Protection- and Design-Goals within a Post-Quantum Landscape}
+\label{sec:post-quantum-landscape-and-design-goals}
+
+We outlined in the beginning that the duration of a migration is relatively long given the
+massive speed of research and engineering. However, the problem is not only picking the
+best-in-class scheme at a given time (or keeping all options open), but also know when
+an option is actually viable for Cardano. Both problems are difficult when it comes to
+\emph{decision making}. For the former, it is about performance vs.~security (e.g., 
+one might have more trust into hash-based signature algorithms than lattice-based, 
+though the latter enjoy better performance). The latter problem is about understanding
+and replacing the vulnerable cryptographic systems identified in 
+\Cref{subsec:impact-on-cardano-and-its-ecosystem} while preserving Cardano's security 
+guarantees, and staying within the operational constraints. We thus first recap the
+design and protection goals.
+
+\subsection{Protection Goals}
+\label{subsec:protection-goals}
+
+The design goals encompass what we outlined in previous sections summarized in~\Cref{tab:protection-goals}. This corresponds to the defining layers of Cardano: backbone, governance, funds, and applications. The community should agree, debate, and amend the goals on a continuous basis as goals can change over the years.
+
+\begin{roadmaptable}{@{}L{0.24\twocolwidth}L{0.76\twocolwidth}@{}}
+	\toprule
+	\textbf{Protection goal} & \textbf{High-level goal} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Protection goal} & \textbf{High-level goal} \\
+	\midrule
+	\endhead
+	\midrule\multicolumn{2}{r}{\footnotesize Continued on next page} \\
+	\endfoot
+	\bottomrule
+	\caption{Protection goals for Cardano's post-quantum transition.}
+	\label{tab:protection-goals}\\
+	\endlastfoot
+	Protected user funds &
+	Users who move funds to supported PQ accounts can authorize spending with signatures that resist quantum forgery. \\
+	\addlinespace[4pt]
+	Protected governance &
+	Quantum forgery of votes, credential changes or resignations cannot give an attacker control of governance. Protection targets cover both voting credentials and the authority to change them. \\
+	\addlinespace[4pt]
+	Protected block production &
+	Quantum attacks on consensus credentials cannot let an attacker impersonate block producers or undermine leader election. \\
+	\addlinespace[4pt]
+	Verifiable chain history &
+	Future nodes and clients can identify the authentic chain history. Clients relying on Mithril-certified snapshots or other data can also verify that data using certificates that resist quantum forgery. \\
+	\addlinespace[4pt]
+	Protected applications &
+	Supported applications use authorization rules that resist quantum forgery. Vulnerable applications and scripts that cannot be upgraded must have their remaining risks made explicit. \\
+	\addlinespace[4pt]
+\end{roadmaptable}
+
+
+\subsection{Design Goals}
+\label{subsec:design-goals}
+
+It seems natural trying to retain the core technology stack of Cardano, which this roadmap also supports. However, we emphasize that there should be a forum where concerns shall be raised early if there is credible evidence that a departure from the core architecture is meaningful and politically viable, i.e., could pass a governance vote.
+
+This roadmap makes it explicit that we should follow the general architecture to profit from the modular design of Cardano, which helps engineering efforts to be distributed. In particular:
+
+\begingroup
+\widowpenalty=10000
+\begin{itemize}[leftmargin=*,itemsep=0.25\baselineskip]
+	\item We should retain consensus, ledger, governance, and network as separate layers, preserving their interfaces whenever feasible.
+	\item We should retain the structure of the Ouroboros security argument using replacement components with the required properties: unforgeable
+	signatures, forward-secure KES and a secure slot-leadership mechanism (VRF).
+	\item We should try to meet existing operational requirements where possible. Whenever a
+	requirement seems not possible to meet, fully assess the impact and reach an informed decision on how to coordinate the two tasks:
+	\begin{itemize}
+		\item Relax the operational constraints and assess the impact on security and performance.
+		\item Optimize existing schemes to meet the (potentially adjusted) operational constraints.
+	\end{itemize}
+\end{itemize}
+\endgroup
+
+\paragraph{Agility.}
+
+Given recent advancements in cryptanalysis, a design goal for any future development is agility of the architecture or protocol design. That means:
+
+\begin{itemize}[leftmargin=*,itemsep=0.25\baselineskip]
+	\item Cryptographic agility. Keys, credentials and witnesses should
+	identify their algorithms, with verification rules fixed by the protocol
+	version. Adding or retiring a scheme should follow an agreed parameter
+	or era change. Options must be provided and switching should be achievable within days or weeks.
+	This target applies to prepared alternatives and includes
+	the applicable approval and enactment steps, with start and end conditions
+	defined for each release. PN-8 rehearsals and PN-9 evaluations must check
+	whether the complete switch meets the target.
+	Transitions combining classical and post-quantum
+	cryptography in a hybrid operation must specify
+	which components verify and how they bind the same credential and message.
+	\item New cryptographic dependencies must be captured with every new component from now on. Each protocol upgrade should state its
+	post-quantum assumptions and readiness, or include a migration plan for
+	vulnerable dependencies before enactment.
+	\item Decisions must happen in the open. Irreversible measures, such as disabling
+	classical spending or freezing funds, require on-chain governance under
+	the agreed rules. This means, also governance must be agile, with short turnarounds and serious and efficient communication platforms.
+\end{itemize}
+
+\subsection{Current Operational Constraints}
+\label{subsec:requirements}
+
+Aside of agility in software design, what makes drop-in replacements and candidate 
+selection challenging to agree on is that there is no total order on how good a new 
+scheme fits. PQ schemes as of today tend to have larger public keys, signature sizes, 
+and in some cases, substantially higher verification times. Additionally, there is a 
+tradeoff between the security assumption you believe in and efficiency. To appreciate 
+this point, let's see why both metrics are important: first, blocks should be small 
+enough to disseminate through the network within a couple of seconds; second, blocks 
+must be verifiable within a budget tied to the block-production rate to ensure 
+dissemination and chain-extension.
+%
+We recall here the current operational constraints and assumptions of Cardano which we 
+outline in~\Cref{tab:current-operational-requirements}.
+
+Protocol limits use the Koios mainnet snapshot\footnote{Epoch~668 snapshot, queried 16 November 2026 (UTC), protocol version~11.0. \url{https://api.koios.rest/api/v1/cli_protocol_params} (last accessed 2 December 2026).}.
+Block-production and KES constants come from the mainnet Shelley
+genesis configuration\footnote{Consensus constants; the \texttt{protocolParams} field contains initial values. \url{https://book.world.dev.cardano.org/environments/mainnet/shelley-genesis.json} (last accessed 2 December 2026).}. Hardware figures follow the
+node~11.1.3 release notes\footnote{\url{https://github.com/IntersectMBO/cardano-node/releases/tag/11.1.3} (last accessed 2 December 2026).} and the operator guide
+baseline\footnote{\url{https://developers.cardano.org/docs/operators/basics/hardware-requirements/} (last accessed 2 December 2026).}.
+
+\begin{roadmaptable}{@{}L{0.20\threecolwidth}L{0.33\threecolwidth}L{0.47\threecolwidth}@{}}
+	\toprule
+	\textbf{Requirement} & \textbf{Value or operating baseline} & \textbf{Status and basis} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Requirement} & \textbf{Value or operating baseline} & \textbf{Status and basis} \\
+	\midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\footnotesize Continued on next page} \\
+	\endfoot
+	\bottomrule
+	\caption{Cardano mainnet operational baseline. Values are engineering
+		limits, targets or observations unless identified as theoretical conditions.}
+	\label{tab:current-operational-requirements}\\
+	\endlastfoot
+	Maximum block body &
+	90,112~bytes (88~KiB) &
+	Ledger-enforced size limit. Transmission and validation must fit the
+	delay budget~\cite{DavidGKR18,CouttsDST20}. \\
+	\addlinespace[4pt]
+	Maximum header &
+	1,100~bytes, separate from the body limit &
+	Ledger-enforced budget for the header, including its KES
+	signature, VRF proof and operational certificate. \\
+	\addlinespace[4pt]
+	Maximum transaction &
+	16,384~bytes (16~KiB), including witnesses &
+	Ledger-enforced transaction limit; transactions must also fit
+	within the block's remaining body and execution budgets. \\
+	\addlinespace[4pt]
+	Plutus budget per transaction &
+	16.5~million memory units; 10~billion CPU steps &
+	Aggregate budget for the transaction's scripts. These are
+	updatable protocol-parameter limits, as defined in
+	CIP-0028~\cite{Hammond21CIP28}. \\
+	\addlinespace[4pt]
+	Plutus budget per block &
+	72~million memory units; 20~billion CPU steps &
+	Aggregate budget across transactions. Validation and diffusion benchmarks
+	inform safe increases~\cite{Karg25MemoryBudget}. \\
+	\addlinespace[4pt]
+	Block production &
+	1~s slots; active-slot coefficient \(f=0.05\); roughly one block per
+	20~s (4,320/day) &
+	Praos's probabilistic leader election
+	\cite[Sec.~3]{DavidGKR18}. The interval is an expectation; blocks can be
+	produced in consecutive slots. \\
+	\addlinespace[4pt]
+	Block diffusion &
+	Within 5~s to more than 95\% of well-connected core nodes, including full
+	blocks &
+	Threshold in the networking design; target and stretch
+	coverage are above 98\% and 99\%, respectively
+	\cite[Sec.~8.1]{CouttsDST20}. \\
+	\addlinespace[4pt]
+	Transaction diffusion &
+	No fixed network-wide deadline specified; full-body capacity averages
+	about 4.5~kB/s (90,112~bytes per 20~s) &
+	Sustain the transactions that can enter blocks
+	\cite[Sec.~8.1]{CouttsDST20}. The byte rate is derived capacity, excluding
+	network overhead; it is not a guaranteed transaction rate or confirmation
+	time. \\
+	\addlinespace[4pt]
+	Consensus security &
+	Deployed security parameter \(k=2{,}160\); assumed honest-message delay
+	bound \(\Delta\), measured in slots &
+	Theoretical: common-prefix security depends jointly on \(k\), delay,
+	leader frequency and honest participation. Honest-message delivery is
+	modelled as bounded by \(\Delta\). See Praos, Sec.~4.4, Theorem~5
+	\cite{DavidGKR18}, and Genesis, Sec.~4.2, Theorem~1
+	\cite{BadertscherGKRZ18}. The deployed \(k\) is not a fixed confirmation
+	deadline. \\
+	\addlinespace[4pt]
+	KES evolution and renewal &
+	129,600~slots per period (36~h); up to 62~periods per operational
+	certificate (93~days) &
+	Schedule for the forward-secure signing required by
+	Praos~\cite{DavidGKR18}. Keys must evolve and obsolete secret state must
+	be erased. \\
+	\addlinespace[4pt]
+	Chain storage growth &
+	Reported chain-size increase: 2.8~GB over about 95~days
+	(June--September~2026).
+	Full-budget scenario: about 144~GB/year of headers and bodies &
+	Official mainnet sync tests~\cite{CardanoSync111}; the reported metric
+	does not itemize storage components. The scenario uses the body and
+	header limits
+	at the mean rate of 4,320~blocks/day;
+	it excludes indexes and ledger-state overhead. \\
+	\addlinespace[4pt]
+	Node provisioning &
+	At least two 2~GHz CPU cores; 24~GB RAM with the InMemory backend;
+	300~GB free disk (350~GB for growth); broadband with public IPv4 and
+	about 1~GB/hour of network transfer &
+	Hardware requirements for node~11.1.3; network
+	allowance from the operator guide's May~2026 baseline.
+	Backend and workload affect provisioning.
+	The transfer figure describes data volume, not peak link speed. \\
+\end{roadmaptable}
+
+
+A proposed cryptographic suite must state which operational constraints
+it meets and which it changes. Any change needs evidence of security and
+feasibility.
+
+\paragraph{Assessment of Operational Constraints in a Post-Quantum Migration}
+\begingroup
+D2.2~\cite{ARC:D22} evaluates how PQ primitives affect storage growth,
+transaction capacity, cryptographic operation costs and block diffusion.
+Across the different measurements, the estimated additional delay to reach
+most nodes ranged from about 6.6 to 15.1 ms per kB of block data. The
+experiments suggest that PQ key-evolving signatures (KES) and cold-key
+signatures could be accommodated with relatively little additional delay,
+while a PQ verifiable random function (VRF) for leader selection remains
+an open question.
+
+Transaction signatures pose a greater challenge: for the recent historical
+transaction mix, PQ witnesses of 2--3.5 kB would leave roughly 20--30\% of the
+original transaction capacity under existing block limits. For the 3.5 kB
+case, preserving the original capacity would require block bodies of
+roughly 460 kB, increasing storage requirements and block diffusion times.
+
+These findings are preliminary and require further testing under mainnet
+conditions. The evaluation covers basic Praos, with protocol extensions
+such as Leios left for separate studies.
+\par
+\endgroup
+
+\subsection{Overview of Post-Quantum Primitives}
+\label{subsec:pq-building-blocks}
+
+\textbf{Signatures.} The main post-quantum signature schemes use lattices
+or hash functions. Among lattice-based schemes, ML-DSA
+(module-lattice digital signatures) is standardized in NIST FIPS~204~\cite{NIST:FIPS204},
+and a Falcon-derived standard is under
+development.\footnote{\url{https://csrc.nist.gov/projects/digital-signatures} (last accessed 2 December 2026).}
+ML-DSA derives a challenge by hashing the message with a temporary value
+computed from pseudorandom numbers. It answers the challenge using its
+secret key and those numbers, retrying whenever an answer could reveal
+information about the key~\cite[Sec.~6.2]{NIST:FIPS204}.
+Falcon hashes the message with a random salt, then uses its secret key
+to generate small numbers that satisfy a public check tied to that
+hash~\cite[Sec.~3.9]{FalconSpec}.
+Its signing sampler needs protection against timing and fault
+attacks~\cite{McCarthyH19BEARZ}.
+For the listed ML-DSA/Falcon variants, public keys are roughly
+0.9--1.8~kB and signatures are 0.7--2.4~kB. Native signing takes about
+0.1--0.3~ms and verification 0.02--0.06~ms in the benchmarks
+below~\cite[Secs.~2.1, 3.2]{ARC:D11}.
+
+Hash-based schemes use one-time signature (OTS) or few-time keys.
+Their signatures reveal secret or hash-chain values selected by the
+message. A verifier hashes these values and checks the results against
+public commitments. Reusing an OTS key for different messages can enable
+forgery. Merkle hash trees authenticate many such keys under one public
+root. Stateful schemes must record which key indices have been used,
+including across backups and concurrent devices. The tested examples
+have roughly 60-byte public keys, 2.5~kB signatures and sub-millisecond
+operations. SLH-DSA (stateless hash-based digital signatures) distributes
+requests across a large internal key space to avoid tracking used
+indices, at the cost of larger signatures and more hashing.
+Its SHA2-128s parameter set has a 32-byte public key and 7.9~kB signature,
+signs in about 185~ms and verifies in 0.19~ms. Reduced-budget research
+parameters shrink signatures to about 4--5~kB by limiting signing
+requests~\cite[Secs.~2.2, 3.2]{ARC:D11}.
+
+Either lattice-based or hash-based schemes can be used as a building block
+to produce KES (Key Evolving Signature) schemes, following the sum
+composition of Malkin, Micciancio, and
+Miner~\cite[Sec.~3.1]{MalkinMM02}.
+
+\Cref{tab:pq-primitives-benchmarks} summarizes representative native
+measurements from the D1.1 primitives report~\cite{ARC:D11}
+on an Intel Core i7-1260P laptop, with SHA-256
+hardware acceleration. Payloads sum the verification key and signature,
+excluding transaction encoding. These are ordinary signatures, rather
+than full KES constructions or Plutus execution costs~\cite[Secs.~2.4, 3.2]{ARC:D11}.
+
+\Needspace{24\baselineskip}
+\begingroup
+\setlength{\LTcapwidth}{\textwidth}
+\begin{roadmaptable}{@{}L{0.35\fivecolwidth}L{0.17\fivecolwidth}L{0.20\fivecolwidth}L{0.14\fivecolwidth}L{0.14\fivecolwidth}@{}}
+\toprule
+\textbf{Scheme} & \textbf{NIST}\newline\textbf{category} & \textbf{Key + signature (bytes)} & \textbf{Sign (ms)} & \textbf{Verify (ms)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Scheme} & \textbf{NIST}\newline\textbf{category} & \textbf{Key + signature (bytes)} & \textbf{Sign (ms)} & \textbf{Verify (ms)} \\
+\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Representative D1.1 native signature benchmarks.
+NIST categories require attack costs at least those of AES-128 key
+search (1), SHA-256 collision search (2), and AES-256 key search
+(5)~\cite[Table~1]{NIST:IR8547}. Falcon entries are submitted targets.
+``--'' marks the non-PQ Ed25519 reference or research sets without a
+category stated in D1.1. B-10 and E-2 target 128-bit security within
+\(2^{20}\) and \(2^{30}\) signing requests per key, respectively,
+including discarded signatures; their parameters are
+non-standard~\cite[Sec.~3.2]{ARC:D11}.}
+\label{tab:pq-primitives-benchmarks}\\
+\endlastfoot
+Ed25519 (reference) & -- & 96 & 0.0134 & 0.0308 \\
+\addlinespace[4pt]
+ML-DSA-44 & 2 & 3,732 & 0.1772 & 0.0610 \\
+\addlinespace[4pt]
+Falcon-512 & 1 & 1,563 & 0.1322 & 0.0230 \\
+\addlinespace[4pt]
+Falcon-1024 & 5 & 3,073 & 0.2615 & 0.0460 \\
+\addlinespace[4pt]
+SLH-DSA-SHA2-128s & 1 & 7,888 & 184.9 & 0.191 \\
+\addlinespace[4pt]
+SLH-DSA B-10 & -- & 4,400 & 45.3 & 0.082 \\
+\addlinespace[4pt]
+SLH-DSA E-2 & -- & 4,992 & 76.2 & 0.140 \\
+\addlinespace[4pt]
+\end{roadmaptable}
+\endgroup
+
+\textbf{Verifiable Random Functions (VRF).} Research on post-quantum verifiable random functions is ongoing and a relatively new research stream with first constructions being proposed in 2021 with a range of proposals~\cite{arXiv:LTSSZ21,BuserEtAl22XVRF,
+  FC:EKSSZS21,EsginSLR23LaV,EPRINT:XEsSte26,
+  CiC:Lai24,EC:Leroux25,AC:LevPed25,
+  EC:GiuSte24,EPRINT:Brandt25}. Unfortunately, none of these prior candidates achieve all the desired security properties of ECVRF, which is the elliptic-curve (discrete log) construction standardized in
+RFC~9381~\cite{RFC9381} and proven secure w.r.t.~strongest security notions~\cite{ESORICS:BGQR22,FullVersion,RSA:PeiXu23} which powers the slot-leadership election in Ouroboros. The very first construction that achieves the same security level as ECVRF has been developed this year as part of the Cardano Vision 26 efforts~\cite{ourVRFpaper}.  However, practical efficiency of the design is yet to be determined in follow-up work by identifying suitable instantiations that meet acceptable benchmarks. To de-risk the quantum migration plan, we hence advise to widen the focus and pursue, in parallel, the broader question on private and post-quantum secure slot-leadership for Cardano (that is, not insisting that it must strictly be a VRF, which is the direction that~\cite{ASIACCS:EEKLSS23} propose). However, we note that a general-purpose replacement of ECVRF with a quantum-safe alternative is considered of great importance in cryptography and hence we consider both tracks worthwhile to pursue.

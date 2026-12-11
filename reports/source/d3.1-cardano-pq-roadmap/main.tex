@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{common/packages}
+\input{common/symbols}
+
+\hypersetup{
+  pdftitle={Cardano Post-Quantum Transition: Strategy and Roadmap},
+  pdfauthor={Christian Badertscher, Jesus Diaz Vico, Dmytro Kaidalov, Jia Liu, Raphael Toledo},
+  pdfsubject={Working draft compiled on \today}
+}
+
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip}
+
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+  \definecolor{coverink}{HTML}{102A43}
+  \definecolor{covermuted}{HTML}{4F6578}
+  \definecolor{coveraccent}{HTML}{009C89}
+  \hypersetup{urlcolor=covermuted}
+  \sffamily\raggedright\color{coverink}
+  \setlength{\parskip}{0pt}
+
+  {\large\color{covermuted}Input Output\par}
+  \vspace{14mm}
+  {\fontsize{30}{36}\selectfont\bfseries
+    A Post-Quantum Migration\\
+    Roadmap for Cardano\par}
+  \vspace{5mm}
+  {\color{coveraccent}\rule{22mm}{1.2pt}\par}
+
+  \vfill
+  \includegraphics[width=\textwidth]{assets/quantum-roadmap-cover-cardano.png}
+  \par\vfill
+
+  {\small
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+    Christian Badertscher & Jesus Diaz Vico & Dmytro Kaidalov \\
+    \scriptsize\href{mailto:christian.badertscher@iog.io}{\nolinkurl{christian.badertscher@iog.io}} &
+    \scriptsize\href{mailto:jesus.diazvico@iog.io}{\nolinkurl{jesus.diazvico@iog.io}} &
+    \scriptsize\href{mailto:dmytro.kaidalov@iog.io}{\nolinkurl{dmytro.kaidalov@iog.io}} \\[1em]
+    Jia Liu & Raphael Toledo & \\
+    \scriptsize\href{mailto:jia.liu@iog.io}{\nolinkurl{jia.liu@iog.io}} &
+    \scriptsize\href{mailto:raphael.toledo@iog.io}{\nolinkurl{raphael.toledo@iog.io}} &
+  \end{tabular*}\par}
+  \vspace{9mm}
+  {\small\color{covermuted}Working draft\hfill\today\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-terms}
+\clearpage
+\input{sections/02-summary}
+\input{sections/03-scope}
+\clearpage
+\input{sections/04-exposure-to-quantum-adversaries}
+\clearpage
+\input{sections/05-post-quantum-landscape-and-design-goals}
+\clearpage
+\input{sections/06-roadmap-plan}
+\clearpage
+\input{sections/07-risk-assessment}
+\clearpage
+\input{sections/08-next-steps}
+
+\clearpage
+\renewcommand{\refname}{Bibliography}
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+% Retain background standards and papers.
+\nocite{NIST:FIPS203,NIST:FIPS204,NIST:FIPS205,
+  NIST:SP800208,NIST:IR8547,NSA:CNSA2022,EU:PQCRoadmap2025,
+  NCSC:PQCTimelines2025}
+\nocite{Gidney25,MoscaP26GRI,RoettelerNSL17}
+\nocite{BIP360,BIP361,MiltonShikhelman25,AlgorandStateProofs}
+\nocite{DavidGKR18,BadertscherGKRZ18,ChaidosK21,MalkinMM02,CIP1694}
+\bibliographystyle{alphaurl}
+\bibliography{references}
+
+\end{document}

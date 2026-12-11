@@ -1,0 +1,503 @@
+\section{Exposure to quantum adversaries}
+\label{sec:exposure-to-quantum-adversaries}
+
+\begingroup
+\widowpenalty=10000
+
+We first give a brief overview of the threat model we need to be aware of in the context of quantum attacks on blockchains and the exposure of Cardano.
+%
+Afterwards, we explore each layer and provide more details on the exposure.
+
+\subsection{Threat model}
+\label{subsec:threat-model}
+
+We assume an attacker has a cryptographically relevant quantum computer (CRQC). It can 
+recover signing keys from public keys for schemes based on the elliptic curves 
+discrete-logarithm problem, which includes Cardano's Ed25519, KES, and ECVRF 
+(slot-leadership). Hash functions and symmetric primitives remain secure in general, 
+with reduced security margins if the output domain is not increased. 
+\Cref{tab:threat-model} summarizes the main attacks.
+
+\begin{roadmaptable}{@{}L{0.19\fourcolwidth}L{0.28\fourcolwidth}L{0.29\fourcolwidth}L{0.24\fourcolwidth}@{}}
+\toprule
+\textbf{Attack} & \textbf{What the attacker exploits} & \textbf{Where Cardano is exposed} & \textbf{Defence} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Attack} & \textbf{What the attacker exploits} & \textbf{Where Cardano is exposed} & \textbf{Defence} \\
+\midrule
+\endhead
+\midrule\multicolumn{4}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Attack types available to an adversary with a CRQC.}
+\label{tab:threat-model}\\
+\endlastfoot
+A1: Long-exposure forgery &
+Public keys or proof parameters of vulnerable schemes, already exposed on-chain or off-chain &
+Payment, stake, pool and governance credentials; BLS aggregates, Mithril certificates and pairing-based proofs &
+Post-quantum credentials and application verifiers before Q-day; tooling to identify affected contracts \\
+\addlinespace[4pt]
+A2: Short-exposure forgery &
+Public key revealed by a spending transaction; sufficiently fast key recovery enables a conflicting spend before confirmation &
+Outputs locked by public-key hashes when spent or migrated &
+Post-quantum signatures; classical spending disabled at Sunset, or earlier by emergency trigger \\
+\addlinespace[4pt]
+A3: Long-range history forgery &
+VRF and cold keys of past pools are recovered; new operational certificates are issued for past KES periods &
+Ouroboros Genesis bootstrapping, Mithril light clients &
+Post-quantum checkpoints of history before Q-day \\
+\addlinespace[4pt]
+A4: Harvest now, decrypt later &
+Encrypted data recorded today &
+Plutus contracts with custom (encryption) logic. Potentially relevant for partner chains like Midnight and encrypted off-chain data &
+Tooling to detect vulnerable contracts. Separate track with partner chains. \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\paragraph{A1: Long-exposure forgery.} For vulnerable schemes, public
+keys and proof parameters already available on-chain or off-chain let an
+attacker prepare forgeries without waiting for a new transaction.
+A CRQC can recover signing keys from public keys exposed by earlier
+payments, stake pool or delegated representative (DRep) certificate
+submissions, or off-chain data. The attacker can impersonate the owner
+while the credential remains active, including spending unspent outputs
+controlled by an exposed payment key, even if the address stores only a
+hash of that key.
+
+Recovering the required Boneh--Lynn--Shacham (BLS) signing
+keys~\cite{DBLP:conf/asiacrypt/BonehLS01} also permits forged aggregate
+signatures and
+Mithril certificates\footnote{\url{https://github.com/IntersectMBO/mithril/tree/36c77c0d7de7645ce18e9803befaeb66960d4d93} (last accessed 2 December 2026).}.
+Affected pairing-based zero-knowledge proof systems, such as
+Groth16~\cite{Groth16}, lose soundness:
+proofs of false claims can pass verification without recovering a user's
+signing key.Since Plutus also exposes
+curve and pairing operations~\cite{CIP381}
+that contracts may use to implement these signature and proof checks,
+rendering them vulnerable. 
+
+\paragraph{A2: Short-exposure forgery.} An unspent output locked by a
+public-key hash~\cite{CIP19} does not
+reveal the public key. However, even if that key has never been exposed,
+broadcasting a spending transaction reveals it in the witness. Thus, a
+sufficiently fast CRQC attacker can recover the signing key and forge
+a conflicting spend of the same output to its own address. If the forged
+transaction is confirmed first, the funds are stolen. The original
+transaction does not even need to appear on-chain. Similarly, public keys 
+supplied in Plutus redeemers can create the same exposure. 
+
+The reason why A1 and A2 are discussed separately is because it seems natural to assume that the hardware requirements to mount a short-exposure forgery are much larger than to mount a long-term forgery. If the development of quantum computers proceeds stepwise, this could mean that when the backbone of a blockchain is already made PQ safe and public keys hidden inside a hash (even when using a legacy signature there), the vulnerability window for a spending transaction is the time to settlement, at most a few hours, in which the quantum computer would have to compute the private key on the fly and preform a double spend. 
+This explains the trend to de-risk the A1-threat with higher priority (if one cannot do both in parallel).
+
+\paragraph{A3: Long-range history forgery.} Even a block or chain tail
+that has long been immutable remains exposed. A CRQC-capable attacker can
+recover pools' past VRF or cold keys and construct a parallel history
+that is cryptographically legitimate and becomes potentially preferable. 
+Acceptance still depends on ledger
+validation, configured checkpoints and chain-selection rules. A split could
+occur if synchronizing nodes accept the forged history while already synchronized nodes reject it. Migrating current pool credentials to a post-quantum suite does not remove the vulnerability in past keys. The defense therefore relies on checkpoints secured with post-quantum algorithms, and this checkpoint must be part of the agreed transition as a commitment to the history before PQ safety was achieved~\cite{ESORICS:CKKZ20,TCC:BadCiaKia23}.
+
+\paragraph{A4: Harvest now, decrypt later.} An attacker can record data
+encrypted with quantum-vulnerable algorithms, such as a digital envelope
+whose asymmetric component relies on the discrete-logarithm problem, and
+decrypt it after gaining
+access to a CRQC. In Cardano, this could affect smart contracts on the application layer. Tooling can identify vulnerable contracts and create visibility and support their migration to post-quantum algorithms. However, data already
+collected by an attacker remains exposed to later quantum decryption.
+
+\subsection{Impact on Cardano and its ecosystem}
+\label{subsec:impact-on-cardano-and-its-ecosystem}
+
+The attacks in \Cref{subsec:threat-model} affect Cardano through its
+cryptographic dependencies. \Cref{tab:impact-by-layer} summarizes the affected
+components and consequences across the ecosystem. This qualitative
+assessment does not estimate how many parties, how much stake, or how many
+tokens would be affected.
+
+\begin{roadmaptable}{@{}D{0.13\fivecolwidth}D{0.23\fivecolwidth}D{0.2\fivecolwidth}D{0.2\fivecolwidth}D{0.24\fivecolwidth}@{}}
+\toprule
+\textbf{Layer} & \textbf{Component} & \textbf{Primitive today} & \textbf{Quantum impact} & \textbf{Why it matters} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Layer} & \textbf{Component} & \textbf{Primitive today} & \textbf{Quantum impact} & \textbf{Why it matters} \\
+\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Impact by layer of the Cardano ecosystem.}
+\label{tab:impact-by-layer}\\
+\endlastfoot
+Consensus &
+Pool cold key &
+Ed25519 &
+Key recovery; enables history forgery and SPO impersonation &
+Authenticates the pool and authorizes its operational keys \\
+\addlinespace[4pt]
+Consensus &
+Block header signature (KES) &
+Sum6KES over Ed25519 &
+Forged block headers &
+Authenticates block headers \\
+\addlinespace[4pt]
+Consensus &
+Leader election, epoch nonce &
+ECVRF (Ed25519) &
+Predictable leader choices &
+Selects slot leaders and supplies epoch randomness \\
+\addlinespace[4pt]
+Consensus (planned) &
+Peras and Leios vote certificates &
+Pairing-based (BLS12-381) if adopted &
+Forged vote certificates; fraudulent transactions or forks possible &
+Certify consensus votes for faster settlement and higher throughput \\
+\addlinespace[4pt]
+Consensus (planned) &
+Phalanx anti-grinding &
+Class-group VDF (proposed) &
+Delay and proof guarantees threatened; timing to assess &
+Limits manipulation of epoch randomness \\
+\addlinespace[4pt]
+Ledger &
+Payment and stake credentials &
+Ed25519 keys, Blake2b-224 hashes &
+Signature forgery after public-key exposure; reduced hash margins &
+Authorize spending, reward withdrawals and stake delegation \\
+\addlinespace[4pt]
+Ledger &
+Native scripts &
+Ed25519 key hashes &
+Signature checks forgeable after public-key exposure &
+Enforce signature and time conditions for ledger actions \\
+\addlinespace[4pt]
+Ledger &
+Transaction identifiers, block hashes, Merkle structures &
+Blake2b-256 &
+Usable with reduced quantum margins &
+Identify transactions and blocks and commit to structured data \\
+\addlinespace[4pt]
+Governance &
+Key-controlled DRep and Constitutional Committee (hot/cold) credentials; SPO voting and genesis delegate keys &
+Ed25519 &
+Forged votes and credential changes after public-key exposure &
+Authorize governance votes, credential changes and historical protocol updates \\
+\addlinespace[4pt]
+Governance &
+Script-controlled DRep and Constitutional Committee credentials &
+Native or Plutus scripts &
+Depends on authorization checks &
+Let scripts define governance authorization rules \\
+\addlinespace[4pt]
+Scripts &
+Plutus signature authorization &
+Ed25519; ECDSA and Schnorr on secp256k1 &
+Signature forgery after public-key exposure; unauthorized contract actions &
+Verify signatures and require specific transaction signatories \\
+\addlinespace[4pt]
+Scripts &
+Plutus BLS12-381 built-ins &
+Pairings &
+Signature forgery; false proofs can be accepted &
+Building block for pairing-based cryptography \\
+\addlinespace[4pt]
+Scripts &
+Plutus hash built-ins &
+Blake2b, SHA-2, SHA-3, Keccak, Poseidon [planned] &
+Usable with reduced quantum margins &
+Support data commitments and hash-based verification in contracts \\
+\addlinespace[4pt]
+Network &
+Data propagation &
+Carries consensus proofs and transaction signatures &
+Inherited consensus and ledger failures; forged data may pass validation &
+Distributes transactions and consensus data among peers \\
+\addlinespace[4pt]
+Network &
+Chain synchronization and bootstrapping &
+Header authentication, ledger validation and chain selection &
+Inherited consensus and ledger failures; forged histories may mislead nodes &
+Support chain selection and catch-up for new or returning nodes \\
+\addlinespace[4pt]
+Network &
+Local wallet and application interfaces &
+Carries ledger data and transaction witnesses &
+Inherited consensus and ledger failures &
+Let applications submit transactions, query ledger state and follow the chain \\
+\addlinespace[4pt]
+Ecosystem &
+Mithril &
+BLS12-381; Jubjub Schnorr and pairing-based proofs (Halo2); Ed25519/KES &
+Forged certificates for attacker-chosen data &
+Certifies data for light clients, fast bootstrapping and bridges \\
+\addlinespace[4pt]
+Ecosystem &
+Hydra &
+Ed25519 signatures; BLS12-381 fanout commitments &
+Forged snapshots or fanout proofs enable fund theft &
+Supports off-chain transactions and settlement of head funds \\
+\addlinespace[4pt]
+Ecosystem &
+Bridges, partner chains, Midnight &
+Various &
+Scheme-dependent; asset custody and cross-chain validation at risk &
+Support cross-chain asset transfers and specialized chain services \\
+\addlinespace[4pt]
+Ecosystem &
+Wallets, hardware wallets, hardware security modules, exchanges &
+Ed25519 keys (raw or hierarchically derived); secure key storage &
+Signature forgery after public-key exposure &
+Support key management, transaction signing, custody and trading \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\begingroup
+% Keep paragraph spacing compact within the detailed assessment.
+\setlength{\parskip}{0.4\baselineskip}
+\widowpenalty=10000
+
+\subsection{Additional Details}
+
+We provide here more details on each layer.
+
+\subsubsection{Consensus}
+\label{ssec:consensus-impact}
+
+Cardano's consensus relies on elliptic curve cryptography for:
+
+\begin{itemize}
+\item Epoch nonce generation and leader election through the elliptic curve
+verifiable random function (ECVRF).
+\item Stake pool operator (SPO) authentication through Ed25519 cold keys.
+\item Block-header signatures through Sum6KES, a key-evolving signature
+(KES) scheme built from Ed25519 using the recursive composition of
+Malkin et al.~\cite{MalkinMM02}.
+\end{itemize}
+
+A CRQC breaks all three components. From ECVRF public keys, an attacker
+can recover secret keys and compute honest pools' outputs for known slot
+and epoch-nonce inputs. This reveals leader choices and nonce
+contributions in advance, weakening protection against targeted adaptive
+corruption and increasing the attacker's advantage in
+grinding epoch nonces for a favourable leader schedule\footnote{\url{https://ouroboros-consensus.cardano.intersectmbo.org/docs/references/miscellaneous/cardano_praos_basics/\#grinding-attack} (last accessed 2 December 2026).}.
+Recovering SPO cold keys permits forged operational certificates.
+Recovering exposed Ed25519 component keys within Sum6KES permits forged
+block-header signatures. Together, these compromises allow an attacker to
+impersonate SPOs in block production and construct forged histories.
+
+\paragraph{Impact on planned upgrades.} Ouroboros Leios, Peras and Phalanx,
+whose adoption is ongoing or proposed, also rely on vulnerable cryptography.
+We assess their exposure here. The current Leios and Peras designs use BLS
+signatures~\cite{DBLP:conf/asiacrypt/BonehLS01} to authenticate certificate
+voters. Both also consider verifiable random
+functions (VRFs) for voter eligibility in current or future deployments,
+as part of weighted Fait Accompli committee
+selection~\cite[Sec.~4.2]{DBLP:conf/ccs/GaziKR23}. An ECVRF instantiation
+would share the vulnerability described above.
+
+Phalanx uses a verifiable delay function
+(VDF)~\cite{DBLP:conf/crypto/BonehBBF18} to increase the cost of evaluating
+candidate epoch nonces and reduce an attacker's grinding advantage.
+CIP-0161~\cite{CIP161} proposes Wesolowski's VDF over a class group of unknown order.
+It also discusses RSA and elliptic curve puzzles as alternative approaches.
+Quantum algorithms that recover the group order can undermine the VDF's
+delay and proof guarantees. The practical effect depends on
+attack time relative to the lifetime of the group parameters~\cite{VanBaarsen22}.
+
+Compromising Leios could remove its throughput gain and allow fraudulent
+transactions to be accepted. Fraudulent transactions could alter the stake
+distribution and hence future leader election. Compromising Peras could lead to
+irreconcilable forks. Bypassing Phalanx's delay within its operating window
+would remove its added protection against grinding. Forged proofs for
+incorrect VDF outputs could also corrupt nonce generation.
+
+\subsubsection{Ledger}
+\label{ssec:ledger-impact}
+
+Key-controlled payment and stake credentials rely on Ed25519 signatures
+(CIP-0019~\cite{CIP19}). This includes
+legacy Byron payment addresses. Once a public key is exposed on-chain or
+off-chain, a CRQC can recover a signing key and forge the corresponding
+authorizations. For payment credentials, this permits unauthorized spending.
+For stake credentials, it permits reward withdrawals and redelegation,
+without itself authorizing spending. Key hashes alone do not enable this 
+key-recovery attack.
+
+Native script signature requirements share this vulnerability, including
+single-signature and multisignature policies used for spending and token
+minting (CIP-0029~\cite{CIP29}). Logical
+combinations and timelock conditions remain enforced, so a forged signature
+does not bypass the script's other required conditions.
+
+Transaction identifiers, block hashes and Merkle commitments rely on hash
+functions, which retain security with reduced margins against quantum
+attacks.
+
+\subsubsection{Governance}
+\label{ssec:governance-impact}
+
+DRep and Constitutional Committee (CC) credentials use Ed25519 key hashes
+or script hashes
+(CIP-1694)~\cite{CIP1694}.
+For key-controlled DReps, an exposed public key lets a CRQC forge votes,
+metadata updates and deregistration. For key-controlled CC credentials,
+compromising a hot key permits forged votes, and compromising a cold key
+permits hot-credential replacement or resignation. SPO votes use pool
+cold keys and share the key-recovery vulnerability.
+
+Script-controlled DRep and CC credentials require their registered native
+or Plutus script to succeed. A script hash alone does not make
+authorization quantum resistant, and scripts using vulnerable signatures or
+proofs inherit the weaknesses described in \Cref{ssec:scripts-impact}.
+A Plutus V3 script using appropriately parameterized hash-based
+verification can retain authorization security if all its authorization
+paths resist a CRQC.
+A CC hot script also needs a secure cold credential to retain this
+authorization security.
+
+\Needspace{3\baselineskip}
+Credential and metadata hashes retain security with reduced margins
+against quantum attacks. Even if a script credential resists quantum
+attacks, consensus and other governance credentials may remain vulnerable.
+
+A CRQC can recover historical genesis-delegate signing keys from exposed
+public keys. Before
+Conway\footnote{\url{https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/conway/impl/src/Cardano/Ledger/Conway/Era.hs\#L77-L84} (last accessed 2 December 2026).},
+a quorum of genesis delegates could authorize protocol updates and
+treasury and reserve operations. Conway removed that authority. An
+attacker with enough recovered keys to meet the old quorum could forge
+these authorizations in an alternative pre-Conway history. Nodes would
+still apply block-production checks, checkpoints and chain selection
+before accepting that history.
+
+\subsubsection{Scripts}
+\label{ssec:scripts-impact}
+
+Plutus provides Ed25519 and secp256k1 ECDSA and Schnorr signature checks
+(CIP-0049 \cite{CIP49}). Its BLS12-381
+built-ins support BLS signatures, including aggregates, and pairing-based
+cryptography in general
+(CIP-0381~\cite{CIP381}). A CRQC breaks the
+underlying discrete-logarithm assumptions. From exposed public keys, it
+can recover signing keys and forge signatures. Plutus validators that
+check transaction signatories with the
+\texttt{txSignedBy}\footnote{\url{https://plutus.cardano.intersectmbo.org/haddock/latest/plutus-ledger-api/PlutusLedgerApi-V3-Contexts.html} (last accessed 2 December 2026).} helper share the Ed25519 vulnerability.
+Affected proof systems lose soundness, so proofs of false claims can pass
+verification. An attacker can use these failures to spend funds, issue
+tokens or make administrative changes without authorization. Contracts
+relying on these checks can also accept fraudulent state transitions.
+
+Hard-coding a key hash in a validator selects an authorized signer. The
+underlying signature scheme remains vulnerable, while the hash alone does
+not expose the public key needed for quantum key recovery. Once the public
+key is revealed during a spend, a sufficiently fast attacker could recover
+the key and submit a conflicting transaction while the funds remain
+spendable. If an owner's or administrator's public key was already exposed,
+an attacker can forge authorizations without waiting for a new spend.
+For immutable validators, migration depends on the key-rotation, upgrade
+or withdrawal paths that the existing contract allows.
+
+Ordinary script evaluation, arithmetic and bytestring operations remain
+unaffected by quantum key recovery. Checks on transaction values and
+validity intervals also remain enforced. The Plutus hash built-ins,
+including Blake2b, SHA-2, SHA-3 and Keccak, remain usable with reduced
+margins against quantum attacks. Their parameters and use must be reviewed.
+
+\subsubsection{Network}
+\label{ssec:network-impact}
+
+The reference node-to-node implementation~\cite{OuroborosNetworkSpec2026}
+uses TCP without built-in encryption or peer authentication. Data propagation
+distributes blocks and transactions between peers. Chain synchronization
+uses these transfers to catch up and choose which history to follow.
+Propagation and synchronization overlap, and both inherit consensus and
+ledger vulnerabilities. A CRQC
+can forge signatures or proofs that pass the affected validation checks.
+
+For propagation, post-quantum migration can increase message sizes and
+change verification costs, raising bandwidth requirements and slowing
+data diffusion~\cite{CouttsDST20}.
+Planned Peras and Leios votes and certificates face the same
+constraints. For synchronization and bootstrapping, forged historical
+headers and transactions can support alternative histories presented to new
+or returning nodes. Ouroboros Genesis\footnote{\url{https://ouroboros-consensus.cardano.intersectmbo.org/docs/references/miscellaneous/genesis_design/} (last accessed 2 December 2026).}
+compares chain density across peers, but still relies on
+consensus authentication. Ledger rules, configured checkpoints and
+chain-selection conditions remain enforced.
+
+\Needspace{3\baselineskip}
+A detailed assessment must follow these effects into individual
+mini-protocols. Examples include \texttt{ChainSync} for headers,
+\texttt{BlockFetch} for block bodies and \texttt{TxSubmission} for
+transactions. Header and block transfers support both propagation and
+catch-up. Message-size limits and flow control remain enforced.
+
+Local wallet and application interfaces use node-to-client protocols~\cite{OuroborosNetworkSpec2026}
+to let wallet backends and other applications submit transactions and read
+chain or ledger data. Examples include \texttt{LocalTxSubmission} and
+\texttt{LocalStateQuery}. They inherit consensus and ledger failures through
+the data they handle. Both network and local-client interfaces must support
+the new formats and account for their resource costs.
+
+\subsubsection{Ecosystem protocols and services}
+\label{ssec:additional-impact}
+
+Other protocols and tools in the Cardano ecosystem share these
+cryptographic dependencies.
+
+\paragraph{Mithril.} Mithril\footnote{\url{https://github.com/IntersectMBO/mithril/tree/36c77c0d7de7645ce18e9803befaeb66960d4d93} (last accessed 2 December 2026).}~\cite{ChaidosK21}
+certifies snapshots and data for fast bootstrapping and light clients using
+elliptic curve cryptography. A CRQC can forge its BLS12-381 signatures,
+Ed25519 genesis signatures and KES registration signatures. The Halo2 variants\footnote{\url{https://github.com/IntersectMBO/mithril/blob/36c77c0d7de7645ce18e9803befaeb66960d4d93/mithril-stm/SNARK.md} (last accessed 2 December 2026).}
+use Jubjub Schnorr signatures and pairing-based proofs. A CRQC can forge
+these signatures and produce accepting proofs of false claims about
+certificates and recursive certificate chains. Clients could then accept
+forged certificates for attacker-chosen data. Hash-based lotteries and
+Merkle commitments retain security with reduced quantum margins. They cannot
+preserve certificate authenticity once the signatures or proofs fail.
+
+\paragraph{Hydra.} The Hydra Head protocol\footnote{\url{https://hydra.family/head-protocol/docs/configuration} (last accessed 2 December 2026).} uses Ed25519
+signatures for on-chain authorization and snapshots signed by all participants.
+Once public keys are exposed, a CRQC can recover signing keys and forge
+these authorizations, redirecting head funds through fabricated snapshots.
+Contestation cannot protect funds against forged snapshots with higher
+sequence numbers. Fanout, the return of funds to layer 1, uses
+BLS12-381 commitments\footnote{\url{https://hydra.family/head-protocol/docs/dev/architecture/partial-fanout} (last accessed 2 December 2026).}.
+A CRQC can forge the membership proofs and steal funds from closed heads.
+Timing and value-conservation rules remain enforced. Hash commitments
+retain security with reduced margins against quantum attacks.
+
+\paragraph{Bridges and partner chains.} Bridges such as
+Cardinal\footnote{\url{https://github.com/input-output-hk/cardinal-spec} (last accessed 2 December 2026).}, Rosen Bridge\footnote{\url{https://docs.rosen.tech/rosen} (last accessed 2 December 2026).}
+and Wanchain\footnote{\url{https://docs.wanchain.org/wallet-and-tools/wanchain-bridge-user-manual-new-version} (last accessed 2 December 2026).}
+have their own cryptographic dependencies. The same applies to partner chains
+such as Midnight\footnote{\url{https://midnight.network/faq} (last accessed 2 December 2026).}. Where these systems rely on vulnerable signatures or
+proof systems, a CRQC could compromise asset custody or validation of
+cross-chain claims. The responsible organizations should assess each system
+and define its migration requirements.
+
+\paragraph{Wallets.} Hierarchical deterministic (HD) wallets derive Ed25519
+keys from a seed (CIP-0003~\cite{CIP3}, CIP-1852~\cite{CIP1852}).
+Hash-based derivation can preserve seed secrecy, but a CRQC can still forge
+signatures under exposed public keys without recovering the seed. An HD
+account's extended public key~\cite{CIP16}
+combines the account public key with the data needed to derive its payment
+public keys. Exposing it therefore makes even unused payment keys
+vulnerable to the same attack. Wallets --including hardware wallets-- storing 
+raw key pairs are also vulnerable once their public keys are exposed, and 
+therefore need replacement signing schemes and compatible key-derivation 
+and recovery procedures.
+
+\paragraph{Other signing and encryption uses.} Message signing and
+authentication also rely on
+elliptic curve signatures (CIP-0008~\cite{CIP8}, proposed CIP-0093~\cite{CIP93}). From exposed public
+keys, a CRQC can forge messages and impersonate users or pool operators
+(CIP-0022~\cite{CIP22}, CIP-0151~\cite{CIP151}). It can also forge Catalyst registrations
+(CIP-0015~\cite{CIP15}, proposed CIP-0036~\cite{CIP36}), signature-based token registrations (CIP-0088~\cite{CIP88})
+and metadata attestations (CIP-0026~\cite{CIP26}, CIP-0100~\cite{CIP100}). A CRQC can also decrypt
+recorded messages encrypted using CIP-0008's public-key mode. These risks
+also apply to centralized and decentralized exchanges and custody services
+that rely on the affected cryptography.
+
+\endgroup
+\endgroup

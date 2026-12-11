@@ -1,0 +1,103 @@
+% Shared commands, notation and environments.
+% Packages in common/packages.tex must be loaded first.
+
+% ----------------------------------------------------------------------
+% Project notation: uncomment and adapt these syntax examples.
+% ----------------------------------------------------------------------
+% Compile-time Toggles
+
+%% Set/unset to activate/deactivate author comments
+\def\authnotes{1}
+
+% Command without arguments: use as \PQ{} in running text.
+\definecolor{darkgreen}{rgb}{0.1,0.7,0.1}
+\newcommand{\needcite}{[?]}
+
+% Command with one required argument: \term{credential}.
+% \newcommand{\term}[1]{\textit{#1}}
+\newcommand{\todo}[1]{{\color{red}\textbf{TODO:} #1}}
+\newcommand{\jesus}[1]{\commentwho{Jesus}{#1}}
+\newcommand{\christian}[1]{\commentwho{Christian}{#1}}
+
+% Command with two required arguments: \pair{public key}{signature}.
+% \newcommand{\pair}[2]{(#1, #2)}
+\newcommand{\commentwho}[2]{\ifnum\authnotes=1 {\colorbox{darkgreen}{{\bf #1:}}
+    \textcolor{darkgreen}{#2}} \else \fi}
+
+% Optional argument with a default: \draftnote{Text} or
+% \draftnote[Review]{Text}.
+% \newcommand{\draftnote}[2][Draft]{\textbf{#1:} #2}
+
+% Math notation usable both in text and in math mode.
+% \newcommand{\securityparameter}{\ensuremath{\lambda}}
+
+% Named math operator; first enable amsmath in common/packages.tex.
+% \DeclareMathOperator{\Verify}{Verify}
+
+% Replace an existing command, or define one only if it is absent.
+% \renewcommand{\contentsname}{Contents}
+% \providecommand{\draftstatus}{Working draft}
+
+% Custom environment: \begin{reviewnote} ... \end{reviewnote}.
+% \newenvironment{reviewnote}{\begin{quote}\itshape}{\end{quote}}
+
+% Numbered definition: \begin{definition}[Optional title] ...
+% \end{definition}. Enable amsthm for \theoremstyle and proof environments.
+% \newtheorem{definition}{Definition}[section]
+
+% ----------------------------------------------------------------------
+% Table definitions used by the current draft.
+% ----------------------------------------------------------------------
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newlength{\twocolwidth}
+\newlength{\threecolwidth}
+\newlength{\fourcolwidth}
+\newlength{\fivecolwidth}
+\setlength{\tabcolsep}{5pt}
+\setlength{\twocolwidth}{\dimexpr\textwidth-2\tabcolsep\relax}
+\setlength{\threecolwidth}{\dimexpr\textwidth-4\tabcolsep\relax}
+\setlength{\fourcolwidth}{\dimexpr\textwidth-6\tabcolsep\relax}
+\setlength{\fivecolwidth}{\dimexpr\textwidth-8\tabcolsep\relax}
+\newcolumntype{D}[1]{>{\footnotesize\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\checkbox}{\fbox{\rule{0pt}{0.8ex}\hspace{0.8ex}}}
+
+% Editable tables repeat their headers when they span pages.
+\newenvironment{roadmaptable}[1]{%
+  \begingroup\small
+  \setlength{\RaggedRightRightskip}{0pt plus 3em}%
+  \renewcommand{\arraystretch}{1.15}%
+  \setlength{\LTpre}{0.6\baselineskip}%
+  \setlength{\LTpost}{0.7\baselineskip}%
+  \begin{longtable}{#1}%
+}{%
+  \end{longtable}\endgroup
+}
+
+% Usage: \begin{milestonetable}{Caption}{tab:unique-label} ...
+\newenvironment{milestonetable}[2]{%
+  \begin{roadmaptable}{@{}L{0.11\fourcolwidth}L{0.29\fourcolwidth}L{0.18\fourcolwidth}L{0.42\fourcolwidth}@{}}
+  \toprule
+  \textbf{Code} & \textbf{Outcome} & \textbf{When} & \textbf{Key inputs and conditions} \\
+  \midrule\endfirsthead
+  \toprule
+  \textbf{Code} & \textbf{Outcome} & \textbf{When} & \textbf{Key inputs and conditions} \\
+  \midrule\endhead
+  \midrule\multicolumn{4}{r}{\footnotesize Continued on next page} \\
+  \endfoot
+  \bottomrule
+  \caption{#1}\label{#2}\\
+  \endlastfoot
+}{\end{roadmaptable}}
+
+% Usage inside milestonetable:
+% \milestone{CODE-1}{Outcome}{Year}{Main dependency}
+% An optional display label can add colour without changing the link target.
+\newcommand{\milestone}[5][]{%
+  \leavevmode\hypertarget{milestone-#2}{\textbf{\mbox{%
+    \if\relax\detokenize{#1}\relax#2\else#1\fi}}} & #3 & #4 & #5 \\
+  \addlinespace[5pt]%
+}
+
+\newcommand{\deactivationYear}{\textsf{DY}}
+\newcommand{\cardanoDeadline}{\textsf{CD}}

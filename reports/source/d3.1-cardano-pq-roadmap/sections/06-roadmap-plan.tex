@@ -1,0 +1,1095 @@
+\section{Roadmap Plan}
+\label{sec:roadmap-plan}
+
+The roadmap sets out the work needed to meet the protection goals in
+\Cref{tab:protection-goals} and makes a proposal how to plan the steps. We define Phases
+ (P1--P5) which group work from preparation through retirement and which can naturally
+ overlap. Next, work packages (WP1--WP8) group related activities across one or more phases
+ and have a particular theme, within which milestones mark outputs, events or key decisions.
+
+In order to map all activities on a timeline, we provide in~\Cref{tab:reference-timelines}
+several external timelines used in the context of PQ migration. They can guide
+planning, while Cardano's activation and migration dates depend on its own
+readiness. Effective coordination can bring those dates forward. Emergency or
+contingency measures can reduce the risks if Q-day arrives before the transition
+is finalized. The NSA's advisory of 2 December 2026\footnote{\url{https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/}
+(last accessed 3 December 2026).} reinforces the need for early preparation.
+
+\begin{roadmaptable}{@{}L{0.2\threecolwidth}L{0.29\threecolwidth}L{0.51\threecolwidth}@{}}
+\toprule
+\textbf{Body} & \textbf{Document} & \textbf{Milestone} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Body} & \textbf{Document} & \textbf{Milestone} \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Reference timelines for post-quantum migration from standards
+authorities and governments.}
+\label{tab:reference-timelines}\\
+\endlastfoot
+NIST (US) &
+IR 8547 (final, 2026)~\cite{NIST:IR8547} &
+Deprecate quantum-vulnerable public-key algorithms after 2030 and disallow
+their use under NIST standards and guidelines after 2035, with earlier
+deadlines for high-priority federal systems. \\
+\addlinespace[4pt]
+US National Security Agency &
+Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)~\cite{NSA:CNSA2022} &
+Use only PQ cryptography in national security systems by 2033, with earlier
+deadlines for some categories. \\
+\addlinespace[4pt]
+European Union &
+Coordinated implementation roadmap (2025)~\cite{EU:PQCRoadmap2025} &
+Start by the end of 2026. Migrate high-risk systems by the end of 2030 and
+complete as much of the transition as feasible by 2035. \\
+\addlinespace[4pt]
+UK National Cyber Security Centre &
+Post-quantum cryptography migration timelines (2025)~\cite{NCSC:PQCTimelines2025} &
+Complete discovery and planning by 2028, priority migrations by 2031 and
+the migration by 2035. \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\Needspace{9\baselineskip}
+\subsection{Roadmap overview}
+\label{subsec:roadmap-overview}
+
+The phases, work packages and checkpoints below support the protection
+goals. Their dates provide a common planning baseline. Each release needs
+its own readiness assessment before activation.
+
+\paragraph*{Phases.} The five phases in
+\Cref{tab:roadmap-phases} overlap from preparation through retirement.
+Components can enter migration when ready, including in hybrid mode.
+The Cardano-specific deadline $\cardanoDeadline$ marks the end of migration
+and determines the delivery schedule. The reference deactivation year
+$\deactivationYear$ denotes the external planning reference for retiring
+pre-quantum cryptography; the timelines above range from 2030 to 2035.
+
+P2 (Design \& build) started in 2026. We target initial releases in
+January--April~2027, allowing P3 (Activate) and P4 (Migrate) to begin for functionality
+that can be deployed and adopted under existing protocol rules. These
+releases can contribute to Cardano's post-quantum security without a hard
+fork or an on-chain governance action for deployment. Their protection is
+limited to the uses that adopt them, with security review and deployment
+testing required before release. Broader protocol activation and migration
+follow as the relevant capabilities become ready.
+CP2-MinPQ marks activation of the minimum operating
+mode in Q4~2027, after its scoped CP2 readiness review, applicable
+authorization and minimum PN-10 enactment. Usable operator and client
+support enables migration to open in the same quarter.
+
+\begin{roadmaptable}{@{}L{0.22\threecolwidth}L{0.24\threecolwidth}L{0.54\threecolwidth}@{}}
+	\toprule
+	\textbf{Phase} & \textbf{Indicative timing} & \textbf{Purpose} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Phase} & \textbf{Indicative timing} & \textbf{Purpose} \\
+	\midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\footnotesize Continued on next page} \\
+	\endfoot
+	\bottomrule
+	\caption{Indicative phases of Cardano's post-quantum
+ transition. Table~\ref{tab:roadmap-calendar} gives the calendar windows. $\cardanoDeadline-X$
+ means $X$ years before the chosen $\cardanoDeadline$ date.}
+	\label{tab:roadmap-phases}\\
+	\endlastfoot
+	P1 Prepare &
+		$\cardanoDeadline-3$ to $\cardanoDeadline-2$ &
+	Define the scope, assess exposure and set planning assumptions. Begin
+	coordination, policy and emergency work. \\
+	\addlinespace[4pt]
+	P2 Design \& build &
+		$\cardanoDeadline-3$ to $\cardanoDeadline-1$ &
+	Research, specify, implement, integrate and evaluate protocol and ecosystem changes. \\
+	\addlinespace[4pt]
+	P3 Activate &
+	From January~2027 (partial); Q4~2027 to \cardanoDeadline{} (minimum and broader rollout) &
+	Prepare deployment and make the relevant PQ capabilities and tools usable. \\
+	\addlinespace[4pt]
+	P4 Migrate &
+	From January~2027 (partial); Q4~2027 to \cardanoDeadline{} (minimum and broader migration) &
+	Migrate critical credentials, funds and applications. Track adoption and
+	address remaining exposure. \\
+	\addlinespace[4pt]
+	P5 Retire &
+	Before / on \cardanoDeadline &
+	Apply the announced deadline and policy to the approved scope, with agreed exceptions, after the retirement decision and notice. \\
+	\addlinespace[4pt]
+\end{roadmaptable}
+
+For the example in \Cref{tab:roadmap-calendar}, we set
+$\deactivationYear := 2035$, NIST's date to disallow quantum-vulnerable
+schemes, and $\cardanoDeadline := \deactivationYear-6 = 2029$ to leave room
+for cryptanalytic advances. Design and build work began in 2026 and continues
+through October~2028, with initial releases
+and voluntary adoption targeted for January--April~2027.
+Minimum activation and migration begin in Q4~2027. Broader protocol activation runs from March~2028 through January~2029,
+with migration and retirement completed by December~2029.
+Components can become usable while others are
+still being developed. Readiness and coordination determine whether
+activation, migration and retirement can proceed earlier.
+
+\begin{roadmaptable}{@{}L{0.28\twocolwidth}L{0.72\twocolwidth}@{}}
+\toprule
+\textbf{Phase} & \textbf{Example timing} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase} & \textbf{Indicative timing} \\
+\midrule
+\endhead
+\midrule\multicolumn{2}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Calendar for the transition, with
+$\deactivationYear := 2035$ and completion by December~2029.}
+\label{tab:roadmap-calendar}\\
+\endlastfoot
+P1 Prepare &
+2026--July~2027 \\
+\addlinespace[4pt]
+P2 Design \& build &
+2026--October~2028 \\
+\addlinespace[4pt]
+P3 Activate &
+From January~2027 (partial); minimum activation Q4~2027; broader rollout March~2028--January~2029 \\
+\addlinespace[4pt]
+P4 Migrate &
+From January~2027 (partial); minimum migration Q4~2027; broader migration March~2028--December~2029 \\
+\addlinespace[4pt]
+P5 Retire &
+June--December~2029\\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\paragraph*{Work-package summary.} The overview in~\Cref{tab:work-package-summary} lists the
+packages, the phases they cover and the prefixes used for their milestones.
+\Cref{subsec:work-packages-and-milestones} describes each package's
+responsibilities and lists its milestones and dependencies.
+
+\begin{roadmaptable}{@{}L{0.28\threecolwidth}L{0.49\threecolwidth}L{0.23\threecolwidth}@{}}
+\toprule
+\textbf{Primary package} & \textbf{Purpose and scope} & \textbf{Phases spanned} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Primary package} & \textbf{Purpose and scope} & \textbf{Phases spanned} \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Work packages, milestone prefixes and phases covered.}
+\label{tab:work-package-summary}\\
+\endlastfoot
+WP1 / PD Programme and decisions &
+Coordinate the programme, arrange funded integration and align commissioned
+work. Manage proposal decisions and checkpoints across packages, and issue
+retirement notice. &
+P1--P5 \\
+\addlinespace[4pt]
+WP2 / SE Scope, exposure and security &
+Compile the early inventory and exposure map. Review threats, prepare for
+emergencies and develop protection for chain history.
+Assess the components needed for a minimum PQ transition. &
+P1--P3 delivery; P4--P5 monitoring \\
+\addlinespace[4pt]
+WP3 / PN Protocol, cryptography and network &
+Research, specify, implement, integrate and evaluate changes, with readiness
+for minimum activation in Q4~2027 and broader activation
+by January~2029. &
+P2--P3 delivery; P4--P5 support \\
+\addlinespace[4pt]
+WP4 / GS Governance, SPOs and stake &
+Provide credential support and coordinate governance and operator
+migration. Manage the SPO migration window and provide evidence for CP3. &
+P2--P4 \\
+\addlinespace[4pt]
+WP5 / WU Wallets, custody and users &
+Develop upgrade proposals and provide usable wallet and exchange support.
+Support user migration through the final deadline. &
+P2--P5 \\
+\addlinespace[4pt]
+WP6 / SA Scripts and applications &
+Provide PQ built-ins and tools for analyzing contracts. Assess DApp
+readiness and support application adoption. &
+P1--P4 \\
+\addlinespace[4pt]
+WP7 / MI Mithril &
+Design and deploy PQ Mithril in coordination with protocol and historical
+verification work. &
+P2--P3 \\
+\addlinespace[4pt]
+WP8 / LR Legacy funds and retirement &
+Develop and evaluate policy proposals and obtain an early decision. Prepare
+legacy-funds handling and retirement, and apply the agreed policy. &
+P1--P5 \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\paragraph*{Checkpoints.} The checkpoints in \Cref{tab:roadmap-checkpoints}
+review evidence from the work packages. They cover the planning basis,
+minimum PQ transition components,
+readiness for activation, protection of critical credentials and readiness
+to retire classical authorization.
+Each release has its own CP2 review of its defined activation scope.
+\Cref{subsec:concrete-success-metrics-for-tracking-progress} describes the
+measurements and the milestones responsible for setting their targets. We again make this concrete here as a first suggestion.
+
+\begin{roadmaptable}{@{}L{0.14\threecolwidth}L{0.25\threecolwidth}L{0.61\threecolwidth}@{}}
+\toprule
+\textbf{Checkpoint} & \textbf{Indicative point} & \textbf{Question and main inputs} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Checkpoint} & \textbf{Indicative time reference} & \textbf{Question and main inputs} \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Cross-package checkpoints and their main evidence requirements.}
+\label{tab:roadmap-checkpoints}\\
+\endlastfoot
+CP0 &
+May--July~2027 &
+\emph{Coordination and guidance readiness assessment}. Is the scope, exposure and readiness framework clear? PD-1/PD-2 and
+SE-1/SE-2 identify the intended protections, gaps and who sets the criteria.
+Research and prototypes can already be underway. \\
+\addlinespace[4pt]
+CP1 &
+Q3~2027 &
+\emph{Minimum PQ transition component review.}
+Are all components needed to transition to an agreed minimally PQ-secure
+Cardano operating mode available? Review SE-6's component assessment and
+transition plan, updated through this review. Confirm the minimum
+protection scope, implementation evidence and supporting software.
+Record missing components, residual exposure and follow-up work. \\
+\addlinespace[4pt]
+CP2 &
+Per release; early rollout from January~2027; minimum review before CP2-MinPQ activation in Q4~2027; broader protocol reviews from February~2028 & \emph{Solution readiness assessments.}
+Is this release's defined activation scope ready for authorization?
+Require agreed criteria and evidence about the integrated implementation,
+including its security, performance and interoperability. The evidence
+must include a security argument for the protection the release sets out to achieve.
+Ecosystem preparation must also have been tested.
+Live capability and adoption follow activation and are not prerequisites
+for this review. \\
+\addlinespace[4pt]
+CP2-MinPQ &
+Q4~2027 &
+\emph{Minimum PQ activation.} The minimum operating
+mode identified at CP1 is operational. Its preceding CP2 readiness review
+requires PN-8/PN-9 evidence, tested operator and client support, migration
+arrangements and an approval route. Applicable authorization, the final
+SE-7 anchor for any minimum fork and minimum PN-10 enactment are complete.
+Live migration opens in Q4~2027. \\
+\addlinespace[4pt]
+CP3 & CP3-Gov: July--October~2028; CP3-Full: February--July~2029 &
+\emph{Migration readiness assessments.} Two stages assess the
+critical-credential targets agreed through GS-1. CP3-Gov reviews protection
+of voting and credential-change authority, including CC cold credentials,
+using GS-4/GS-5 evidence. CP3-Full follows GS-7 and extends the review to
+block production and stake credentials. \\
+\addlinespace[4pt]
+CP4 &
+June--July~2029&
+\emph{Retirement readiness assessments.} Can retirement proceed for the defined scope, and on what effective date?
+Require adoption and exposure evidence from PD-4, LR-4 policy
+implementation and agreed thresholds. Confirm the scope and all
+exceptions, including any retained classical spending under LR-3. CP4
+comes before announcement and notice. It does not require the retirement
+deadline to have passed. \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\Needspace{16\baselineskip}
+\paragraph*{Alignment with the protection goals.} For completeness, we 
+provide in~\Cref{tab:protection-goal-timeline} a mapping of each
+goal listed in \Cref{tab:protection-goals} to the supporting work.
+The minimum release adds protection for its agreed
+operating scope at CP2-MinPQ in Q4~2027, following minimum PN-10 enactment.
+Further releases add capabilities after their own scoped CP2 reviews and
+applicable authorization, culminating in CP2-FullPQ when the agreed full
+PQ capability set is activated. Protection also depends on the migration
+and adoption work listed below.
+
+\begin{roadmaptable}{@{}L{0.23\twocolwidth}L{0.77\twocolwidth}@{}}
+\toprule
+\textbf{Protection} & \textbf{Supporting work and forward references} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Protection} & \textbf{Supporting work and forward references} \\
+\midrule
+\endhead
+\midrule\multicolumn{2}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Protection goals and the deliveries and migration they
+depend on. Each release has its own CP2 review as capabilities are
+activated progressively from CP2-MinPQ to CP2-FullPQ.}
+\label{tab:protection-goal-timeline}\\
+\endlastfoot
+User funds &
+Early opt-in script protection can use existing protocol capabilities.
+For native PQ credentials, WP3/WP5 provide protocol activation (\hyperlink{milestone-PN-10}{\mbox{PN-10}}), wallet support (\hyperlink{milestone-WU-2}{\mbox{WU-2}}) and migration opening (\hyperlink{milestone-WU-4}{\mbox{WU-4}}). An earlier signature release may proceed independently of consensus research if its own readiness is demonstrated. Only migrated funds gain this signature protection.
+WP8 develops and implements the agreed policy for unmigrated funds
+(\hyperlink{milestone-LR-3}{\mbox{LR-3}}/\hyperlink{milestone-LR-4}{\mbox{LR-4}}).
+It retires classical authorization and activates the final legacy-funds policy
+(\hyperlink{milestone-LR-5}{\mbox{LR-5}}/\hyperlink{milestone-LR-6}{\mbox{LR-6}})
+after \hyperlink{milestone-CP4}{\mbox{CP4}} and notice. \\
+\addlinespace[4pt]
+Governance &
+WP4 with WP3: the governance proposals (\hyperlink{milestone-GS-1}{\mbox{GS-1}}) set targets for voting and credential-change authority, including CC cold credentials. Credential support (\hyperlink{milestone-GS-2}{\mbox{GS-2}}) enables committee and voting-role migration (\hyperlink{milestone-GS-4}{\mbox{GS-4}}/\hyperlink{milestone-GS-5}{\mbox{GS-5}}). Activation and actual migration must meet the agreed targets. \\
+\addlinespace[4pt]
+Block production &
+WP3/WP4: the leader-election review (\hyperlink{milestone-PN-1}{\mbox{PN-1}}) and consensus parameter assessment (\hyperlink{milestone-PN-6}{\mbox{PN-6}}) address consensus readiness. Protocol activation (\hyperlink{milestone-PN-10}{\mbox{PN-10}}) enables operator migration (\hyperlink{milestone-GS-3}{\mbox{GS-3}}/\hyperlink{milestone-GS-7}{\mbox{GS-7}}). CP3 needs evidence of effective protection, beyond key registration alone. \\
+\addlinespace[4pt]
+Verifiable chain history: fork anchor &
+WP2/WP3: the protocol proposal (\hyperlink{milestone-PN-7}{\mbox{PN-7}}) defines the checkpoint parameter and rules using early historical-security work (\hyperlink{milestone-SE-7}{\mbox{SE-7}}). Testnet and readiness evaluation (\hyperlink{milestone-PN-8}{\mbox{PN-8}}/\hyperlink{milestone-PN-9}{\mbox{PN-9}}) use representative block references. SE-7 finalizes the production reference before the relevant protocol activation (\hyperlink{milestone-PN-10}{\mbox{PN-10}}). The deadline follows the fork date. \\
+\addlinespace[4pt]
+Verifiable chain history: light clients &
+WP7: Mithril design (\hyperlink{milestone-MI-1}{\mbox{MI-1}}) and deployment (\hyperlink{milestone-MI-2}{\mbox{MI-2}}), with relevant protocol support. PQ certificates, certificate-chain verification and compatible client software must work together. The fork anchor alone does not protect clients using vulnerable certificates. \\
+\addlinespace[4pt]
+Applications &
+WP6 can release scripts using existing built-ins and standalone tools from
+January~2027, subject to readiness. With WP3, the script-analysis proposal (\hyperlink{milestone-SA-3}{\mbox{SA-3}}) defines the analysis. New built-ins and the full analysis toolkit (\hyperlink{milestone-SA-5}{\mbox{SA-5}}) support wider migration, followed by an application-readiness review (\hyperlink{milestone-SA-6}{\mbox{SA-6}}). Applications must adopt the changes. The review date is not a claim that every application is protected; exceptions remain explicit. \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+
+\Needspace{0.98\textheight}
+A graphical illustration of the timeline is given in~\Cref{fig:milestone-map}.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/milestone-map}
+  \caption{Protection goals and selected supporting milestones. The
+  work-package tables in \Cref{subsec:work-packages-and-milestones} list all
+  milestones, indicative dates and dependencies. Dashed vertical lines mark
+  the end of June each year. Hatched P3/P4
+  segments show partial rollout and adoption from January~2027 using existing
+  protocol rules, without a hard fork or on-chain governance action for
+  deployment. All dates remain conditional on readiness.
+  Solid P3/P4 segments begin with the minimum release
+  in Q4~2027; the teal line marks the end-2027 MinPQ target.}
+  \label{fig:milestone-map}
+\end{figure}
+
+
+\subsection{Work packages and milestones}
+\label{subsec:work-packages-and-milestones}
+
+The work packages below describe the scope and responsibilities for
+delivery. Their tables list milestones, indicative dates and dependencies.
+WP1 also lists the cross-package checkpoints and defines the task for a coordinating body to ensure the work is able to make the progress toward delivery.
+
+\Needspace{6\baselineskip}
+\subsubsection{WP1 (PD): Programme and decisions}
+\label{subsec:wp1-pd-programme-and-decisions}
+
+WP1 coordinates the programme, ensures progress, and records decisions that affect several
+work packages. The coordinating body must track milestones and risks,
+commissions reviews and reports progress publicly. It brings together
+research partners, all node implementation teams, wallet and hardware
+wallet vendors, SPO representatives, exchanges and custodians.
+
+WP1's first milestone, PD-1, is especially important as it must establish how separately commissioned
+contributions will be integrated into working node implementations. These
+arrangements must be in place before substantial implementation work is
+commissioned. This includes:
+
+\begin{itemize}[leftmargin=*,itemsep=0.25\baselineskip]
+\item For each affected node implementation, identify an integration team
+backed by its maintainers and agree its acceptance and release
+responsibilities.
+\item Require compatible deliverables, integration support and shared
+testing in contributor agreements.
+\item Fund integration engineering, reviews, test infrastructure and
+maintenance alongside component work.
+\item Estimate the effort for each release, including integration, reviews,
+rework and contingency. Check these estimates, dependencies and available
+capacity before committing to dates. Maintain a joint delivery plan across
+vendors.
+\item Identify who can resolve issues and accept deliverables, and the
+evidence they need. Assess readiness of the integrated system as well as
+completion of its individual components.
+\end{itemize}
+
+PD-2 develops the design principles and readiness criteria reviewed at
+CP0. PD-3 agrees the wallet-upgrade approach and adoption targets from
+WU-1's proposals, using the wallet and legacy-policy evaluation in LR-2.
+Wallet and exchange teams can prepare and test support from these
+proposals. PD-3 must precede migration opening for the affected user
+groups (WU-4).
+
+PD-4 reviews adoption and remaining exposure using findings from
+WP4--WP7, informing the retirement-readiness decision at CP4. After CP4,
+PD-5 publishes an authenticated announcement of the approved retirement
+scope, exceptions and effective date, starting the agreed notice period.
+
+\paragraph*{Proposals.} The programme may use
+Cardano Problem Statements (CPSs)~\cite{CIP9999} to describe protocol and
+interface problems and their constraints, and Cardano Improvement
+Proposals (CIPs)~\cite{CIP1} to develop solutions for community review.
+The on-chain
+approval rules are described in
+\Cref{subsec:wp4-gs-governance-spos-credentials}. However, it is of central importance that a coordinating body manages and reviews the CIPs to ensure their alignment. 
+
+\paragraph*{Checkpoints.} WP1 coordinates five checkpoint types. CP0
+reviews the planning basis and readiness framework.
+CP1 reviews the minimum PQ transition component set in
+Q3~2027, using the SE-6 assessment. It records whether a complete minimum
+operating mode is supported by available components and identifies gaps
+for the relevant work packages.
+CP2-MinPQ marks activation of the minimum release in
+Q4~2027, after its scoped CP2 readiness review, applicable authorization
+and minimum PN-10 enactment. The milestone is reached when the minimum
+mode and its required support are operational. Its integration and
+assurance requirements are those of CP2, applied to the agreed minimum
+scope.
+Each release has its
+own CP2 review of readiness for its defined activation scope. CP3 checks
+whether the critical-credential protection targets have been met.
+CP3-Gov reviews governance first; CP3-Full extends the review to stake
+and block production. The February--July~2029 range is the proposed window
+for scheduling CP3-Full. This review follows the SPO migration deadline
+(\hyperlink{milestone-GS-7}{\mbox{GS-7}}), whose timing depends on
+consensus readiness, migration progress and sufficient notice. It uses
+migration and adoption evidence from GS-4--GS-7 to assess the protection
+targets set at GS-1. CP4
+decides whether retirement can proceed for an agreed scope and effective
+date, with explicit exceptions, before announcement and notice.
+
+\paragraph*{Communication.} The programme maintains a single public source
+of migration information and publishes authenticated announcements.
+Communication and incident-reporting arrangements begin during P1
+(Prepare), alongside WP2's interim emergency preparations
+(\Cref{subsec:wp2-se-scope-exposure-and-security}).
+
+\Needspace{7\baselineskip}
+The table below lists WP1's milestones and the cross-package checkpoints
+it coordinates.
+
+\emph{Suggested dates for the scenario in Table~\ref{tab:roadmap-calendar}.}
+The schedule targets early releases and voluntary adoption
+in January--April~2027 without protocol changes. Minimum activation and migration start in Q4~2027. Broader protocol activations run from March~2028 through January~2029. Migration continues through
+December~2029, with retirement review and announcement in June--July~2029
+and notice and final migration continuing through December.
+Research feasibility, applicable governance approval and each
+release's readiness checks remain conditions for proceeding. On-chain
+approval is required only where the release needs a governance action.
+
+\begin{milestonetable}{WP1 milestones and cross-package checkpoints.}{tab:wp1-milestones}
+\milestone{PD-1}{Programme and integration arrangements}{Jan--Feb~2027}{Initial programme mandate; maintainer and contributor agreement templates}
+\milestone{PD-2}{Design principles and readiness criteria}{Jan--Apr~2027}{PD-1; SE-1/SE-2 findings; criteria responsibilities to be agreed at CP0}
+\milestone{CP0}{Planning basis review}{May--Jul~2027}{PD-1, PD-2, SE-1 and SE-2}
+\milestone[CP1]{CP1}{Minimum PQ transition component review}{Q3~2027}{SE-6, updated through the review; agreed minimum scope and complete component inventory; available implementations and security/integration evidence; record missing components, residual exposure and follow-up work}
+\milestone{PD-3}{Wallet-upgrade decision}{Minimum: by Q3~2027; broader: Dec~2027--Jan~2028}{Minimum-route policy, notice and support decision from SE-6 before deployment; broader wallet-upgrade decision as below. LR-2; applicable decision process}
+\milestone[CP2]{CP2}{Activation decision for each release}{Early releases from Jan~2027; minimum review before CP2-MinPQ in Q4~2027; broader reviews Feb~2028--Jan~2029}{Security, performance and integration evidence for that release's defined scope; PN-9 for protocol changes; tested preparation in relevant packages; applicable authorization route}
+\milestone[{\shortstack[l]{CP2-\\MinPQ}}]{CP2-MinPQ}{Minimum PQ activation}{Q4~2027}{CP1 scope and gap closure; minimum PN-8/PN-9 evidence; completed CP2 readiness review and applicable authorization; tested operator/client support and migration arrangements; final SE-7 anchor for any minimum fork. Minimum PN-10 enactment completes activation, with usable support and live migration opening in Q4.}
+\milestone[CP3]{CP3}{Critical-credential review}{Governance: Jul--Oct~2028; full scope: Feb--Jul~2029}{GS-1 targets; GS-4--GS-7 evidence, including CC hot and cold authority; remaining classical authority and operator/wallet readiness. GS-4/GS-5 support the early governance review; full review follows GS-7.}
+\milestone{PD-4}{Adoption and exposure review}{Jun--Jul~2029}{WP4--WP7 migration and risk evidence; before CP4}
+\milestone[CP4]{CP4}{Retirement-readiness decision}{Jun--Jul~2029}{PD-4; LR-4; agreed retirement thresholds, scope, exceptions (including legacy-spending rules from LR-3) and notice plan}
+\milestone{PD-5}{Retirement announcement}{Jun--Jul~2029}{CP4; authenticated communication}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP2 (SE): Scope, exposure and security}
+\label{subsec:wp2-se-scope-exposure-and-security}
+
+WP2 inventories Cardano's cryptographic uses and assesses their exposure
+to quantum attacks. It also assesses the security implications of changes
+to operational constraints proposed and evaluated in WP3.
+The exposure map and threat review, SE-1 and SE-2,
+provide early inputs to other packages, which can use these findings while
+the inventory is still being compiled. These findings also
+inform PN-3's cryptographic agility design. A first attempt has been made in this report already,
+but a final report is precisely part of the early deliverables in this work package.
+
+SE-1 and SE-2 inform CP0, the planning basis review of the scope, exposure
+and readiness framework. SE-6 also tracks research that could affect the
+security of proposed designs, including new cryptanalytic algorithms, and
+updates its component assessment as findings emerge. These updates and
+WP2's threat and exposure findings inform CP2, the activation review for
+each release's defined scope.
+
+\paragraph*{Emergency planning.} Preparation begins during phase P1 (Prepare),
+using early inventory and threat findings. During P1, establish interim
+arrangements for incident reporting, evidence review, escalation and
+communication with node teams and connected systems. Identify the actions
+and authorization routes available at that time and record their
+limitations.
+
+Given the current \emph{post-AI} context in which discoveries
+are being made at a faster pace than what we are used to, the plan must address 
+a CRQC arriving at any point before migration ends or, simply,
+increased classic cryptanalytic capabilities.
+There may exist ways to gain time, under extreme
+circumstances, that may be faster to deploy. For instance, increasing the
+security level of currently used schemes via larger key sizes (e.g., using
+384-bit curves instead of 256), or enforcing/facilitating faster key 
+rotation.
+
+
+
+SE-3 delivers the formal plan in March~2027, SE-4 defines the
+decision procedure in April~2027, and SE-5 covers implementation
+and rehearsal in May~2027. The plan must specify:
+
+\begin{itemize}[leftmargin=*,itemsep=0.25\baselineskip]
+	\item The events that could trigger a response and the evidence and
+	process needed to declare an emergency. Candidate signals include a
+	verified public break of an elliptic curve key, a claimed quantum-canary
+	bounty (a reward for breaking a public cryptographic challenge), anomalous
+	spending from dormant exposed keys, and an agency advisory.
+	\item Who can authorize an emergency fork and how approval would work if
+	an attacker may control classical governance keys.
+	\item How can we protect and agreement on the history on an ongoing basis
+	\item The mode of operation and actions available in each phase, before PQ credentials are usable
+	and once they are, covering governance, spending, block production and chain history.
+	\item How to alert Mithril, Hydra heads, bridges and partner chains.
+	\item How the response will be implemented across all node
+	implementations, rehearsed and communicated.
+\end{itemize}
+
+The formal decision procedure, SE-4, must be agreed through governance
+before it can be used. It must specify how approval would work if
+classical keys were compromised.
+Pre-committed hash-based emergency keys are one candidate to assess and
+would require preparation before an incident and a continuous agreement on the history of the blockchain in case an attacker would try to rewrite blocks.
+
+\emph{Example.} To be more concrete, an emergency mode of operation is the last resort if attacks are imminent, or already happening, and the blockchain has not done the migration yet on all levels. Thanks to the rich infrastructure of Cardano, a possible example is to think of an emergency mode that is based on Ouroboros BFT using a permissioned and governance-approved permissioned set of SPOs that use, for example SLH-DSA to sign blocks, continuing on the right history as required above, and further offer restricted validation of transactions, such as moving funds to PQ-ready addresses only.
+
+\paragraph*{Minimum PQ transition.}
+SE-6, due in May~2027, provides an initial assessment of the components needed for
+an agreed minimally PQ-secure operating mode. It defines the supported
+functions and any temporary restrictions, then inventories PQ components
+for governance, consensus (including leader election or an agreed
+alternative) and block production, a PQ spending path and authentic chain
+history. For each required component, it records available
+implementations, security and performance evidence, integration ownership
+and outstanding work, including the operator and client software needed
+to use it. It also identifies the approval and enactment route.
+
+The assessment takes SE-1, SE-2, SE-3, SE-4, PN-1, PN-2
+and PN-3 as inputs. PD-1 supplies integration responsibilities; PD-2
+supplies initial readiness criteria, which CP0 confirms. SE-5 supplies
+rehearsal evidence where the minimum operating mode uses emergency
+measures. SE-6 uses the minimum-scope PN-1, PN-2 and PN-3 outputs
+delivered by April~2027. Before CP1 in Q3~2027, it incorporates
+CP0-confirmed criteria, research and implementation evidence, and gap status.
+Early chain-history design work informs the assessment;
+SE-7 still verifies the production anchor before the relevant fork.
+CP1's findings refine the affected implementation and migration plans.
+Each technical release continues through its own CP2 readiness and
+applicable authorization review, including early independent releases.
+SE-6 also tracks delivery of the minimum-specific
+PN work and the operational prerequisites for CP2-MinPQ. Minimum-scope
+primitive assessments, network evidence, interfaces, any required
+consensus analysis and the protocol proposal are prepared by Q3~2027.
+Minimum integration and testing run in Q3--Q4~2027. The corresponding
+PN-9 evaluation feeds the minimum release's CP2 readiness review.
+Following the required authorization, minimum PN-10 enactment completes
+CP2-MinPQ activation in Q4~2027. Usable support enables P4 migration to
+open in the same quarter.
+
+\paragraph*{Historical protection.} WP2 also prepares the chain-history
+anchor with WP3. WP3 specifies and tests the checkpoint mechanism. SE-7
+selects and verifies the production block reference before the relevant
+activation.
+Security work continues through activation, with exposure monitoring during
+migration.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP2 milestones for scope, exposure and security.}{tab:wp2-milestones}
+\milestone{SE-1}{Initial exposure map}{Jan--Feb~2027}{Engineering inventory; initial map in early 2027}
+\milestone{SE-2}{Threat model review and risk assessment}{Jan--Feb~2027}{Initial system and exposure findings}
+\milestone{SE-3}{Emergency plan}{Mar~2027}{SE-2; early engineering input}
+\milestone{SE-4}{Emergency decision procedure}{Apr~2027}{SE-3; applicable governance process}
+\milestone{SE-5}{Emergency implementation and rehearsal}{May~2027}{SE-3 and SE-4}
+\milestone[SE-6]{SE-6}{Minimum PQ transition component assessment}{Initial assessment: May~2027; tracking through Q4~2027}{SE-1, SE-2, SE-3 and SE-4; minimum-scope PN-1, PN-2 and PN-3 outputs delivered by Apr~2027. PD-1/PD-2 initial criteria; SE-5 rehearsal evidence for emergency measures. Incorporate CP0-confirmed criteria, research and implementation evidence, and gap status before CP1 in Q3~2027. Track minimum PN-8/PN-9/PN-10 delivery through CP2-MinPQ activation in Q4.}
+\milestone[SE-7]{SE-7}{Historical anchor ready}{Before each relevant fork; continuous updates}{Anchor mechanism specified and tested in WP3; production block selected and verified before relevant PN-10 activation}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP3 (PN): Protocol, cryptography and network}
+\label{subsec:wp3-pn-protocol-cryptography-and-network}
+
+WP3 assesses candidate cryptographic schemes and proposed protocol and
+network changes, integrates selected changes into nodes, and evaluates
+the results. It supplies the security argument required by
+\Cref{subsec:design-goals}.
+Implementation teams update the formal ledger and consensus
+specifications, Concise Data Definition Language (CDDL) schemas and shared
+test vectors alongside the code, all coordinated via the coordination body along WP1.
+
+PN-1 is the leader-election decision point: it reviews the feasibility of
+VRFs and alternative lotteries against SE-2 requirements and records
+unresolved questions. PN-2 assesses candidate cryptographic primitives
+by capability, drawing on existing reports and SE-2 requirements.
+Signature and script assessments can begin while leader-election
+research continues; consensus choices use PN-1's findings.
+PN-3 produces a transition and cryptographic agility
+specification for the initial migration and later PQ scheme replacements.
+The specification includes integration requirements and acceptance criteria 
+for an authorized scheme replacement.
+
+For the minimum mode, PN-1 supplies its leader-election
+decision, PN-2 supplies the selected component assessments and PN-3
+supplies the transition and agility design by April~2027, ahead of SE-6
+in May. Minimum consensus assessments use PN-1's findings. PD-2
+principles, SE-1/SE-2 findings, the selected PN-2 assessments and early
+WP4 approval and enactment requirements must be available before the
+April PN-3 design is completed. Broader PN-3 design continues in
+May--July~2027. The design is refined per capability and release
+as research results become available, before the relevant PN-7 proposal.
+
+PN-4 uses benchmarks and simulations to assess network capacity and
+possible header and block size limits independently of primitive
+selection. It also evaluates provisional candidates using representative
+prototypes. Network results and PN-2's
+primitive assessments inform each other as evidence becomes available.
+PN-5 uses the candidate assessments and network results to
+specify mini-protocol interfaces and limits for each release.
+It also incorporates the relevant PN-3 algorithm,
+versioning and compatibility requirements.
+For releases that change consensus, PN-6 addresses consensus composition,
+including leader-election and nonce-generation guarantees and validation
+and diffusion bounds, including changes introduced by the
+relevant PN-3 design.
+
+For each protocol release, the sequence runs from a protocol proposal (PN-7) through
+an integrated testnet (PN-8) and readiness evaluation (PN-9) to activation
+(PN-10). Integration can start while the proposal is being finalized.
+PN-9 checks the evidence for the protection each release claims. Its
+findings feed CP2, the activation review held separately for each
+release's defined scope before activation. References to these
+milestones must state which changes the release covers. The dates provide
+a common baseline; capabilities can be released separately when ready.
+Independent signature releases retain their own scope and readiness
+assessment.
+Application releases that use existing protocol rules can proceed from
+January~2027 after their own CP2 review. They need security and integration
+evidence for the claimed protection, without waiting for PN-7--PN-10.
+
+For each scope, PN-7 incorporates the relevant PN-3 rules in the 
+protocol specifications and evaluation criteria. PN-8 implements and rehearses an
+authorized change between prepared schemes, including compatibility checks
+and rejection of unsupported algorithms and unsafe fallback. PN-9 evaluates
+the resulting compatibility, security, performance and time to switch
+before CP2. Candidate node and ecosystem integrations provide this evidence
+before activation; live protocol changes follow PN-10.
+
+GS-1, WU-1, SA-4 and MI-1 incorporate the relevant PN-3
+requirements. Each package retains responsibility for its implementation
+and compatibility tests, and supplies candidate integration evidence for
+releases that need its changes.
+
+The SE-6 assessment and CP1 findings refine the
+minimum operating mode's requirements in PN-7, the integration tests in
+PN-8 and the applicable gap-closure checks in PN-9. Relevant governance,
+wallet, application and Mithril requirements are updated alongside them.
+Teams use findings as they become available while continuing work on
+their defined release scopes.
+
+For the relevant hard fork, the protocol proposal PN-7 uses early SE-7
+input to define the chain-history anchor parameter and verification rules.
+The testnet and evaluation, PN-8/PN-9, use representative block references.
+SE-7 selects and verifies the production block reference before activation.
+Final block selection therefore need not delay the proposal or testnet.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP3 milestones for protocol, cryptography and network changes.}{tab:wp3-milestones}
+\milestone{PN-1}{Leader-election decision point}{Minimum: by Apr~2027; broader: May--Jul~2027}{Decide the minimum mode's leader-election mechanism or agreed alternative for SE-6 in May. VRF and alternative-lottery feasibility against SE-2 requirements; record unresolved questions}
+\milestone{PN-2}{Primitive assessments by capability}{Minimum: by Apr~2027; broader: Jan--Nov~2027}{Complete the selected minimum component assessments by Apr~2027 for SE-6 in May; continue broader candidate work separately. Existing reports, SE-2 requirements and available PN-4 network evidence. Signature/script assessment starts independently; consensus choices use PN-1.}
+\milestone{PN-3}{Transition and cryptographic agility design}{Minimum: by Apr~2027; broader: May--Jul~2027}{PD-2 principles, selected minimum PN-2 assessments and early WP4 approval requirements available before the April output for SE-6 in May; SE-1/SE-2; broader PN-2 assessments as available; agility specification and replacement criteria; refine per release; signatures independent of unrelated VRF completion}
+\milestone{PN-4}{Network simulation results}{Minimum: by Q3~2027; broader: Jan~2027--Feb~2028}{Minimum network and resource evidence feeds the minimum PN-5/PN-6/PN-7 scope. Capacity and limit assessments can start before primitive selection; provisional PN-2 candidates and representative prototypes as available; results refine PN-2 assessments by release scope. Broader signature/credential results by November~2027.}
+\milestone{PN-5}{Mini-protocol specification}{Minimum: by Q3~2027; broader: Aug~2027--Feb~2028}{Minimum interfaces and limits are specified for the CP1 scope. Relevant PN-2 candidates and PN-4 evidence; relevant PN-3 algorithm, versioning and compatibility requirements; interfaces and limits agreed per release scope. Broader signature/credential specification in August--November~2027.}
+\milestone{PN-6}{Consensus parameter assessment}{Minimum: by Q3~2027, if needed; broader: Dec~2027--Jun~2028}{Complete any consensus analysis required for the selected minimum mode before its proposal and readiness review. Consensus-specific PN-1/PN-2 inputs and PN-4 evidence; relevant PN-3 transition and agility rules; consensus composition and validation/diffusion bounds; required for affected consensus changes}
+\milestone{PN-7}{Protocol upgrade proposals}{Minimum: by Q3~2027; broader: Aug~2027--Jun~2028}{Minimum proposal and criteria are prepared by CP1; integration can proceed against the draft. Relevant PN-2/PN-3/PN-5; PN-6 for consensus; early SE-7 design input, not final block selection; criteria before PN-9. Broader signature/credential proposal in August--November~2027. Use SE-6/CP1 minimum-scope findings as available.}
+\milestone{PN-8}{Integrated nodes and staged testnet}{Minimum: Q3--Q4~2027; broader: Dec~2027--Oct~2028}{Complete minimum integration and transition rehearsals before its PN-9 evaluation. Candidate implementation for the relevant PN-7 scope; incremental integration starts before final proposal completion; authorized replacement rehearsal across relevant candidate implementations. Broader signature/credential testnet in December~2027--January~2028. Test the applicable minimum-mode integration requirements and CP1 gaps.}
+\milestone{PN-9}{Activation readiness evaluation}{Minimum: Q4~2027, before its CP2 readiness review; broader: Feb--Nov~2028}{Minimum independent review and required fixes finish before its CP2 readiness review. PN-8 integrated candidate; pre-agreed scope/criteria; security argument for the claimed protection; independent reviews and completion of required fixes; compatibility and measured switching times from PN-8. Broader signature/credential readiness review in February~2028. Check closure of applicable minimum-transition gaps recorded at CP1.}
+\milestone{PN-10}{Scoped PQ capability activation}{Minimum: Q4~2027, at CP2-MinPQ; broader: Mar~2028--Jan~2029}{Minimum enactment completes CP2-MinPQ activation after the scoped CP2 readiness review, applicable authorization, tested support, SE-7 production anchor for any minimum fork and deployment notice. CP2 for that release; tested software/vendor support; final SE-7 anchor for the relevant fork; deployment notice. Broader native signatures and governance/stake credentials targeted for March--April~2028; consensus capabilities follow when ready.}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP4 (GS): Governance and SPOs}
+\label{subsec:wp4-gs-governance-spos-credentials}
+
+WP4 coordinates migration of governance, stake and block-production
+credentials as the relevant PQ capabilities and tools become usable.
+The governance and stake proposals, GS-1, set protection targets before
+migration begins. Governance targets cover voting and credential-change
+authority, including the CC cold credentials that can replace hot
+credentials or authorize resignation. GS-2 delivers credential support.
+The other milestones track committee and voting-role migration, stake
+adoption and the SPO migration window.
+
+\paragraph*{Approval process.} Hard-fork initiation requires approval from
+the Constitutional Committee, DReps and SPOs under the applicable voting
+rules~\cite{CIP1694}. Parameter changes follow the voting requirements for
+the parameters affected. Proposals must specify the approval and enactment
+routes for algorithm changes, legacy-funds policy and retirement.
+Early approval and enactment requirements inform PN-3;
+GS-1 and the relevant PN-7 proposals finalize the applicable routes.
+
+\paragraph*{Migration reviews.} CP3, the critical-credential review,
+compares migration and adoption evidence from GS-4--GS-7 with the
+protection targets set at GS-1. Unrelated migration can continue before
+this review. WP4's findings on migration and remaining exposure also feed
+the adoption and exposure review (PD-4), which informs CP4, the
+retirement-readiness decision.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP4 milestones for governance, SPOs and stake migration.}{tab:wp4-milestones}
+\milestone{GS-1}{Governance and stake proposals}{Minimum: by Q3~2027; broader: Aug--Nov~2027}{Agree the minimum authority, operator and migration requirements by CP1. SE-2; relevant WP3 designs, including PN-3 agility rules; pre-migration targets for voting, credential-change authority (including CC cold credentials) and block-production protection. Use SE-6/CP1 minimum-mode requirements as available.}
+\milestone{GS-2}{PQ governance and stake credentials}{Minimum: Q4~2027; broader: Mar--Apr~2028}{Minimum support uses scoped implementations or tested alternatives identified by SE-6; candidate support is tested before the minimum CP2 readiness review and becomes usable with minimum PN-10. Relevant PN-10 capability; GS-1}
+\milestone{GS-3}{SPO migration opening}{Minimum: Q4~2027; broader: Jul~2028--Jan~2029}{Minimum operator migration opens with minimum PN-10 and usable operator software. Relevant PN-10 capability and usable operator tooling}
+\milestone{GS-4}{Committee migration}{Mar--Jun~2028}{GS-2; relevant tooling and authorization}
+\milestone{GS-5}{DRep and SPO voting migration}{By Oct~2028}{GS-2; relevant tooling and authorization}
+\milestone{GS-6}{Stake-adoption review}{Jul--Oct~2028}{GS-2 and WU-2; observed adoption}
+\milestone{GS-7}{SPO migration deadline}{By May~2029, depending on progress}{GS-3; sufficient migration and notice period}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP5 (WU): Wallets, custody and users}
+\label{subsec:wp5-wu-wallets-custody-and-users}
+
+WP5 prepares wallets, custody services and exchanges for user migration.
+Early opt-in adoption of scripts under existing protocol rules can begin
+from January~2027 once the required software passes its scoped readiness review.
+The WU milestones below distinguish minimum-release
+support from broader native-credential migration.
+The upgrade proposals, WU-1, guide wallet support (WU-2) and exchange
+readiness (WU-3) for each release. WU-4 opens migration separately
+for each user group once the wallet, custody or exchange support it needs
+is ready.
+
+Preparation and testing for each release precede CP2, the review of that
+release's readiness for activation.
+Live use follows activation. Users who can migrate through their wallets
+need not wait for unrelated exchanges or vendors.
+Broader native wallet support is targeted for March--April~2028,
+with exchange readiness continuing through January~2029.
+The minimum release's client and spending support is
+tested before the minimum CP2 readiness review and becomes usable with minimum PN-10 enactment
+in Q4~2027. Its migration route follows the scoped PD-3/LR-3 decisions.
+Evidence of wallet support and user adoption feeds
+the adoption and exposure review (PD-4) before CP4, the retirement-readiness
+decision. The final user deadline follows CP4 and the announced notice
+period.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP5 milestones for wallets, custody and user migration.}{tab:wp5-milestones}
+\milestone{WU-1}{Wallet-upgrade proposals}{Minimum: by Q3~2027; broader: Jan--Nov~2027}{Define the minimum client and spending path, including any required temporary restrictions, before CP1. Signature/credential inputs from PN-2; relevant PN-3 credential and algorithm-change rules; vendor needs, migration feasibility and adoption-target proposal. Use SE-6/CP1 minimum-mode requirements as available.}
+\milestone{WU-2}{PQ wallet support}{Minimum: Q4~2027; broader: Mar--Apr~2028}{Minimum operator/client and spending support is tested before the minimum CP2 readiness review and usable with minimum PN-10; broader native credentials follow separately. Prepared and tested integration before CP2 for that release; relevant PN-10 enactment makes support usable. Initial payment and governance/stake credential support.}
+\milestone{WU-3}{Exchange readiness}{Mar~2028--Jan~2029}{Preparation and integration tests before CP2 for that release; relevant enactment for live migration support}
+\milestone{WU-4}{User migration opening}{Minimum: Q4~2027; broader: From Mar~2028}{Minimum opening requires the minimum PD-3/LR-3 decisions, tested minimum support and minimum PN-10; broader native migration uses the conditions below. PD-3 for the relevant wallet-upgrade approach; usable credentials and WU-2; WU-3 only for groups needing exchange support; LR-3 policy clarity}
+\milestone{WU-5}{Final user migration deadline}{Dec~2029}{WU-4; CP4 and PD-5; measured adoption, agreed exceptions and adequate notice; not a fixed automatic date}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP6 (SA): Scripts and applications}
+\label{subsec:wp6-sa-scripts-and-applications}
+
+WP6 develops PQ built-ins and contract-analysis tools to help application
+owners migrate. The work includes validating the tools and built-ins,
+documenting their limitations and execution costs, and supporting them in
+developer tools.
+
+WP3 integrates the node and ledger changes with the relevant maintainers,
+while WP1 agrees contributor responsibilities. The built-ins and toolkit
+milestone, SA-5, supplies candidate implementations and integrated test
+results for the relevant release's readiness evaluation (PN-9) and
+activation review (CP2).
+Activation then enables live use of the built-ins. Standalone analysis tools can be delivered earlier.
+
+Early releases can provide
+\href{https://github.com/input-output-hk/arc-post-quantum-explorations/blob/master/experiments/hash-sigs-plutus/README.md}{hash-based verification scripts using existing Plutus built-ins}
+and standalone tools, with initial rollout and voluntary adoption
+targeted from January~2027. These releases require their own CP2 security and
+deployment review, and can proceed without a hard fork or an on-chain
+governance action for deployment if they stay within current protocol
+rules and limits. New built-ins and the full toolkit retain the SA-5
+schedule and the relevant protocol activation requirements.
+
+The application-readiness review, SA-6, assesses migration as
+well as tool availability. These findings contribute to the adoption and
+exposure review (PD-4), which informs CP4, the retirement-readiness
+decision. Application owners remain responsible for adopting the changes.
+The review does not establish that every application is protected.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP6 milestones for scripts and applications.}{tab:wp6-milestones}
+\milestone{SA-1}{PQ built-ins problem statement}{Jan--Apr~2027}{Emerging SE-1 findings}
+\milestone{SA-2}{Script-analysis problem statement}{Jan--Apr~2027}{Emerging SE-1 findings}
+\milestone{SA-3}{Script-analysis proposal}{May--Jul~2027}{SA-2}
+\milestone{SA-4}{PQ built-ins proposal}{Aug~2027--Feb~2028}{SA-1; signature/proof inputs within PN-2; relevant PN-3 interface and algorithm-change rules; independent of unrelated leader-election completion. Use SE-6/CP1 minimum-mode requirements as available.}
+\milestone{SA-5}{New PQ built-ins and full script toolkit}{Mar~2028--Jan~2029}{SA-4/SA-3; candidates and test evidence before PN-9/CP2 for the relevant release; activation enables new live built-ins. Early scripts and standalone tools can be released separately from January~2027 after their own CP2 review.}
+\milestone{SA-6}{DApp readiness review}{Feb--May~2029}{SA-5; application migration and outreach}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP7 (MI): Mithril}
+\label{subsec:wp7-mi-mithril}
+
+WP7 prepares PQ Mithril certificates and the software needed to issue and
+verify them. This includes signer and aggregator implementations,
+certificate-chain verification and compatible client software. The design
+milestone, MI-1, draws on the relevant aggregation and historical-security
+work, including required research work. MI-2 covers deployment of the complete
+change.
+
+WP1 agrees delivery and acceptance responsibilities with Mithril
+maintainers and affected client teams. WP3 coordinates any required node
+or protocol integration. MI-2 requires evidence about the integrated
+system's compatibility, security and performance, as well as operational
+preparation and client readiness. Any required protocol changes also pass
+the readiness evaluation (PN-9) and activation review (CP2) for the release
+that activates them. Deployment requires this evidence in addition to the
+design delivered by MI-1.
+
+WP7 also provides deployment and client-readiness evidence for the adoption
+and exposure review (PD-4), which informs CP4, the retirement-readiness
+decision.
+
+\Needspace{10\baselineskip}
+\begin{milestonetable}{WP7 milestones for Mithril migration.}{tab:wp7-milestones}
+\milestone{MI-1}{PQ Mithril design}{Aug~2027--Feb~2028}{VRF-specific PN-1, and aggregation-specific PN-2 feasibility and research findings; relevant PN-3 agility and compatibility rules; independent of unrelated signature selection. Use SE-6/CP1 minimum-mode requirements as available.}
+\milestone{MI-2}{PQ Mithril deployment}{Nov~2028--Jan~2029}{MI-1; relevant protocol capability}
+\end{milestonetable}
+
+\Needspace{6\baselineskip}
+\subsubsection{WP8 (LR): Legacy funds and retirement}
+\label{subsec:wp8-lr-legacy-funds-and-retirement}
+
+WP8 develops the policy for funds that remain under classical
+authorization. Governance must decide, well before Q-day, how to treat
+funds that are never migrated. The decision weighs owners' property rights
+against the risk of theft by a quantum attacker.
+
+\paragraph*{Policy choices.} \Cref{tab:legacy-funds-policy-options} compares
+five initial candidates for four affected groups: holders with lost keys,
+inactive holders, holders who miss the deadline, and scripts that cannot
+migrate. WP8 will develop and assess these and any further options for
+governance agreement.
+
+\Needspace{8\baselineskip}
+\begin{roadmaptable}{@{}L{0.17\fourcolwidth}L{0.32\fourcolwidth}L{0.22\fourcolwidth}L{0.29\fourcolwidth}@{}}
+\toprule
+\textbf{Option} & \textbf{What happens} & \textbf{For} & \textbf{Against} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Option} & \textbf{What happens} & \textbf{For} & \textbf{Against} \\
+\midrule
+\endhead
+\midrule\multicolumn{4}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Policy options for funds that remain under classical authorization.}
+\label{tab:legacy-funds-policy-options}\\
+\endlastfoot
+Do nothing &
+Classical keys keep working &
+No intervention in ownership &
+Exposed keys enable theft; spending can expose previously hidden keys. Stolen ADA can buy stake and votes \\
+\addlinespace[4pt]
+Freeze &
+Classical spending disabled at the deadline &
+Prevents classical-spending theft within the frozen scope &
+Late owners lose access \\
+\addlinespace[4pt]
+Freeze with rescue &
+Funds frozen; HD-wallet owners could recover them using a post-quantum
+secure zero-knowledge proof of their seed, if research confirms feasibility &
+Could protect both owners and the system &
+Requires investigation \\
+\addlinespace[4pt]
+Burn &
+Funds destroyed after a long period &
+Removes the target &
+Irreversible; changes the supply \\
+\addlinespace[4pt]
+Return to reserves or treasury &
+Funds moved after a long period &
+Funds stay in the system &
+Politically sensitive \\
+\addlinespace[4pt]
+\end{roadmaptable}
+
+\paragraph*{Illustrative phased policy.} The following option adapts the
+phased approach in the 2025 draft of Bitcoin's legacy-signature
+sunset~\cite{LoppEtAl25Sunset} to Cardano's phases:
+
+\begin{enumerate}[leftmargin=*,itemsep=0.25\baselineskip,start=1]
+\item Stop new exposure: disable sending to classical credentials at the
+start of the migration phase.
+\item Freeze classical spending at the final deadline.
+\item Open a rescue path by zero-knowledge proof, if research confirms it
+is feasible.
+\end{enumerate}
+
+Recovery feasibility remains a separate research question. The duration
+of any rescue window and the treatment of funds after it closes also
+remain open.
+
+\paragraph*{Delivery and retirement.} The legacy-funds assessment, LR-1,
+and wallet evaluation, LR-2, compare the options and their effects on
+wallets. LR-3 records the policy decision before protocol-dependent user
+migration opens at WU-4,
+including any exceptions from classical-spending retirement, so users know
+how unmigrated funds will be treated. LR-4 implements and checks the
+agreed rules. CP4, the retirement-readiness decision, reviews this policy
+evidence alongside the adoption and exposure findings from PD-4. It
+confirms the scope, exceptions and effective date before retirement is
+announced. LR-5 retires classical authorization within that approved scope
+at the effective deadline; LR-6 activates the selected legacy-funds policy on
+its effective date. Both require CP4 and the retirement announcement.
+The December~2029 dates remain conditional on readiness and notice.
+
+Any retained classical spending remains exposed to the attacks described
+in \Cref{subsec:threat-model} and falls outside the PQ funds-protection
+claim. The legacy-funds decision does not determine retirement of
+governance or block-production credentials.
+
+If the illustrative restriction on receiving at migration opening is
+adopted, it would need its own earlier implementation and activation,
+separate from LR-6. These early steps would need to be scheduled explicitly.
+
+\Needspace{7\baselineskip}
+\begin{milestonetable}{WP8 milestones for legacy funds and classical authorization retirement.}{tab:wp8-milestones}
+\milestone{LR-1}{Legacy-funds options}{May--Jul~2027}{SE-1; recovery feasibility assessment}
+\milestone{LR-2}{Wallet and legacy-policy evaluation}{Minimum: by Q3~2027; broader: Aug--Nov~2027}{Assess the minimum migration route and temporary policy separately from the broader legacy-funds options. WU-1 and LR-1; recovery evidence}
+\milestone{LR-3}{Legacy-funds policy decision}{Minimum: by Q3~2027; broader: Dec~2027--Jan~2028}{Approve policy and notice for the minimum migration route before deployment; broader retirement policy follows separately. LR-2; applicable governance decision, including any classical-spending exceptions; before protocol-dependent migration at WU-4}
+\milestone{LR-4}{Legacy-funds handling readiness}{Minimum: Q4~2027, before its CP2 readiness review; broader: Phased: Feb~2028--May~2029}{Minimum rules and restrictions are tested before the minimum CP2 readiness review and enacted with the minimum release. LR-3; implementation and assurance work; any adopted restriction on receiving into classical credentials must be tested before the relevant CP2 and activated by WU-4; remaining retirement rules by May~2029}
+\milestone{LR-5}{Classical authorization retirement}{Dec~2029}{Scope confirmed at CP4, including legacy-spending exceptions from LR-3; PD-5; effective deadline and technical readiness}
+\milestone{LR-6}{Legacy-funds policy activation}{Dec~2029}{LR-3 and LR-4; CP4, PD-5 and effective date}
+\end{milestonetable}
+
+\Needspace{8\baselineskip}
+\subsection{Parallel delivery streams}
+\label{subsec:parallel-delivery-streams}
+
+The work packages in \Cref{subsec:work-packages-and-milestones} can progress
+in parallel. Signature, credential, wallet and script assessments can
+proceed while leader-election research continues. Consensus changes use
+the relevant VRF and KES analysis. Mithril and certificate work use their
+own aggregation evidence. Teams still need to coordinate shared formats,
+resource budgets and security assumptions during integration. Clearly, a 
+coordinating body must keep oversight at all times.
+
+Each package remains responsible for testing its own functionality and
+compatibility. For every protocol release, PN-8 tests the integrated
+implementation and transition procedures. \mbox{PN-9} evaluates the component
+and integration evidence against the agreed criteria and verifies
+completion of required fixes. CP2 then reviews readiness for that
+release's defined scope. This sequence applies to each protocol release,
+including capabilities released separately. Applications using existing
+protocol rules provide their own functional, security and integration
+evidence for CP2 and can proceed independently of PN-8/PN-9.
+
+Security and implementation evidence may allow some capabilities to be
+released earlier. PQ account authorization does not protect a still-classical
+consensus mechanism or guarantee asset safety against every attack. Each
+release records the protection added and the exposure left in place.
+
+\paragraph*{Contingency and rollout.} The protocol schedule
+includes review and rework in 2028, with the remaining activations in
+January~2029. WP1 and WP3 must estimate
+and allow contingency time for integration problems, fixes required by
+reviews and deployment problems before committing to a release date.
+Before each release's CP2 review, the responsible package must define the conditions for
+aborting deployment, recovery options and post-activation monitoring,
+distinguishing reversible steps from
+irreversible protocol changes. If readiness slips, replan activation and
+later dates while preserving justified migration and notice periods.
+
+\paragraph*{Research decisions and planning agility.}
+\label{subsec:research-decision-points}
+
+Research outcomes of any kind can change the plans and the planning sequence which outlines again the importance of a coordinating body throughout the migration. Any proposed work item must ensure it is agile enough to pivot in case new cryptoanalytic attacks are discovered. Agility is key here, in both planning and architecture, as any new component should be designed with the idea in mind that the underlying hardness assumption (i.e., cryptographic core) might have to be replaced at any time (during development or later in production). The current times make rapid advancements, and de-risking a migration plan is only possible if agility is put at its core.
+
+
+\Needspace{8\baselineskip}
+\subsubsection{Tracking progress}
+\label{subsec:concrete-success-metrics-for-tracking-progress}
+
+WP1 coordinates monitoring across the work packages. Monitoring begins
+during preparation and testing, then follows adoption as each capability
+becomes usable. We provide in~\Cref{tab:migration-progress-metrics} an initial list of measures and their review points. Note that PD-2 develops the readiness framework for review at CP0. PN-7 defines evaluation criteria for each protocol release which must be agreed before PN-9. Early application releases agree their own scoped criteria before CP2. GS-1 sets protection targets for critical credentials, while WU-1 proposes adoption targets. Migration targets must be agreed before affected groups begin migrating.
+
+Coverage measures should reflect the credentials and mechanisms actually in use. Governance coverage includes voting authority and the authority to change credentials, including Constitutional Committee cold credentials. We omit in the table concrete thresholds as targets (e.g., 85\% of credentials moved), as this is must come from concrete assessments in WP1 and WP2. Based on the review, further activities might have to be sparked, such as increased communication to move on with migration.
+
+\begin{roadmaptable}{@{}L{0.66\twocolwidth}L{0.34\twocolwidth}@{}}
+\toprule
+\textbf{Measure} & \textbf{When reviewed} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Measure} & \textbf{When reviewed} \\
+\midrule
+\endhead
+\midrule\multicolumn{2}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\caption{Migration measures and review points.}
+\label{tab:migration-progress-metrics}\\
+\endlastfoot
+Initial cryptographic inventory and exposure map published &
+January--February~2027; CP0; refresh during migration \\
+\addlinespace[3pt]
+Required minimum PQ transition components available,
+with supporting evidence and outstanding gaps recorded &
+SE-6 in May~2027; refresh for CP1 in Q3~2027 \\
+\addlinespace[3pt]
+Node implementations passing PQ conformance tests &
+PN-8 testing; PN-9 and CP2 for each release's activation scope \\
+\addlinespace[3pt]
+Authorized scheme replacement demonstrated against the
+release's defined target time &
+PN-8 rehearsal; PN-9 and CP2 for the relevant release \\
+\addlinespace[3pt]
+Security argument for the claimed protection of the complete release reviewed &
+CP2 for every release, including early applications; PN-9 for protocol changes \\
+\addlinespace[3pt]
+Throughput and latency in simulations and on the integrated PQ testnet &
+PN-4 simulations; PN-8 testnet; PN-9 and CP2 for each release; monitor after activation \\
+\addlinespace[3pt]
+Chain-history anchor mechanism tested and production block reference verified &
+Representative references at PN-8 and PN-9; final reference at SE-7 before the relevant PN-10 \\
+\addlinespace[3pt]
+PQ Mithril certificate issuance and client verification deployed &
+MI-2; PN-9 and CP2 for the relevant release if protocol changes are needed \\
+\addlinespace[3pt]
+Constitutional Committee voting and credential-change authority protected by PQ authorization, including hot and cold credentials &
+GS-4 and CP3; continue to CP4 \\
+\addlinespace[3pt]
+DRep and SPO voting power and credential-change authority protected by PQ authorization &
+GS-5 and CP3; continue to CP4 \\
+\addlinespace[3pt]
+Block-producing stake using the agreed PQ authentication and leader-election mechanisms &
+GS-7 and CP3; confirm again before CP4 \\
+\addlinespace[3pt]
+Delegated stake under PQ stake credentials &
+From GS-2 usability; GS-6, CP3 and CP4 \\
+\addlinespace[3pt]
+Hardware wallet models with PQ signing &
+Test before CP2 for the relevant release; usable at WU-2; review during migration \\
+\addlinespace[3pt]
+ADA under native PQ payment credentials &
+From WU-4 opening; PD-4 and CP4 \\
+\addlinespace[3pt]
+Total value locked (TVL) in applications migrated to PQ authorization &
+From adoption of early releases targeted in January--April~2027; extend after SA-5; SA-6, PD-4 and CP4 \\
+\end{roadmaptable}
+

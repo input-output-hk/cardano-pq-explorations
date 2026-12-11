@@ -1,0 +1,93 @@
+\section{Next steps}
+\label{sec:next-steps}
+
+\begingroup
+\setlength{\fboxsep}{8pt}
+\setlength{\fboxrule}{0.8pt}
+\noindent\fcolorbox{black!45}{black!3}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \textbf{Call to action: accelerate delivery.}\par\smallskip
+    Recent announcements, including the US National
+    Security Agency's advisory of 2 December 2026 cited in
+    \Cref{sec:roadmap-plan}, reinforce the need for immediate action.
+    We call on programme contributors and ecosystem partners to assess
+    how much can be delivered in 2027 and how much further the full
+    roadmap can be accelerated. The dates in this roadmap are a planning
+    baseline for that assessment.
+  \end{minipage}%
+}
+\endgroup
+
+The work done so far in \cite{ARC:D11}, briefly overviewed in \Cref{subsec:pq-building-blocks}, gives us a solid foothold for evidence-based engineering. 
+In the analysis done therein, we look at how feasible it is to implement 
+certain post-quantum secure algorithms in Cardano ---e.g., looking at their memory and CPU budget and whether they need new built-ins---, and assess their implementation challenges ---like the need to keep state across wallets in some hash-based schemes. In the same vein, 
+\cite{ARC:D22} provides initial evidence for design choices by comparing header and body growth under specified topology, latency, bandwidth and CPU-cost assumptions. This analysis leverages IOG's discrete-event simulator\footnote{\url{https://github.com/input-output-hk/leios-tools}(last accessed 2 December 2026)}, and has special significance
+due to the seemingly unavoidable overhead we will incur when incorporating post-quantum
+primitives.
+%
+Full detail is given in the corresponding specific reports, an in the companion CIP 
+\cite{CIPPQMigration}. From this, we can already point to some relevant
+next steps to be taken in each of the different work packages described In
+\Cref{sec:roadmap-plan}.
+
+\paragraph*{WP1: Programme and decisions (\Cref{subsec:wp1-pd-programme-and-decisions}).}
+A coordinating body must form overseeing the migration. With community
+input, it must agree how teams for each work package are formed and
+selected, and how their work is coordinated. Bringing node teams and
+ecosystem partners together is an early priority. That conversation can
+establish shared design principles and agree how
+contributions reach maintained implementations. It is also a good time to
+start communicating the plan and the decisions still ahead.
+
+\paragraph*{WP2: Scope, exposure and security (\Cref{subsec:wp2-se-scope-exposure-and-security}).}
+An initial exposure map would help focus the work while the cryptographic
+inventory grows. Monitoring quantum hardware progress and starting the
+emergency plan can run alongside it, including how a response could be
+authorized if classical keys were compromised. Chain-history protection
+also needs early work with WP3.
+In May~2027, \hyperlink{milestone-SE-6}{SE-6} assesses
+the components needed to transition to a minimally PQ-secure Cardano,
+providing input to \hyperlink{milestone-CP1}{CP1} in Q3~2027. The assessment
+tracks minimum-specific PN-8/PN-9 evidence, the CP2 readiness review,
+applicable authorization and PN-10 enactment toward
+\hyperlink{milestone-CP2-MinPQ}{CP2-MinPQ}, which marks minimum-mode
+activation in Q4~2027 with usable operator and client support.
+
+\paragraph*{WP3: Protocol, cryptography and network (\Cref{subsec:wp3-pn-protocol-cryptography-and-network}).}
+Private slot-leader election remains a high-priority research question to be advanced  in 2027, whether through a PQ
+VRF or an alternative lottery. Signature work, including KES and
+aggregation, can build on the existing benchmarks. Extending the
+simulations and devnet towards representative testnets would help compare
+candidate designs and assess whether consensus parameters need to change.
+
+\paragraph*{WP4: Governance, SPOs and stake (\Cref{subsec:wp4-gs-governance-spos-credentials}).}
+Early discussions with governance participants and stake pool operators
+can shape the credential-migration proposals. A useful focus is how to
+protect both voting and the authority to change credentials, alongside
+the practical requirements for block production.
+
+\paragraph*{WP5: Wallets, custody and users (\Cref{subsec:wp5-wu-wallets-custody-and-users}).}
+Conversations with wallet developers, hardware wallet vendors and
+exchanges can reveal practical migration constraints early. Those findings
+can guide upgrade proposals and prototypes of the support users will
+need to move their funds.
+
+\paragraph*{WP6: Scripts and applications (\Cref{subsec:wp6-sa-scripts-and-applications}).}
+The existing Plutus prototypes offer a basis for discussing PQ built-ins
+with application developers. Alongside that, proposals for script-analysis
+tools can explore how to help owners find vulnerable contracts and
+understand their migration options.
+
+\paragraph*{WP7: Mithril (\Cref{subsec:wp7-mi-mithril}).}
+The next research focus is how to turn candidate aggregation schemes into
+a complete PQ Mithril design. Looking at certificate construction and
+client verification together would help establish whether the approach is
+practical for Mithril's users.
+
+\paragraph*{WP8: Legacy funds and retirement (\Cref{subsec:wp8-lr-legacy-funds-and-retirement}).}
+The legacy-funds options need discussion alongside their effects on
+wallets and users. Research into recovery through proofs of seed
+knowledge could inform those choices, but its feasibility remains open.
+That uncertainty matters when considering what can be offered to owners
+who do not migrate in time.
+

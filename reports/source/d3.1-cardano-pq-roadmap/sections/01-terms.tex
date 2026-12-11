@@ -1,0 +1,67 @@
+\section*{Terms}
+\addcontentsline{toc}{section}{Terms}
+\label{sec:terms}
+
+\begin{roadmaptable}{@{}L{0.24\twocolwidth}L{0.76\twocolwidth}@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+\endhead
+\midrule\multicolumn{2}{r}{\footnotesize Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+CRQC &
+Cryptographically relevant quantum computer: one that can break the elliptic-curve keys in use today \\
+\addlinespace[4pt]
+Q-day &
+The day a CRQC exists \\
+\addlinespace[4pt]
+PQ &
+Post-quantum: secure against an attacker with a CRQC \\
+\addlinespace[4pt]
+Classical &
+Today's elliptic-curve cryptography: Ed25519, ECVRF, BLS12-381, secp256k1 (note: non-algebraic hashes and symmetric cryptography are ``classical'', but mostly unaffected) \\
+\addlinespace[4pt]
+KES &
+Key-evolving signature; signs block headers with a key that changes every period \\
+\addlinespace[4pt]
+VRF &
+Verifiable random function; decides which pool produces each block \\
+\addlinespace[4pt]
+Cold key &
+A pool's long-term key; certifies its KES keys \\
+\addlinespace[4pt]
+Plutus built-ins &
+Cryptographic functions that smart contracts can call \\
+\addlinespace[4pt]
+Hybrid schemes &
+Cryptographic schemes that use both classical and PQ algorithms \\
+\addlinespace[4pt]
+CPS &
+Cardano Problem Statement \\
+\addlinespace[4pt]
+CIP &
+Cardano Improvement Proposal \\ 
+\addlinespace[4pt]
+PQ hard fork &
+The upgrade(s) that introduces PQ keys and credentials \\
+\addlinespace[4pt]
+\(\Delta\) budget &
+The network delay that Ouroboros's security parameters must still tolerate after the change \\
+\addlinespace[4pt]
+Sunset &
+The point at which classical authorizations within the approved retirement scope stop being valid, subject to explicit exceptions \\
+\addlinespace[4pt]
+HD wallet &
+A wallet that derives all its keys from one seed phrase \\
+\addlinespace[4pt]
+TVL &
+Total value locked in smart contracts \\
+\addlinespace[4pt]
+\end{roadmaptable}
+

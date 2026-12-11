@@ -1,0 +1,205 @@
+% Editable vector calendar, aligned with the current milestone registers.
+% Year boundaries: x = 735 + 240 * (year - 2026); 2030 closes 2029.
+% Bands and markers remain conditional targets.
+\begingroup
+\definecolor{timelineink}{HTML}{102A43}
+\definecolor{timelinemuted}{HTML}{4F6578}
+\definecolor{timelinegrid}{HTML}{DCE5EC}
+\definecolor{timelineprepare}{HTML}{315F85}
+\definecolor{timelinebuild}{HTML}{247F90}
+\definecolor{timelineactivate}{HTML}{A96B19}
+\definecolor{timelinemigrate}{HTML}{30836A}
+\definecolor{timelineretire}{HTML}{805A89}
+\definecolor{timelinepale}{HTML}{E4ECF2}
+\definecolor{timelineminpq}{HTML}{007F7B}
+\setlength{\unitlength}{1pt}
+\fontfamily{phv}\selectfont
+\newcommand{\timelinetext}[5]{%
+  \put(#1,#2){\makebox(0,0)[l]{\color{#3}\fontsize{#4}{#4}\selectfont #5}}%
+}
+\newcommand{\timelinebar}[4]{%
+  \put(#1,#2){\color{#4}\rule{#3pt}{32pt}}%
+}
+\newcommand{\timelinebackedtext}[6][l]{%
+  \put(#2,#3){\makebox(0,0)[#1]{%
+    \begingroup\setlength{\fboxsep}{3pt}%
+    \colorbox{white}{\color{#4}\fontsize{#5}{#5}\selectfont #6}%
+    \endgroup}}%
+}
+% Thin brackets distinguish work windows from the phase bars below.
+\newcommand{\timelineworkwindow}[3]{%
+  \put(#1,#2){\begin{picture}(#3,20)%
+    \color{timelinemuted}\linethickness{3pt}%
+    \put(0,10){\line(1,0){#3}}%
+    \put(0,0){\line(0,1){20}}%
+    \put(#3,0){\line(0,1){20}}%
+  \end{picture}}%
+}
+% Pale fill and diagonal hatching distinguish partial rollout from the
+% later solid phase bars. Widths are multiples of 20 picture units.
+\newcommand{\timelinepartial}[4]{%
+  \put(#1,#2){\begin{picture}(#3,32)%
+    \put(0,0){\color{#4!15}\rule{#3pt}{32pt}}%
+    \color{#4!75}\linethickness{1.4pt}%
+    \multiput(8,0)(20,0){\numexpr#3/20-1\relax}{\line(1,1){32}}%
+  \end{picture}}%
+}
+\newcommand{\timelinewindow}[3]{%
+  \timelinebar{#1}{#2}{#3}{timelinepale}%
+  \put(#1,#2){\color{timelineink}\linethickness{2pt}\framebox(#3,32){}}%
+}
+\newcommand{\timelinecheckpointtext}[4][l]{%
+  \put(#2,#3){\makebox(0,0)[#1]{\color{timelineink}\fontsize{28}{28}\selectfont #4}}%
+}
+\newcommand{\timelinemarker}[2]{%
+  \put(#1,#2){\makebox(0,0){\color{timelineink}\fontsize{38}{38}\selectfont$\diamond$}}%
+}
+\resizebox{!}{0.82236328125\textheight}{%
+  \begin{picture}(1750,2406)(0,-138)
+    \timelinetext{20}{2220}{timelineink}{46}{\bfseries CAPABILITY ROADMAP / illustrative calendar}
+    \timelinetext{20}{2160}{timelinemuted}{32}{Bars include preparation; dates remain conditional}
+    % Calendar grid starts below the year and half-year labels.
+    \multiput(735,690)(240,0){5}{\color{timelinegrid}\rule{1pt}{1365pt}}
+    % Dashed half-year guides mark the end of June, behind bars and labels.
+    \multiput(855,690)(240,0){4}{%
+      \multiput(0,0)(0,24){57}{%
+        \color{timelinegrid!70!timelinemuted}\rule{1.5pt}{12pt}}%
+    }
+    \put(1212,690){\color{timelineminpq}\rule{6pt}{1455pt}}
+    \put(1215,2145){\color{timelineminpq}\circle*{12}}
+    \put(1215,2180){\makebox(0,0){\color{timelineminpq}%
+      \fontsize{32}{32}\selectfont\bfseries MinPQ: Cardano is PQ-secure}}
+    \timelinetext{820}{2110}{timelineink}{34}{2026}
+    \timelinetext{1060}{2110}{timelineink}{34}{2027}
+    \timelinetext{1300}{2110}{timelineink}{34}{2028}
+    \timelinetext{1540}{2110}{timelineink}{34}{2029}
+    % Centre H1 over January--June and H2 over July--December in each year.
+    \multiput(795,2080)(240,0){4}{%
+      \makebox(0,0){\color{timelinemuted}\fontsize{26}{26}\selectfont H1}}
+    \multiput(915,2080)(240,0){4}{%
+      \makebox(0,0){\color{timelinemuted}\fontsize{26}{26}\selectfont H2}}
+    \timelinetext{20}{2090}{timelinemuted}{30}{\bfseries WORK TOWARDS}
+    % End caps mark the boundary after the last included month.
+    \timelinetext{20}{2040}{timelineink}{32}{Emergency Plan (Jan--Jun 2027)}
+    \timelineworkwindow{975}{2030}{120}
+    \timelinetext{20}{1990}{timelineink}{32}{MinPQ (Jan--Dec 2027)}
+    \timelineworkwindow{975}{1980}{240}
+    \timelinetext{20}{1940}{timelineink}{32}{FullPQ (Jan 2027--Dec 2029)}
+    \timelineworkwindow{975}{1930}{720}
+    \put(20,1888){\color{timelinegrid}\rule{1690pt}{2pt}}
+    \timelinetext{20}{1853}{timelinemuted}{30}{\bfseries PHASES}
+    % Phase ranges from the current example calendar (Table 9).
+    \timelinetext{20}{1810}{timelineprepare}{36}{\bfseries P1 Prepare}
+    \timelinebar{735}{1794}{380}{timelineprepare}
+    \timelinetext{20}{1760}{timelinebuild}{36}{\bfseries P2 Design \& build}
+    \timelinebar{735}{1744}{680}{timelinebuild}
+    \timelinetext{20}{1710}{timelineactivate}{36}{\bfseries P3 Activate}
+    \timelinepartial{975}{1694}{180}{timelineactivate}
+    \timelinebar{1155}{1694}{320}{timelineactivate}
+    \timelinetext{20}{1660}{timelinemigrate}{36}{\bfseries P4 Migrate}
+    \timelinepartial{975}{1644}{180}{timelinemigrate}
+    \timelinebar{1155}{1644}{540}{timelinemigrate}
+    \timelinetext{20}{1610}{timelineretire}{36}{\bfseries P5 Retire}
+    \timelinebar{1555}{1594}{140}{timelineretire}
+    \timelinepartial{20}{1558}{80}{timelineactivate}
+    \timelinebackedtext{120}{1574}{timelinemuted}{27}{Hatching: partial rollout/adoption in Jan--Sep 2027; no hard fork or on-chain governance action for deployment.}
+    \put(20,1555){\color{timelinegrid}\rule{1690pt}{2pt}}
+    % Separate CP3 stages and CP4 vertically; outlined bands show date windows.
+    \timelinetext{20}{1520}{timelinemuted}{30}{\bfseries CROSS-PACKAGE CHECKPOINTS}
+    \timelinecheckpointtext{20}{1480}{CP0 Planning / CP2 Protocol}
+    \put(1085,1480){\color{timelineink}\circle*{12}}
+    \timelinecheckpointtext[r]{1065}{1480}{CP0}
+    \timelinebar{1155}{1467}{60}{timelinepale}
+    \put(1155,1467){\color{timelineink}\linethickness{2pt}\framebox(60,32){}}
+    \timelinetext{735}{1518}{timelineink}{25}{CP2-MinPQ: Q4 2027}
+    % Explicit leaders match each label to its checkpoint window.
+    \put(1000,1518){\color{timelineink}\linethickness{2pt}\line(1,0){185}}
+    \put(1185,1518){\color{timelineink}\linethickness{2pt}\line(0,-1){19}}
+    \timelinewindow{1235}{1467}{240}
+    \timelinetext{1235}{1518}{timelineink}{25}{CP2 broader: Feb 2028--Jan 2029}
+    \timelinecheckpointtext{20}{1437}{CP1 Minimum PQ transition}
+    \timelinebar{1095}{1424}{60}{timelinepale}
+    \put(1095,1424){\color{timelineink}\linethickness{2pt}\framebox(60,32){}}
+    \put(1155,1440){\color{timelineink}\linethickness{2pt}\line(1,0){12}}
+    \timelinebackedtext{1175}{1437}{timelineink}{28}{CP1: Q3 2027}
+    \timelinecheckpointtext{20}{1395}{CP3-Gov Governance}
+    \put(1375,1395){\color{timelineink}\circle*{12}}
+    \timelinecheckpointtext[r]{1355}{1395}{CP3-Gov}
+    \timelinecheckpointtext{20}{1350}{CP3-Full Critical credentials}
+    \timelinewindow{1475}{1337}{120}
+    \timelinebackedtext[r]{1455}{1350}{timelineink}{28}{CP3-Full: Feb--Jul 2029}
+    \timelinecheckpointtext{20}{1305}{CP4 Retirement readiness}
+    \put(1595,1305){\color{timelineink}\circle*{12}}
+    \timelinecheckpointtext[r]{1575}{1305}{CP4}
+    % Package bars include preparation, starting by 2027, through delivery.
+    % A first milestone's delivery date does not set the work-package start.
+    \timelinetext{20}{1240}{timelineink}{34}{PD Programme \& decisions}
+    \timelinebar{975}{1224}{620}{timelinepale}
+    \timelinemarker{1595}{1240}
+    \timelinetext{1380}{1267}{timelineink}{27}{PD-5: Jun--Jul 2029}
+    \timelinetext{20}{1165}{timelineink}{34}{SE Scope, exposure \& security}
+    \timelinebar{975}{1149}{720}{timelinepale}
+    \timelinemarker{1005}{1165}
+    \timelinetext{980}{1192}{timelineink}{27}{SE-1}
+    \put(1065,1165){\makebox(0,0){\color{timelineink}\fontsize{38}{38}\selectfont$\diamond$}}
+    \timelinebackedtext{1060}{1192}{timelineink}{27}{SE-6: May 2027}
+    \timelinetext{1285}{1192}{timelineink}{27}{SE-7: before each fork; updates}
+    \timelinetext{20}{1090}{timelineink}{34}{PN Protocol \& network delivery}
+    \timelinebar{975}{1074}{500}{timelinepale}
+    \put(1185,1090){\makebox(0,0){\color{timelineink}\fontsize{38}{38}\selectfont$\diamond$}}
+    \timelinebackedtext{850}{1117}{timelineink}{25}{Minimum PN-9/10: Q4 2027}
+    \timelinetext{20}{1015}{timelineink}{34}{GS Governance, SPOs \& stake}
+    \timelinebar{975}{999}{580}{timelinepale}
+    \timelinemarker{1275}{1015}
+    \timelinebackedtext{1090}{1042}{timelineink}{27}{GS-2: Mar--Apr 2028}
+    \timelinetext{1420}{1042}{timelineink}{27}{GS-7: by May 2029*}
+    \timelinetext{20}{940}{timelineink}{34}{WU Wallets, custody \& users}
+    \timelinebar{975}{924}{720}{timelinepale}
+    \timelinemarker{1275}{940}
+    \timelinemarker{1695}{940}
+    \timelinebackedtext{1080}{967}{timelineink}{27}{WU-2: Mar--Apr 2028}
+    \timelinetext{1450}{967}{timelineink}{27}{WU-5: Dec 2029}
+    \timelinetext{20}{865}{timelineink}{34}{SA Scripts \& applications}
+    \timelinebar{975}{849}{580}{timelinepale}
+    \timelinemarker{1535}{865}
+    \timelinetext{1330}{892}{timelineink}{27}{SA-6: Feb--May 2029}
+    \timelinetext{20}{790}{timelineink}{34}{MI Mithril}
+    \timelinebar{975}{774}{500}{timelinepale}
+    \timelinemarker{1475}{790}
+    \timelinetext{1285}{817}{timelineink}{27}{MI-2: Nov 2028--Jan 2029}
+    \timelinetext{20}{715}{timelineink}{34}{LR Legacy funds \& retirement}
+    \timelinebar{1055}{699}{640}{timelinepale}
+    \timelinemarker{1695}{715}
+    \timelinetext{1390}{742}{timelineink}{27}{LR-5/6: Dec 2029}
+    \timelinetext{20}{655}{timelinemuted}{27}{* GS-7 depends on progress, consensus readiness and sufficient migration notice.}
+    \put(20,620){\color{timelinegrid}\rule{1690pt}{2pt}}
+    \timelinetext{20}{580}{timelineink}{36}{\bfseries PROTECTION GOALS / what becomes protected}
+    % Availability and review dates do not assert completed protection.
+    \timelinetext{20}{520}{timelineink}{34}{\bfseries User funds}
+    \timelinetext{20}{483}{timelinemuted}{27}{WP3 + WP5 + WP6 + WP8; PN-10, WU-2/4}
+    \timelinetext{735}{520}{timelineink}{30}{Native PQ wallets and credentials: Mar--Apr 2028}
+    \timelinetext{735}{483}{timelinemuted}{27}{Script-held funds: from Jan--Apr 2027, subject to adoption.}
+    \timelinetext{20}{425}{timelineink}{34}{\bfseries Governance}
+    \timelinetext{20}{388}{timelinemuted}{27}{WP3 + WP4; GS-2/4/5, CP3}
+    \timelinetext{735}{425}{timelineink}{30}{Committee: Mar--Jun 2028; voting: by Oct 2028}
+    \timelinetext{735}{388}{timelinemuted}{27}{Cover voting and credential-change authority.}
+    \timelinetext{20}{330}{timelineink}{34}{\bfseries Block production}
+    \timelinetext{20}{293}{timelinemuted}{27}{WP3 + WP4; PN-1/6/10, GS-3/7, CP3}
+    \timelinetext{735}{330}{timelineink}{30}{SPO migration: by May 2029, depending on progress}
+    \timelinetext{735}{293}{timelinemuted}{27}{Requires consensus readiness and operator migration.}
+    \timelinetext{20}{235}{timelineink}{34}{\bfseries Verifiable chain history}
+    \timelinetext{20}{198}{timelinemuted}{27}{WP2 + WP3 + WP7; SE-7, PN-10, MI-2}
+    \timelinetext{735}{235}{timelineink}{30}{Anchor: each fork; PQ Mithril: Nov 2028--Jan 2029}
+    \timelinetext{735}{198}{timelinemuted}{27}{PQ certificates require compatible client software.}
+    \timelinetext{20}{140}{timelineink}{34}{\bfseries Applications}
+    \timelinetext{20}{103}{timelinemuted}{27}{WP3 + WP6 + WP8; SA-3/5/6}
+    \timelinetext{735}{140}{timelineink}{30}{Early scripts: Jan--Apr 2027; built-ins: Mar 2028--Jan 2029}
+    \timelinetext{735}{103}{timelinemuted}{27}{Protection follows adoption; review: Feb--May 2029.}
+    \timelinetext{20}{53}{timelinemuted}{27}{Bands and markers = conditional targets; readiness and adoption determine protection.}
+    \timelinetext{20}{12}{timelineink}{30}{Retirement: CP4 in Jun--Jul 2029 $\rightarrow$ notice $\rightarrow$ LR-5/LR-6 in Dec 2029 (approved scope).}
+    \timelinetext{20}{-30}{timelineink}{30}{Minimum mode: activation and usable migration in Q4 2027 at CP2-MinPQ.}
+    \timelinetext{20}{-72}{timelineink}{30}{CP2: one scoped activation review per technical release.}
+    \timelinetext{20}{-114}{timelineink}{30}{CP3-Full: one review; date depends on migration progress and evidence.}
+  \end{picture}%
+}
+\endgroup
