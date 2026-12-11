@@ -1,10 +1,9 @@
 # deltaq-header
 
-How much does a bigger block header slow down block propagation? This is
-the analytical half of the measurement task in
-[reports/PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §5 (research direction
-\#4), answered with the ΔQ method — the same method IOG used to set
-Praos's network parameters. Method and results are written up in
+How much does a bigger block header slow down block propagation? This
+experiment answers that question analytically with the ΔQ method, the
+same method IOG used to set Praos's network parameters. Method and results
+are written up in
 [PQ-HEADER-DIFFUSION.md](PQ-HEADER-DIFFUSION.md).
 
 ```
@@ -55,7 +54,7 @@ window and verify time as ordinary parameters.
 
 - Header size cost is a cliff, not a slope: every header that fits the
   first TCP flight spreads at today's speed to within +34 ms at p95
-  (< 1% of the 5 s budget). Both §2b candidates with the op-cert
+  (< 1% of the 5 s budget). Both measured KES candidates with the op-cert
   restructuring (2,938 B and 4,106 B before the VRF share) sit far
   below it.
 - The cliff is the TCP initial window: ~14.4 kB on a cold connection,
@@ -65,8 +64,7 @@ window and verify time as ordinary parameters.
   second cliff sits at 43.2 kB cold (two flights), and just past it p95
   exceeds the 5 s budget outright.
 - Subtracting the ML-DSA candidate's share from the 14.4 kB cliff
-  leaves ~10 kB for the VRF proof — the threshold §5 could only guess
-  at, now derived.
+  leaves a derived size budget of ~10 kB for the VRF proof.
 - Verification cost is noise at these sizes: the KES verify delta is
   +61 µs per hop, and even a +1 ms per hop VRF verify moves p95 by
   only ~3 ms.

@@ -290,7 +290,7 @@ cryptographic schemes.
 
 Further details on the methods and results are available in the
 [experiment documentation](https://github.com/input-output-hk/cardano-pq-explorations/tree/main/experiments/chain-growth) [@chain-growth].
-The accompanying [interactive calculator](https://vigilant-waddle-l62ejl3.pages.github.io/) [@growth-calculator]
+The accompanying [interactive calculator](https://input-output-hk.github.io/cardano-pq-explorations/) [@growth-calculator]
 allows readers to explore different PQ component sizes, Cardano size
 limits and historical traffic scenarios.
 

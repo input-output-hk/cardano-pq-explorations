@@ -39,7 +39,7 @@ Set `experiment_dir` to that copy's absolute path in each shell before
 changing into an upstream checkout:
 
 ```bash
-experiment_dir="$HOME/arc-post-quantum-explorations/experiments/leanvm-xmss-aggregation"
+experiment_dir="$HOME/cardano-pq-explorations/experiments/leanvm-xmss-aggregation"
 test -f "$experiment_dir/aggregation/leaf-rate.patch" || exit 1
 ```
 

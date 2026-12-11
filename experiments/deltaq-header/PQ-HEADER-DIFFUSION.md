@@ -1,29 +1,31 @@
 # Header diffusion under PQ sizes: a ΔQ analysis
 
-How much does a bigger block header slow down block propagation? This is
-the measurement task of [PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §5 (research direction
-\#4), answered here analytically with the ΔQ method — the same method IOG
-used to set Praos's network parameters. We start from IOG's published
-diffusion model, add our measured KES numbers from §2b, and compute the
-result exactly. Every number reproduces from
+How much does a bigger block header slow down block propagation? We
+answer analytically with the ΔQ method, the same method IOG used to set
+Praos's network parameters. We start from IOG's published diffusion model,
+add our measured key-evolving signature (KES) costs from the
+[KES benchmarks](../pq-kes/README.md), and compute the result exactly.
+Every number reproduces from
 `experiments/deltaq-header/deltaq.py` (plain Python, no dependencies).
 
 Summary: header size cost is a cliff, not a
 slope. Every header under ~14 kB propagates essentially as fast as
-today's — including both §2b candidates, which cost additional 5–8 milliseconds
-against a 5-second budget. Past ~14 kB the cost jumps by about 1.3 s at
+today's, including both measured KES candidates, which cost an additional
+5–8 milliseconds against a 5-second budget. Past ~14 kB the cost jumps by about 1.3 s at
 once. The cliff sits at a TCP constant (the initial congestion window),
 and subtracting our header share from it yields a size budget of ~10 kB
-for the VRF proof — the threshold §5 had only guessed at.
+for the VRF proof.
 
 ## 1. The question
 
 Praos is only secure if a new block reaches most of the network well
 before the next block is due. On mainnet the target is ~5 s for a block
 to reach 95% of stake. Today's header is ~870 B. The PQ replacements make
-it bigger: with the §2b KES candidates and the op-cert restructuring, the header size becomes ~3–4 kB and the VRF proof adds an external unknown of 5–20 kB on top.
+it bigger: with the measured KES candidates and the op-cert restructuring,
+the header size becomes ~3–4 kB and the VRF proof adds an external unknown
+of 5–20 kB on top.
 The question is what each of these sizes costs in propagation time. We
-compute the cost for each size §5 names (2.5, 5, 10, 20, 30 kB) and for
+compute the cost for a range of header sizes (2.5, 5, 10, 20, 30 kB) and for
 the two concrete candidates.
 
 ## 2. Method
@@ -161,15 +163,15 @@ in p95 against today's header.
 | header | label | mean | p95 | p99 | worst path | Δp95 | p95 of 5 s |
 |---|---|---|---|---|---|---|---|
 | 870 B | today (Conway header) | 1.833 s | 2.896 s | 3.388 s | 5.340 s | — | 57.9% |
-| 2,500 B | size named in §5 | 1.838 s | 2.900 s | 3.393 s | 5.345 s | +0.004 s | 58.0% |
+| 2,500 B | header-size scenario | 1.838 s | 2.900 s | 3.393 s | 5.345 s | +0.004 s | 58.0% |
 | 2,938 B | non-VRF share, LMS W=4 | 1.839 s | 2.901 s | 3.395 s | 5.347 s | +0.005 s | 58.0% |
 | 4,106 B | non-VRF share, ML-DSA-44 | 1.842 s | 2.904 s | 3.399 s | 5.351 s | +0.008 s | 58.1% |
-| 5,000 B | size named in §5 | 1.844 s | 2.906 s | 3.401 s | 5.353 s | +0.010 s | 58.1% |
-| 10,000 B | size named in §5 | 1.857 s | 2.918 s | 3.417 s | 5.369 s | +0.022 s | 58.4% |
+| 5,000 B | header-size scenario | 1.844 s | 2.906 s | 3.401 s | 5.353 s | +0.010 s | 58.1% |
+| 10,000 B | header-size scenario | 1.857 s | 2.918 s | 3.417 s | 5.369 s | +0.022 s | 58.4% |
 | 14,400 B | cold first-flight boundary | 1.868 s | 2.930 s | 3.432 s | 5.384 s | +0.034 s | 58.6% |
 | 16,000 B | just past the boundary | 2.605 s | 4.154 s | 4.863 s | 7.533 s | +1.258 s | 83.1% |
-| 20,000 B | size named in §5 | 2.615 s | 4.166 s | 4.874 s | 7.545 s | +1.270 s | 83.3% |
-| 30,000 B | size named in §5 | 2.640 s | 4.195 s | 4.906 s | 7.577 s | +1.299 s | 83.9% |
+| 20,000 B | header-size scenario | 2.615 s | 4.166 s | 4.874 s | 7.545 s | +1.270 s | 83.3% |
+| 30,000 B | header-size scenario | 2.640 s | 4.195 s | 4.906 s | 7.577 s | +1.299 s | 83.9% |
 | 43,200 B | cold two-flight boundary | 2.674 s | 4.233 s | 4.949 s | 7.620 s | +1.337 s | 84.7% |
 | 45,000 B | just past the two-flight boundary | 3.411 s | 5.599 s | 6.581 s | 9.769 s | +2.703 s | 112.0% |
 
@@ -190,18 +192,17 @@ trip per hop, and another 1.37 s at p95. That second jump lands at 112%
 of the budget: a header past the second cliff misses the 5 s target
 outright, on this model's cold paths.
 
-Under the warm window the first cliff moves to 32 kB — past every size
-§5 names, so even a 30 kB header then costs only +78 ms at p95. The two
-largest rows sit beyond 32 kB even warm, and pay the familiar two-flight
+Under the warm window the first cliff moves to 32 kB, past the 2.5–30 kB
+scenario range, so even a 30 kB header then costs only +78 ms at p95. The
+two largest rows sit beyond 32 kB even warm, and pay the familiar two-flight
 price (+1.34 s at p95). But warm is an assumption about how every
 relay's operating system is tuned, not about the protocol (§3.6).
 
 ### 3.2 The candidates
 
-The two §2b KES candidates with the op-cert restructuring — the migration
-plan's actual proposal — are the 2,938 B and 4,106 B rows. They cost +5
-and +8 ms at p95. That is noise: diffusion cannot tell the two apart,
-so the KES choice can be made purely on the §2b criteria (assumptions,
+The two measured KES candidates with the op-cert restructuring are the
+2,938 B and 4,106 B rows. They cost +5 and +8 ms at p95. That is noise: diffusion cannot tell the two apart,
+so the KES choice can be made purely on the KES criteria (assumptions,
 signer state, boundary cost). It also settles the LMS W = 8 fallback,
 whose only purpose was to buy a smaller header at the price of slower
 verification: everything on the plateau costs the same, so the fallback
@@ -212,13 +213,12 @@ buys nothing with respect to diffusion time (still might be valuable to save blo
 The distance from our header share to the cliff is the room left for the
 VRF. On the cold window: 14,400 − 4,106 = **10.3 kB** on top of the
 ML-DSA-44 candidate (11.5 kB on the LMS one) for VRF key, output and
-proof together. This derives the ~10 kB threshold that §5 option 2 could
-only state as folklore: it is the initial congestion window minus our
-share. The message to the VRF track is correspondingly simple: a proof
-that keeps the whole header under ~14 kB costs nothing measurable; one
+proof together. The ~10 kB threshold is the initial congestion window
+minus our header share. The message to the VRF track is correspondingly
+simple: a proof that keeps the whole header under ~14 kB costs nothing measurable; one
 that lands it at 16–30 kB costs ~25 percentage points of the diffusion
-budget on cold paths; only past that is the header split of option 2
-worth its complexity.
+budget on cold paths; only past that is splitting the header worth its
+complexity.
 
 ### 3.4 Header wavefront (diffusion pipelining)
 
@@ -293,21 +293,22 @@ headroom: design to the cold window, keep warm as margin.
 
 ## 5. What this settles
 
-§5 ranked three options; this analysis prices them. Option 1 (shrink
-what we own) puts both candidates on the flat plateau at +5–8 ms, so
-nothing more drastic is justified unless the VRF proof alone exceeds
+This analysis evaluates three options. Option 1 (reduce the KES and
+op-cert contribution to the header) puts both candidates on the flat
+plateau at +5–8 ms, so nothing more drastic is justified unless the VRF
+proof alone exceeds
 ~10 kB. Option 2 (split the header) now has a derived trigger instead of
 a guessed one. Option 3 (slow the chain down) has no case on this
 evidence: even the 30 kB drop-in stays inside the budget at p95, though
-at 84% of it — margin §5 was right to call unacceptable. The §2b KES
-recommendation stands, now propagation-priced: take either candidate,
-drop the W = 8 fallback, and spend the freed attention on the VRF proof
-size — the only term that can still push the header over the cliff.
+at 84% of it, leaving little margin. The KES recommendation follows from
+the measured propagation costs: take either candidate, drop the W = 8
+fallback, and focus on the VRF proof size, the only term that can still
+push the header over the cliff.
 
 ## References
 
-- [PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §2b (KES candidates, measured), §5 (header
-  budget, options), research direction #4.
+- [D2.2 assessment](../../reports/source/d2.2-cardano-assessement/report.md):
+  storage growth, certificate reuse and measured block diffusion.
 - `experiments/deltaq-header/deltaq.py` — the model; `experiments/pq-kes/`
   — the measured KES sizes and verify times.
 - Leios ΔQ models: [ouroboros-leios/delta_q/models.txt](https://github.com/input-output-hk/ouroboros-leios/blob/main/delta_q/models.txt)

@@ -14,9 +14,8 @@ Two ways of counting the body leg are reported:
         (initcwnd 10), one full round trip per extra flight, plus
         serialization of the body bytes at --bw-mbps.
 
-Sizes are the mainnet body-size quantiles measured in
-docs/research_notes/benchmarks/infrastructure.md section 1.9, plus the
-TCP-window boundaries and the protocol maximum.
+Sizes include the measured mainnet body-size quantiles listed in SIZES
+below, plus the TCP-window boundaries and the protocol maximum.
 
 Run:  python body_size_deltaq.py [--bw-mbps 10]
 """

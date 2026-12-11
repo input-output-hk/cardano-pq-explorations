@@ -32,7 +32,7 @@ onto the benchmark machine first. Run the following in Bash, adjusting
 `experiment_dir` to its location. `lazer_dir` must name a new directory.
 
 ```bash
-experiment_dir="$HOME/arc-post-quantum-explorations/experiments/lazer-falcon-aggregation"
+experiment_dir="$HOME/cardano-pq-explorations/experiments/lazer-falcon-aggregation"
 lazer_dir="$HOME/lazer-main"
 test -f "$experiment_dir/bench_falcon_single.c" || exit
 lscpu

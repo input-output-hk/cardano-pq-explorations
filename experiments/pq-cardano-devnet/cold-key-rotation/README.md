@@ -1,8 +1,8 @@
 # Cold-key rotation
 
-Tests the [migration CIP](../../../reports/pq-migration-cip/CIP.md)'s
-permanent cold-key rotation proposal: pools replace their cold keys while
-keeping their pool IDs and delegations. The default scenario rotates one
+Tests permanent cold-key rotation for the
+[migration CIP](https://github.com/dkaidalov/CIPs/tree/pq-migration-cip/CIP-%3F%3F%3F%3F):
+pools replace their cold keys while keeping their pool IDs and delegations. The default scenario rotates one
 pool from Ed25519 to ML-DSA-44, then to another ML-DSA key, alongside
 Ed25519 producers.
 

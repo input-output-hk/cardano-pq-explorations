@@ -18,9 +18,9 @@ the cold key's signature, and it rides in every block header today,
 about 105 B with Ed25519. With a post-quantum cold key the signature
 alone grows to 2.4 kB (ML-DSA-44) or 7.9 kB (SLH-DSA-128s), so repeating
 the certificate in every header would add more bytes than the PQ KES
-signature itself; carrying it only in the block that introduces it, as
-proposed in [PQ-PRAOS.md](../../../reports/PQ-PRAOS.md) §5, is the largest
-header saving available, and its value depends on how often the
+signature itself. Carrying it only in the block that introduces it, as
+examined in the [D2.2 assessment](../../../reports/source/d2.2-cardano-assessement/report.md),
+is the largest header saving available, and its value depends on how often the
 certificate actually changes. A certificate is valid for 62 KES periods of
 36 hours, 93 days, after its start period, so a pool must present a new
 certificate at least that often. The counter is only loosely checked:

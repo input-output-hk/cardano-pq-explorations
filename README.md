@@ -1,4 +1,4 @@
-# cardano-pq-explorations
+# Cardano Post-Quantum Explorations
 
 Research reports and experiments, focused on migrating Cardano to quantum-safe cryptography.
 
@@ -7,7 +7,7 @@ post-quantum migration, with technical reports, prototypes, and benchmarks
 examining possible approaches and their trade-offs. The work is ongoing
 and will evolve as the research develops.
 
-> **Important Disclaimer & Acceptance of Risk**
+> **⚠️ Important Disclaimer & Acceptance of Risk**
 >
 > This is a proof-of-concept implementation that has not undergone security auditing. This code is provided "as is" for research and educational purposes only. It has not been subjected to a formal security review or audit and may contain vulnerabilities. **Do not use this code in production systems or any environment where security is critical without conducting your own thorough security assessment.** By using this code, you acknowledge and accept all associated risks, and our company disclaims any liability for damages or losses.
 
@@ -16,7 +16,7 @@ and will evolve as the research develops.
 - **[reports/pdf/](reports/pdf/)**: public PDF reports.
 - **[reports/source/](reports/source/)**: report sources, figures, and build instructions.
 - **[experiments/](experiments/)**: prototypes and benchmarks.
-- **[tools/](tools/)**: interactive tools, including the [PQ chain growth calculator](tools/pq-growth-calculator/).
+- **[tools/](tools/)**: interactive tools, including the [PQ chain growth calculator](https://input-output-hk.github.io/cardano-pq-explorations/).
 - **[external/](external/)**: pinned dependency forks used by the experiments, included as Git submodules.
 
 ## Scope

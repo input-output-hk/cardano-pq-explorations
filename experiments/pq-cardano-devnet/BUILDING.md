@@ -1,8 +1,7 @@
 # Build prerequisites
 
-The devnet can be built on Linux without this repository's development
-container. The commands below target Debian/Ubuntu. Other distributions
-need equivalent packages. Use GHC 9.6.7 and cabal-install 3.14.1.0, matching
+The commands below build the devnet on Debian/Ubuntu Linux. Other
+distributions need equivalent packages. Use GHC 9.6.7 and cabal-install 3.14.1.0, matching
 the tested build.
 
 ## System packages
@@ -45,8 +44,8 @@ stdout, so it does not need a running systemd service.
 
 Cardano also requires IOG's libsodium fork, secp256k1 and blst. Distribution
 libsodium is not a substitute: the fork provides the VRF functions used by
-Cardano. The following installs the same source versions selected by the
-[container Dockerfile](../../.devcontainer/Dockerfile), under `/usr/local`.
+Cardano. The following commands install the versions used for the tested
+build.
 Run once on a build machine that does not already provide these libraries.
 Use an empty build directory of your choice:
 
@@ -117,11 +116,8 @@ binary are required. Cabal fetches the source revisions pinned by the node
 project; internet access to GitHub, Hackage and the Cardano Haskell Packages
 index is required on a fresh machine.
 
-## Development container
+## Local library settings
 
-The [Dockerfile](../../.devcontainer/Dockerfile) installs the native
-libraries and Haskell tools. Rebuild the image after changing its package
-list; editing the Dockerfile does not install packages into a running
-container. Keep machine-specific library overrides out of the variant
-files. With Snappy installed as a system package, no Snappy-specific
+Keep machine-specific library overrides out of the variant files. With
+Snappy installed as a system package, no Snappy-specific
 `extra-lib-dirs`, `extra-include-dirs` or `LD_LIBRARY_PATH` is needed.

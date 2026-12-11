@@ -134,12 +134,11 @@ manifests under `data/survey/` record the inputs and checksums.
 | transactions with a bootstrap witness | 2.7% | 4.7% |
 | transactions running a script | 33.9% | 29.5% |
 
-Signatures are a smaller part of a transaction than the earlier
-100-block sample in
-[infrastructure.md](../../../docs/research_notes/benchmarks/infrastructure.md)
-§1.8 suggested (19.7% vkey, 1.56 per transaction). That sample was 100
-consecutive blocks of one afternoon. The largest part of the witness
-set today is Plutus scripts carried inline, 16.4 of its 37.5 points.
+The broader survey estimates a lower signature share than the earlier
+sample of 100 consecutive blocks, which found that vkey witnesses accounted
+for 19.7% of transaction bytes, with 1.56 witnesses per transaction.
+The largest part of the witness set today is Plutus scripts
+carried inline, 16.4 of its 37.5 points.
 
 How many signatures a transaction carries, recent epochs:
 

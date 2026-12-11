@@ -1,0 +1,9 @@
+# Keep LF line endings in working trees on all platforms (overrides
+# any local core.autocrlf). aiken/python/markdown all handle LF fine
+# on Windows; CRLF checkouts have caused tooling noise (phantom diffs,
+# "LF will be replaced by CRLF" warnings).
+* text=auto eol=lf
+
+# Windows scripts that genuinely need CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf

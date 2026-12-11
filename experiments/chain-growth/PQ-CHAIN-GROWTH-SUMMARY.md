@@ -24,10 +24,10 @@ block, and transactions that may no longer fit today's size limits.
 Before choosing schemes we wanted the actual numbers: how large each
 component is today, how much traffic mainnet carries, and what happens
 to chain growth and to the size limits when each component is inflated
-to post-quantum size. The candidate sizes come from
-[PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §5 for the header and from the
-measured KES prototypes in [pq-kes](../pq-kes/); the transaction results
-feed [PQ-TRANSACTIONS.md](../../reports/PQ-TRANSACTIONS.md).
+to post-quantum size. The header scenarios are listed in
+[PQ-HEADER-GROWTH.md](header-growth/PQ-HEADER-GROWTH.md), using measured
+KES sizes from [pq-kes](../pq-kes/). The header and transaction results
+are discussed in the [D2.2 assessment](../../reports/source/d2.2-cardano-assessement/report.md).
 
 ## How the chain grows today
 
@@ -107,9 +107,10 @@ post-quantum cold key inflates: key plus signature is 3.7 kB for
 ML-DSA-44 (1,312 B and 2,420 B) and 7.9 kB for SLH-DSA-128s (32 B and
 7,856 B). Repeating it in every header would be the largest single
 header cost after the VRF proof.
-[PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §5 proposes carrying it only in
-the block that introduces a new hot key. The saving depends on how often
-pools actually change certificates; a certificate expires after 93 days,
+The [D2.2 assessment](../../reports/source/d2.2-cardano-assessement/report.md)
+examines carrying it only in the block that introduces a new hot key. The
+saving depends on how often pools actually change certificates; a
+certificate expires after 93 days,
 so at least that often.
 
 We counted certificate changes in every mainnet block from 2025-01-01
@@ -127,8 +128,8 @@ About 0.38% of headers, one in 260, carry a new certificate.
 Carrying the certificate only on change removes over 99% of its bytes,
 about 15 B per header on average, so the op cert drops out of the header
 budget whatever the cold-key scheme. The other headers then identify
-the pool by a hash or counter reference instead of the full key, as
-[PQ-PRAOS.md](../../reports/PQ-PRAOS.md) §5 proposes.
+the pool by a hash or counter reference instead of the full key. The
+[devnet prototype](../pq-cardano-devnet/README.md) implements certificate reuse.
 
 A side finding matters for KES design rather than for growth:
 117 pools (7.3%), producing 10.9% of blocks, kept one KES key past the

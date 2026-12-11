@@ -5,7 +5,7 @@ time? These simulations sit between the
 [mainnet analysis](../mainnet-block-propagation/README.md) and the
 [dozen-devnet measurements](../pq-cardano-devnet/README.md#results): they
 let us vary block sizes on larger networks under controlled conditions.
-They support the migration analysis in [PQ-PRAOS](../../reports/PQ-PRAOS.md).
+The results are discussed in the [D2.2 assessment](../../reports/source/d2.2-cardano-assessement/report.md).
 
 ## What it is
 
