@@ -1,0 +1,38 @@
+# Run from this directory using the command in README.md.
+# Pandoc writes generated LaTeX to a temporary directory when producing PDF.
+from: markdown
+to: latex
+standalone: true
+input-files:
+  - report.md
+output-file: build/d1.1-primitives.pdf
+template: template.tex
+pdf-engine: lualatex
+# Section numbers are written explicitly in report.md.
+number-sections: false
+table-of-contents: true
+toc-depth: 2
+citeproc: false
+filters:
+  - pdf-links.lua
+  - table-layout.lua
+resource-path:
+  - .
+  - figures
+# References are ordinary Markdown in report.md; no generated bibliography.
+# Title, author, date and abstract live in report.md's metadata.
+metadata:
+  lang: en-GB
+variables:
+  documentclass: article
+  papersize: a4
+  fontsize: 12pt
+  geometry:
+    - margin=25mm
+    - headheight=16pt
+  colorlinks: true
+  linkcolor: black
+  citecolor: black
+  urlcolor: black
+  linestretch: 1.05
+  header-left: D1.1 | Post-quantum primitives for Cardano
