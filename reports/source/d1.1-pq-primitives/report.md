@@ -935,9 +935,12 @@ Lemur's figures are taken from its paper [[Lemur]]. Peak RAM is the maximum memo
 | Aerie with Falcon-512   | Common salt           |   1,000 | AWS r7i.8xlarge       |          61.88 KiB |     277.9 (16 threads) |         9.4 |    214.6 MiB |
 | Lemur [[Lemur]]         | $2^{20}$ steps        |   1,024 | AMD Ryzen AI 9 HX 370 |          185.5 KiB |     1,160 (24 threads) |          15 | Not reported |
 
-Table: Measured and published signature aggregation costs for about 1,000 signers.
+Table: Signature aggregation costs for about 1,000 signers.
+For the leanXMSS benchmark, we activated 16 signing indices per key (instead of 8,294,400 indices), which does not affect the signature verification and the aggregation
+circuit because they check the same 32-level Merkle path for each signature.
 
-leanXMSS and leanSPHINCS first generate two leaf proofs, each covering 500 signatures, and then a final root proof that verifies both leaf proofs. The proving times sum the generation times of all three proofs, each generated using 32 threads. Verification checks the final proof. The leanXMSS configuration
+leanXMSS and leanSPHINCS first generate two leaf proofs, each covering 500 signatures, and then a final root proof that verifies both leaf proofs. The proving times sum the generation times of all three proofs, each generated using 32 threads. Verification checks the final proof.
+The leanXMSS configuration
 uses Reed-Solomon rates of 1/4 for the leaf proofs and 1/16 for the root.
 The leanSPHINCS configuration uses 1/2 and 1/16, respectively. These rates
 control the trade-off between proof size and proving cost.
