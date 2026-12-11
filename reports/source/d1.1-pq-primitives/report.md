@@ -174,12 +174,12 @@ processor instructions to accelerate SHA-256. The hardware support for SHA-NI is
 on modern x86 processors. Aggregation benchmarks use an AWS
 r7i.8xlarge instance with 32 vCPUs and 256 GiB of memory. All the implementation and benchmark details can be found in [experiments directory](../../../experiments).
 
-| Prototype area        | What we evaluated                                                                                             | Experiments                                                                                                                                                                                                                                        | Benchmark machine          |
-| :-------------------- | :------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------- |
-| Native signatures     | Verification key and signature sizes; signing and verification times for lattice-based and hash-based schemes | [native-signatures](../../../experiments/native-signatures/README.md), [pq-sphincs](../../../experiments/pq-sphincs/README.md)                                                                                                                           | Intel Core i7-1260P laptop |
-| Plutus verification   | CPU and memory execution budgets for hash-based verifiers and modified lattice-based verifiers                | [hash-sigs-plutus](../../../experiments/hash-sigs-plutus/README.md), [falcon-plutus](../../../experiments/falcon-plutus/README.md), [mldsa-plutus](../../../experiments/mldsa-plutus/README.md)                                                             | Plutus execution units     |
-| KES constructions     | Signature sizes; costs of signing, verification, key generation and key evolution                             | [pq-kes](../../../experiments/pq-kes/README.md)                                                                                                                                                                                                       | Intel Core i7-1260P laptop |
-| Signature aggregation | Aggregate proof sizes, proving and verification times, and memory usage                                       | [leanvm-xmss-aggregation](../../../experiments/leanvm-xmss-aggregation/README.md), [lazer-falcon-aggregation](../../../experiments/lazer-falcon-aggregation/README.md), [aerie-falcon-aggregation](../../../experiments/aerie-falcon-aggregation/README.md) | AWS r7i.8xlarge            |
+| Prototype area        | What we evaluated                                                                                             | Experiments                                                                                                                                                                                                                   | Benchmark machine          |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------- |
+| Native signatures     | Verification key and signature sizes; signing and verification times for lattice-based and hash-based schemes | [native-signatures](../../../experiments/native-signatures), [pq-sphincs](../../../experiments/pq-sphincs)                                                                                                                    | Intel Core i7-1260P laptop |
+| Plutus verification   | CPU and memory execution budgets for hash-based verifiers and modified lattice-based verifiers                | [hash-sigs-plutus](../../../experiments/hash-sigs-plutus), [falcon-plutus](../../../experiments/falcon-plutus), [mldsa-plutus](../../../experiments/mldsa-plutus)                                                             | Plutus execution units     |
+| KES constructions     | Signature sizes; costs of signing, verification, key generation and key evolution                             | [pq-kes](../../../experiments/pq-kes)                                                                                                                                                                                         | Intel Core i7-1260P laptop |
+| Signature aggregation | Aggregate proof sizes, proving and verification times, and memory usage                                       | [leanvm-xmss-aggregation](../../../experiments/leanvm-xmss-aggregation), [lazer-falcon-aggregation](../../../experiments/lazer-falcon-aggregation), [aerie-falcon-aggregation](../../../experiments/aerie-falcon-aggregation) | AWS r7i.8xlarge            |
 
 Table: Prototype and benchmark overview.
 
@@ -221,7 +221,7 @@ the suitability of all the schemes for these applications.
 
 The table below compares lattice-based and hash-based schemes by security level, verification key and signature sizes, signing and verification times, and signing-state requirements. Ed25519
 provides the current Cardano baseline [[Shelley]]. The combined column sums the verification key and signature sizes, which together account for most of a Cardano key witness.
-For more benchmark details and timings, see our [native-signatures](../../../experiments/native-signatures/README.md) and [pq-sphincs](../../../experiments/pq-sphincs/README.md) experiments.
+For more benchmark details and timings, see our [native-signatures](../../../experiments/native-signatures) and [pq-sphincs](../../../experiments/pq-sphincs) experiments.
 
 | Scheme and parameters                   | Family               | Signing state | NIST security category | Verification key (Byte) | Signature (Byte) | Combined (Byte) | Sign (ms) | Verify (ms) |
 | :-------------------------------------- | :------------------- | :------------ | ---------------------: | ----------------------: | ---------------: | --------------: | --------: | ----------: |
@@ -244,7 +244,7 @@ sets approved by NIST SP 800-208. Falcon was selected for standardisation
 as FN-DSA, whose standard was not final at the time of writing
 [[FNDSAPlan]; [IR8547]]. Security categories follow NIST IR 8547, Table 3; Falcon’s categories are its submitted security targets [[IR8547]; [FalconSpec]].
 
-For comparison, we measured Squirrels-V [[Squirrels]], an unstructured-lattice signature scheme targeting NIST category 5. Its verification key is 2,786,580 bytes, and signature size is around 1,883 bytes on average. In our [Squirrels-V benchmark](../../../experiments/native-signatures/README.md#squirrels-v-results), signing took 8.336 ms, and verification took 0.328 ms (including public-key decoding).
+For comparison, we measured Squirrels-V [[Squirrels]], an unstructured-lattice signature scheme targeting NIST category 5. Its verification key is 2,786,580 bytes, and signature size is around 1,883 bytes on average. In our [Squirrels-V benchmark](../../../experiments/native-signatures#squirrels-v-results), signing took 8.336 ms, and verification took 0.328 ms (including public-key decoding).
 
 ### 3.2.2 Optimised stateless hash-based variants and benchmarks
 
@@ -252,7 +252,7 @@ The standardised SLH-DSA defines a signing budget of $2^{64}$ signatures, far be
 Recent research on target-sum grinding [[SPHINCS+C]] and forced pruning [[PORS+FP]] further reduces signature size by introducing
 counter grinding, i.e., the signer retries with different counter values until the hash output meets the required conditions.
 
-Our [pq-sphincs](../../../experiments/pq-sphincs/README.md) prototype
+Our [pq-sphincs](../../../experiments/pq-sphincs) prototype
 compares the SLH-DSA baseline with reduced budget parameter sets from
 [[FD24]], and with SPHINCS+C and PORS+FP variants.
 These research variants are neither standardised nor on a standardisation track.
@@ -353,7 +353,7 @@ Hash-based signatures can be verified using existing hash and bytestring
 operations from Plutus V3. We prototyped SLH-DSA-SHA2-128s and several
 reduced-budget and compressed variants, alongside
 LM-OTS, WOTS+, LMS and XMSS to compare their signature sizes and
-verification costs in our [hash-sigs-plutus](../../../experiments/hash-sigs-plutus/README.md) experiment.
+verification costs in our [hash-sigs-plutus](../../../experiments/hash-sigs-plutus) experiment.
 
 The SLH-DSA, LMS and XMSS specifications include SHA-256-based variants that can use the existing Plutus SHA-256 builtin. FIPS 205 and RFC 8391 also
 define SHAKE-based variants, but none of these standards defines
@@ -437,7 +437,7 @@ Builtins for these operations could reduce the costs within the signature
 verification logic in Plutus. Candidate operations for builtins include
 decoding packed coefficients and processing coefficient arrays, which
 account for much of the execution budget. Polynomial multiplication is
-already relatively cheap in our [Falcon](../../../experiments/falcon-plutus/README.md) and [ML-DSA](../../../experiments/mldsa-plutus/README.md) prototypes.
+already relatively cheap in our [Falcon](../../../experiments/falcon-plutus) and [ML-DSA](../../../experiments/mldsa-plutus) prototypes.
 
 Additional builtin support, through component or full signature-verification
 builtins, is most needed for lattice-based schemes, whose measured script
@@ -641,7 +641,7 @@ Our cached slot-XMSS uses a single-tree for each KES period. It retains the publ
 
 ## 6.3 Benchmarks and assessment
 
-Our [pq-kes](../../../experiments/pq-kes/README.md) experiment evaluates and compares the full KES signatures, including the period signature, verification key and the Merkle authentication path.
+Our [pq-kes](../../../experiments/pq-kes) experiment evaluates and compares the full KES signatures, including the period signature, verification key and the Merkle authentication path.
 The Ed25519 baseline
 uses `Sum6`, while the post-quantum candidates use `HashedCompactSum6`, all over
 64 periods. The SLH-DSA rows use a signing budget
@@ -840,7 +840,7 @@ Leios signature aggregation could use common-salt mode to reduce aggregate size.
 
 LaBRADOR is a general-purpose lattice-based proof system with compact
 proofs and linear-time verification. Aardal et al. [[AABKT24]] use it to
-aggregate Falcon-512 signatures. Our [experiment](../../../experiments/lazer-falcon-aggregation/README.md) evaluates the Falcon aggregation implementation from
+aggregate Falcon-512 signatures. Our [experiment](../../../experiments/lazer-falcon-aggregation) evaluates the Falcon aggregation implementation from
 IBM's [LaZer library](https://github.com/lazer-crypto/lazer). It uses LaBRADOR to prove Falcon's verification equation
 and enforce its combined norm bound, which limits the size of the
 signature components. We add the common-salt mode to the aggregation demo to reduce the final aggregate size. The security of this
@@ -919,9 +919,9 @@ We compare aggregation of 1,000 signatures, which is close to the 900-member com
 
 ### 8.3.1 Aggregation costs
 
-Our [leanVM](../../../experiments/leanvm-xmss-aggregation/README.md),
-[LaZer](../../../experiments/lazer-falcon-aggregation/README.md) and
-[Aerie](../../../experiments/aerie-falcon-aggregation/README.md) benchmarks
+Our [leanVM](../../../experiments/leanvm-xmss-aggregation),
+[LaZer](../../../experiments/lazer-falcon-aggregation) and
+[Aerie](../../../experiments/aerie-falcon-aggregation) benchmarks
 use an AWS r7i.8xlarge instance with 32 vCPUs and 256 GiB of memory.
 Lemur's figures are taken from its paper [[Lemur]]. Peak RAM is the maximum memory usage recorded across the benchmark processes.
 
