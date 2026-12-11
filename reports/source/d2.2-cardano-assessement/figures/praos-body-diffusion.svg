@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="430" viewBox="0 0 800 430" role="img" aria-labelledby="title desc">
+<title id="title">Praos block arrival by body size</title>
+<desc id="desc">Median per-block p95 receipt time from block generation, with an 870-byte header. v2: 0 kB, 1007 ms, 2 kB, 1011 ms, 5 kB, 1017 ms, 10 kB, 1026 ms, 20 kB, 1427 ms, 40 kB, 1444 ms, 64 kB, 1832 ms, 90 kB, 1850 ms; v3: 0 kB, 1718 ms, 2 kB, 1720 ms, 5 kB, 1722 ms, 10 kB, 1727 ms, 20 kB, 2398 ms, 40 kB, 2414 ms, 64 kB, 3040 ms, 90 kB, 3079 ms; v4: 0 kB, 244 ms, 2 kB, 244 ms, 5 kB, 246 ms, 10 kB, 254 ms, 20 kB, 370 ms, 40 kB, 469 ms, 64 kB, 716 ms, 90 kB, 838 ms.</desc>
+<rect width="800" height="430" fill="white"/>
+<text x="100" y="25" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#243444">Block arrival time (p95)</text>
+<polyline points="100,340.0 760,340.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="345.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">0 ms</text>
+<polyline points="100,300.0 760,300.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="305.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">500 ms</text>
+<polyline points="100,260.0 760,260.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="265.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">1,000 ms</text>
+<polyline points="100,220.0 760,220.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="225.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">1,500 ms</text>
+<polyline points="100,180.0 760,180.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="185.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">2,000 ms</text>
+<polyline points="100,140.0 760,140.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="145.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">2,500 ms</text>
+<polyline points="100,100.0 760,100.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="105.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">3,000 ms</text>
+<polyline points="100,60.0 760,60.0" fill="none" stroke="#DCE2E7" stroke-width="1"/>
+<text x="88" y="65.0" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243444">3,500 ms</text>
+<text x="100.0" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">0 kB</text>
+<text x="173.33333333333331" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">10 kB</text>
+<text x="246.66666666666666" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">20 kB</text>
+<text x="320.0" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">30 kB</text>
+<text x="393.3333333333333" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">40 kB</text>
+<text x="466.6666666666667" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">50 kB</text>
+<text x="540.0" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">60 kB</text>
+<text x="613.3333333333334" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">70 kB</text>
+<text x="686.6666666666666" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">80 kB</text>
+<text x="760.0" y="365" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#243444">90 kB</text>
+<text x="430" y="405" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#243444">Block body size</text>
+<polyline points="100.0,259.416 114.66666666666667,259.12800000000004 136.66666666666666,258.632 173.33333333333331,257.904 246.66666666666666,225.824 393.3333333333333,224.51999999999998 569.3333333333333,193.432 760.0,192.04" fill="none" stroke="#315B7D" stroke-width="2.3"/>
+<circle cx="100.0" cy="259.416" r="3.5" fill="#315B7D"/>
+<circle cx="114.66666666666667" cy="259.12800000000004" r="3.5" fill="#315B7D"/>
+<circle cx="136.66666666666666" cy="258.632" r="3.5" fill="#315B7D"/>
+<circle cx="173.33333333333331" cy="257.904" r="3.5" fill="#315B7D"/>
+<circle cx="246.66666666666666" cy="225.824" r="3.5" fill="#315B7D"/>
+<circle cx="393.3333333333333" cy="224.51999999999998" r="3.5" fill="#315B7D"/>
+<circle cx="569.3333333333333" cy="193.432" r="3.5" fill="#315B7D"/>
+<circle cx="760.0" cy="192.04" r="3.5" fill="#315B7D"/>
+<polyline points="520,20 548,20" fill="none" stroke="#315B7D" stroke-width="2.3"/>
+<text x="556" y="25" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#315B7D">v2</text>
+<polyline points="100.0,202.552 114.66666666666667,202.416 136.66666666666666,202.216 173.33333333333331,201.84 246.66666666666666,148.16799999999998 393.3333333333333,146.872 569.3333333333333,96.79999999999998 760.0,93.66399999999996" fill="none" stroke="#B35A26" stroke-width="2.3" stroke-dasharray="7 4"/>
+<rect x="96.5" y="199.052" width="7" height="7" fill="#B35A26"/>
+<rect x="111.16666666666667" y="198.916" width="7" height="7" fill="#B35A26"/>
+<rect x="133.16666666666666" y="198.716" width="7" height="7" fill="#B35A26"/>
+<rect x="169.83333333333331" y="198.34" width="7" height="7" fill="#B35A26"/>
+<rect x="243.16666666666666" y="144.66799999999998" width="7" height="7" fill="#B35A26"/>
+<rect x="389.8333333333333" y="143.372" width="7" height="7" fill="#B35A26"/>
+<rect x="565.8333333333333" y="93.29999999999998" width="7" height="7" fill="#B35A26"/>
+<rect x="756.5" y="90.16399999999996" width="7" height="7" fill="#B35A26"/>
+<polyline points="604,20 632,20" fill="none" stroke="#B35A26" stroke-width="2.3" stroke-dasharray="7 4"/>
+<text x="640" y="25" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#B35A26">v3</text>
+<polyline points="100.0,320.456 114.66666666666667,320.464 136.66666666666666,320.296 173.33333333333331,319.68 246.66666666666666,310.384 393.3333333333333,302.448 569.3333333333333,282.736 760.0,272.99199999999996" fill="none" stroke="#387861" stroke-width="2.3"/>
+<polygon points="100.0,316.456 96.0,323.456 104.0,323.456" fill="#387861"/>
+<polygon points="114.66666666666667,316.464 110.66666666666667,323.464 118.66666666666667,323.464" fill="#387861"/>
+<polygon points="136.66666666666666,316.296 132.66666666666666,323.296 140.66666666666666,323.296" fill="#387861"/>
+<polygon points="173.33333333333331,315.68 169.33333333333331,322.68 177.33333333333331,322.68" fill="#387861"/>
+<polygon points="246.66666666666666,306.384 242.66666666666666,313.384 250.66666666666666,313.384" fill="#387861"/>
+<polygon points="393.3333333333333,298.448 389.3333333333333,305.448 397.3333333333333,305.448" fill="#387861"/>
+<polygon points="569.3333333333333,278.736 565.3333333333333,285.736 573.3333333333333,285.736" fill="#387861"/>
+<polygon points="760.0,268.99199999999996 756.0,275.99199999999996 764.0,275.99199999999996" fill="#387861"/>
+<polyline points="688,20 716,20" fill="none" stroke="#387861" stroke-width="2.3"/>
+<text x="724" y="25" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#387861">v4</text>
+</svg>

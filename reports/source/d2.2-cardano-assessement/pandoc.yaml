@@ -1,0 +1,31 @@
+# Shared source settings. Output-specific options live in the Makefile.
+from: markdown
+standalone: true
+input-files:
+  - report.md
+bibliography: references.bib
+csl: ieee.csl
+citeproc: true
+filters:
+  - frontmatter.lua
+  - figures.lua
+  - tables.lua
+metadata:
+  link-citations: true
+number-sections: true
+table-of-contents: true
+toc-depth: 2
+resource-path:
+  - .
+variables:
+  # tables.lua emits LaTeX tables directly; retain Pandoc's table packages.
+  tables: true
+  documentclass: article
+  papersize: a4
+  fontsize: 11pt
+  geometry:
+    - margin=25mm
+  colorlinks: true
+  linkcolor: black
+  citecolor: blue
+  urlcolor: blue
